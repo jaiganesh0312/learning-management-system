@@ -1,11 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Card, CardBody, Button, Slider, Select, SelectItem } from "@heroui/react";
 import { Icon } from "@iconify/react";
+import Hls from 'hls.js';
 
 const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2];
 
 export default function VideoPlayer({
     videoUrl,
+    streamUrl,
     materialId,
     enrollmentId,
     initialPosition = 0,
@@ -25,12 +27,73 @@ export default function VideoPlayer({
     const progressUpdateInterval = useRef(null);
 
     // Load initial position and speed
+    const hlsRef = useRef(null);
+
+    // Load initial position and speed, and init HLS
     useEffect(() => {
-        if (videoRef.current) {
-            videoRef.current.currentTime = initialPosition;
-            videoRef.current.playbackRate = initialSpeed;
+        const video = videoRef.current;
+        if (!video) return;
+
+        // Set initial state
+        video.currentTime = initialPosition;
+        video.playbackRate = initialSpeed;
+
+        // Initialize HLS if streamUrl is provided and supported
+        if (streamUrl && Hls.isSupported()) {
+            if (hlsRef.current) {
+                hlsRef.current.destroy();
+            }
+
+            const hls = new Hls({
+                xhrSetup: (xhr, url) => {
+                    const token = localStorage.getItem('token');
+                    if (token) {
+                        xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+                    }
+                }
+            });
+            hls.loadSource(streamUrl);
+            hls.attachMedia(video);
+            hlsRef.current = hls;
+
+            hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                // Determine if we should auto-play or just be ready
+            });
+
+            hls.on(Hls.Events.ERROR, (event, data) => {
+                if (data.fatal) {
+                    switch (data.type) {
+                        case Hls.ErrorTypes.NETWORK_ERROR:
+                            console.error("HLS Network error", data);
+                            hls.startLoad();
+                            break;
+                        case Hls.ErrorTypes.MEDIA_ERROR:
+                            console.error("HLS Media error", data);
+                            hls.recoverMediaError();
+                            break;
+                        default:
+                            console.error("HLS Unrecoverable error", data);
+                            hls.destroy();
+                            break;
+                    }
+                }
+            });
         }
-    }, [initialPosition, initialSpeed]);
+        // Fallback for Safari/Native HLS support
+        else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+            video.src = streamUrl || videoUrl;
+        }
+        // Standard video playback
+        else {
+            video.src = videoUrl;
+        }
+
+        return () => {
+            if (hlsRef.current) {
+                hlsRef.current.destroy();
+            }
+        };
+    }, [streamUrl, videoUrl, initialPosition, initialSpeed]);
 
     // Auto-save progress every 10 seconds
     useEffect(() => {
@@ -178,7 +241,6 @@ export default function VideoPlayer({
                     <video
                         ref={videoRef}
                         className="w-full aspect-video"
-                        src={videoUrl}
                         onTimeUpdate={handleTimeUpdate}
                         onLoadedMetadata={handleLoadedMetadata}
                         onEnded={() => {
@@ -186,6 +248,8 @@ export default function VideoPlayer({
                             saveProgress();
                         }}
                         onClick={togglePlay}
+                        onContextMenu={(e) => e.preventDefault()}
+                        controlsList="nodownload"
                     >
                         Your browser does not support the video tag.
                     </video>

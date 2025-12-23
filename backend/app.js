@@ -41,7 +41,7 @@ const auditLogRoutes = require("./routes/auditLogRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const systemSettingsRoutes = require("./routes/systemSettingsRoutes");
 const complianceRoutes = require("./routes/complianceRoutes");
-
+const streamingRoutes = require("./routes/streamingRoutes");
 
 app.use("/auth", authRoutes);
 app.use("/roles", roleRoutes);
@@ -57,6 +57,7 @@ app.use("/audit-logs", auditLogRoutes);
 app.use("/notifications", notificationRoutes);
 app.use("/settings", systemSettingsRoutes);
 app.use("/compliance", complianceRoutes);
+app.use("/stream", streamingRoutes);
 
 
 // Global Error Handler
@@ -79,7 +80,7 @@ if (require.main === module) {
     console.log("Database synced successfully");
 
     // Seed roles
-    
+
     const seedRoles = require('./seeders/seedRoles');
     await seedRoles();
 

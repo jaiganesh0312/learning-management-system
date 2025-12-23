@@ -27,6 +27,13 @@ export default function MaterialViewer({
                 return (
                     <VideoPlayer
                         videoUrl={`${import.meta.env.VITE_API_URL}${material.fileUrl}`}
+                        streamUrl={
+                            material.streamUrl
+                                ? material.streamUrl.startsWith('http')
+                                    ? material.streamUrl
+                                    : `${import.meta.env.VITE_API_URL}${material.streamUrl}`
+                                : null
+                        }
                         materialId={material.id}
                         enrollmentId={enrollmentId}
                         initialPosition={progress?.lastPlaybackPosition || 0}

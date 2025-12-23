@@ -64,7 +64,7 @@ const getAllCourses = async (req, res) => {
 
     if (category) whereClause.category = category;
     if (level) whereClause.level = level;
-    
+
     // Filter by status (unless admin/creator viewing their own)
     if (status) {
       whereClause.status = status;
@@ -77,7 +77,7 @@ const getAllCourses = async (req, res) => {
     if (myCourses === 'true') {
       whereClause.createdBy = req.user.id;
       // Allow seeing drafts if it's my course
-      delete whereClause.status; 
+      delete whereClause.status;
     }
 
     const { count, rows } = await Course.findAndCountAll({
@@ -213,7 +213,7 @@ const getCourse = async (req, res) => {
         message: 'Course not found',
       });
     }
-   
+
     // Add question count to quizzes
     const courseData = course.toJSON();
     if (courseData.quizzes) {
@@ -343,7 +343,7 @@ const uploadCourseMaterial = async (req, res) => {
   try {
     const { courseId } = req.params;
     const { title, description, type, duration, isRequired } = req.body;
-    
+
     // Assuming file upload middleware puts file info in req.file
     const fileUrl = req.file ? `/uploads/course-materials/${req.file.filename}` : req.body.fileUrl;
     const fileSize = req.file ? req.file.size : null;
@@ -373,12 +373,26 @@ const uploadCourseMaterial = async (req, res) => {
       order: order || 0,
     });
 
+    const { processVideo } = require('../utils/videoProcessor');
+    const path = require('path');
+
     await createAuditLog({
       action: 'UPLOAD_MATERIAL',
       resource: 'CourseMaterial',
       resourceId: material.id,
       details: { courseId, title, type }
     }, req);
+
+    // Trigger transcoding if it's a video
+    if (type === 'video' && req.file) {
+      const inputPath = req.file.path;
+      const outputDir = path.join(__dirname, '../uploads/courses', courseId, 'materials', material.id, 'hls');
+      const baseUrl = `${process.env.API_URL || 'http://localhost:5000'}/stream`;
+
+      // Process in background
+      processVideo(inputPath, outputDir, material.id, baseUrl)
+        .catch(err => console.error('Background transcoding failed:', err));
+    }
 
     res.status(201).json({
       success: true,
@@ -416,7 +430,7 @@ const togglePublishStatus = async (req, res) => {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 
-    await course.update({ 
+    await course.update({
       status,
       isPublished: status === 'published'
     });

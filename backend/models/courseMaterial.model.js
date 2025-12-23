@@ -43,6 +43,15 @@ const CourseMaterial = sequelize.define("CourseMaterial", {
     type: DataTypes.STRING,
     allowNull: true,
   },
+  streamUrl: {
+    type: DataTypes.STRING,
+    allowNull: true,
+    comment: 'HLS playlist URL',
+  },
+  transcodingStatus: {
+    type: DataTypes.ENUM('pending', 'processing', 'completed', 'failed'),
+    defaultValue: 'pending',
+  },
   duration: {
     type: DataTypes.INTEGER,
     allowNull: true,
