@@ -1,7 +1,7 @@
 import formatDuration from '@/utils/formatDuration';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardBody, Button, Chip, addToast } from "@heroui/react";
+import { Card, CardBody, Button, Chip, addToast } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 import { certificateService } from '@/services';
@@ -66,7 +66,7 @@ export default function CertificateView() {
 
     if (error || !certificate) {
         return (
-            <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+            <div className="py-6 lg:py-8">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <EmptyState
                         icon="mdi:certificate-outline"
@@ -81,7 +81,7 @@ export default function CertificateView() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="Certificate Details"
@@ -114,14 +114,14 @@ export default function CertificateView() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                 >
-                    <Card className="border-2 border-secondary-500 dark:border-secondary-600 mb-6">
+                    <Card className="border-2 border-primary-500 dark:border-primary-600 mb-6">
                         <CardBody className="p-12">
                             {/* Certificate Design */}
                             <div className="text-center space-y-6">
                                 {/* Header */}
-                                <div className="border-b-4 border-secondary-500 pb-6">
-                                    <Icon icon="mdi:certificate" className="text-8xl text-secondary-700 dark:text-secondary-400 mb-4 mx-auto" />
-                                    <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+                                <div className="border-b-4 border-primary-500 pb-6">
+                                    <Icon icon="mdi:certificate" className="text-8xl text-primary-700 dark:text-primary-400 mb-4 mx-auto" />
+                                    <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-2">
                                         Certificate of Completion
                                     </h1>
                                     <p className="text-gray-600 dark:text-gray-400 text-lg">
@@ -131,7 +131,7 @@ export default function CertificateView() {
 
                                 {/* Recipient */}
                                 <div className="py-6">
-                                    <h2 className="text-3xl font-bold text-primary-600 mb-4">
+                                    <h2 className="text-2xl font-semibold tabular-nums text-primary-600 mb-4">
                                         {certificate.user?.firstName} {certificate.user?.lastName}
                                     </h2>
                                     <p className="text-gray-600 dark:text-gray-400 text-lg mb-4">
@@ -184,7 +184,7 @@ export default function CertificateView() {
                 </motion.div>
 
                 {/* Certificate Metadata */}
-                <Card className="border border-gray-200 dark:border-gray-800">
+                <Card>
                     <CardBody className="p-6">
                         <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
                             Certificate Information
@@ -231,7 +231,7 @@ export default function CertificateView() {
                             {certificate.course?.duration && (
                                 <div className="flex items-start gap-3">
                                     <div className="w-10 h-10 bg-warning-100 dark:bg-warning-900 rounded-lg flex items-center justify-center flex-shrink-0">
-                                        <Icon icon="mdi:clock-outline" className="text-xl text-secondary-700 dark:text-secondary-400" />
+                                        <Icon icon="mdi:clock-outline" className="text-xl text-primary-700 dark:text-primary-400" />
                                     </div>
                                     <div>
                                         <p className="text-sm text-gray-600 dark:text-gray-400">Duration</p>

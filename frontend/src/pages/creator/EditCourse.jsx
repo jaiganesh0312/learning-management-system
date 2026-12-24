@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardBody, Button, Input, Textarea, Select, SelectItem } from "@heroui/react";
+import { Card, CardBody, Button, Input, Textarea, Select, SelectItem } from "@/components/ui";
 import { courseService } from '@/services';
 import { LoadingSpinner } from '@/components/common';
 import { useForm, Controller } from "react-hook-form";
@@ -126,7 +126,7 @@ export default function EditCourse() {
 
     return (
         <motion.div
-            className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8"
+            className="py-6 lg:py-8"
             initial="hidden"
             animate="visible"
             variants={containerVariants}
@@ -146,7 +146,7 @@ export default function EditCourse() {
                     variants={itemVariants}
                 >
                     <form onSubmit={handleSubmit(onSubmit)}>
-                        <Card className="border border-gray-200/60 dark:border-gray-800 shadow-xl shadow-gray-200/50 dark:shadow-none overflow-hidden">
+                        <Card className="overflow-hidden">
                             <div className="h-1 bg-primary-600" />
                             <CardBody className="p-8 gap-8">
                                 <div className="space-y-2">
@@ -346,7 +346,7 @@ export default function EditCourse() {
                                     <Button
                                         type="submit"
                                         isLoading={isSubmitting}
-                                        className="font-medium px-8 bg-primary-600 text-white shadow-lg transition-shadow"
+                                        className="font-medium px-8 bg-primary-600 text-white"
                                         startContent={<Icon icon="mdi:content-save-outline" />}
                                     >
                                         Save Changes

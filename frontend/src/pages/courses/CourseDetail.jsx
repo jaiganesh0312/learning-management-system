@@ -2,7 +2,7 @@ import CourseImage from '@/components/common/CourseImage';
 import formatDuration from '@/utils/formatDuration';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardBody, Button, Chip, Divider, Avatar } from "@heroui/react";
+import { Card, CardBody, Button, Chip, Divider, Avatar } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 import { courseService, enrollmentService } from '@/services';
@@ -107,7 +107,7 @@ export default function CourseDetail() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Back Button */}
                 <Button
@@ -124,7 +124,7 @@ export default function CourseDetail() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                 >
-                    <Card className="border border-gray-200 dark:border-gray-800 mb-6">
+                    <Card className="mb-6">
                         <CardBody className="p-8">
                             <div className="flex flex-col md:flex-row gap-6">
                                 {/* Course Thumbnail */}
@@ -136,7 +136,7 @@ export default function CourseDetail() {
                                 <div className="flex-1">
                                     <div className="flex items-start justify-between mb-3">
                                         <div>
-                                            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                                            <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-2">
                                                 {course.title}
                                             </h1>
                                             <div className="flex items-center gap-2 flex-wrap">
@@ -204,7 +204,7 @@ export default function CourseDetail() {
 
                     {/* Course Materials */}
                     {course.materials && course.materials.length > 0 && (
-                        <Card className="border border-gray-200 dark:border-gray-800 mb-6">
+                        <Card className="mb-6">
                             <CardBody className="p-6">
                                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
                                     Course Materials

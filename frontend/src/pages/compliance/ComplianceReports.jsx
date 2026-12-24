@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody } from "@heroui/react";
+import { Card, CardBody } from "@/components/ui";
 import { motion } from 'framer-motion';
 import { complianceService, departmentService } from '@/services';
 import { PageHeader, LoadingSpinner, FilterPanel, DataTable } from '@/components/common';
@@ -82,7 +82,7 @@ export default function ComplianceReports() {
     if (loading && reports.length === 0) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -106,7 +106,7 @@ export default function ComplianceReports() {
                     </div>
 
                     <div className="lg:col-span-3">
-                        <Card className="border border-gray-200 dark:border-gray-800">
+                        <Card>
                             <CardBody className="p-6">
                                 <DataTable
                                     data={reports}

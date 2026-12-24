@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Button } from "@heroui/react";
+import { Button } from "@/components/ui";
 import { courseService } from '@/services';
 import { LoadingSpinner } from '@/components/common';
 import CourseQuizzes from '@/components/creator/CourseQuizzes';
@@ -35,7 +35,7 @@ export default function ManageCourseQuizzes() {
     if (!course) return <div>Course not found</div>;
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}

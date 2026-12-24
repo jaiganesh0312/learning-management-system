@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, Button, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure, Select, SelectItem, Textarea, Checkbox, CheckboxGroup, addToast } from "@heroui/react";
+import { Card, CardBody, Button, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure, Select, SelectItem, Textarea, Checkbox, CheckboxGroup, addToast } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from 'framer-motion';
 import { reportingService, enrollmentService, notificationService, learningPathService } from '@/services';
@@ -158,7 +158,7 @@ export default function TeamManagement() {
     if (loading) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -171,7 +171,7 @@ export default function TeamManagement() {
                     icon="mdi:account-group"
                 />
 
-                <Card className="border border-gray-200 dark:border-gray-800">
+                <Card>
                     <CardBody className="p-6">
                         <div className="flex justify-between items-center mb-4">
                             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">

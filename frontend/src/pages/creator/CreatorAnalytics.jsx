@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, CardHeader, Button, Chip, Tabs, Tab, Progress } from "@heroui/react";
+import { Card, CardBody, CardHeader, Button, Chip, Tabs, Tab, Progress } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { useNavigate } from 'react-router-dom';
 import { reportingService } from '@/services';
@@ -56,11 +56,11 @@ export default function CreatorAnalytics() {
             <Card
                 isPressable
                 onPress={() => navigate(path)}
-                className="border border-gray-200/60 dark:border-gray-800 shadow-md hover:shadow-xl transition-all duration-300"
+                className="border border-gray-200/60 dark:border-gray-800 hover:shadow-xl transition-all duration-300"
             >
                 <CardBody className="p-4">
                     <div className="flex items-start gap-4">
-                        <div className={`p-3 rounded-xl ${gradient} shadow-lg`}>
+                        <div className={`p-3 rounded-xl ${gradient}`}>
                             <Icon icon={icon} className="text-white text-xl" />
                         </div>
                         <div className="flex-1 text-left">
@@ -75,7 +75,7 @@ export default function CreatorAnalytics() {
     );
 
     return (
-        <div className="min-h-screen bg-background py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial="hidden"
                 animate="visible"
@@ -139,7 +139,7 @@ export default function CreatorAnalytics() {
 
                         {/* My Courses */}
                         <motion.div variants={itemVariants}>
-                            <Card className="border border-gray-200/60 dark:border-gray-800 shadow-xl shadow-gray-200/50 dark:shadow-none overflow-hidden">
+                            <Card className="overflow-hidden">
                                 <div className="h-1 bg-primary-600" />
                                 <CardHeader className="flex justify-between items-center px-6 py-4 border-b border-gray-100 dark:border-gray-800">
                                     <h3 className="text-lg font-semibold flex items-center gap-2">
@@ -234,7 +234,7 @@ export default function CreatorAnalytics() {
 
                         {/* Recent Activity */}
                         <motion.div variants={itemVariants}>
-                            <Card className="border border-gray-200/60 dark:border-gray-800 shadow-xl shadow-gray-200/50 dark:shadow-none">
+                            <Card>
                                 <CardBody className="p-0">
                                     <Tabs
                                         aria-label="Recent Activity"
@@ -270,7 +270,7 @@ export default function CreatorAnalytics() {
                                                                 className="flex items-center justify-between p-3 bg-primary-50 dark:bg-primary-600/10 rounded-xl border border-success-100 dark:border-success-900/20"
                                                             >
                                                                 <div className="flex items-center gap-3">
-                                                                    <div className="w-9 h-9 rounded-full bg-primary-600 flex items-center justify-center text-white font-semibold text-sm shadow-lg">
+                                                                    <div className="w-9 h-9 rounded-full bg-primary-600 flex items-center justify-center text-white font-semibold text-sm">
                                                                         {completion.user?.firstName?.charAt(0)}{completion.user?.lastName?.charAt(0)}
                                                                     </div>
                                                                     <div>
@@ -313,7 +313,7 @@ export default function CreatorAnalytics() {
                                                                 className="flex items-center justify-between p-3 bg-primary-50 dark:bg-primary-600/10 rounded-xl border border-primary-100 dark:border-primary-900/20"
                                                             >
                                                                 <div className="flex items-center gap-3">
-                                                                    <div className="w-9 h-9 rounded-full bg-primary-600 flex items-center justify-center text-white font-semibold text-sm shadow-lg">
+                                                                    <div className="w-9 h-9 rounded-full bg-primary-600 flex items-center justify-center text-white font-semibold text-sm">
                                                                         {attempt.user?.firstName?.charAt(0)}{attempt.user?.lastName?.charAt(0)}
                                                                     </div>
                                                                     <div>

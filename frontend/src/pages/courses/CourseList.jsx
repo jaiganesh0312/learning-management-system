@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, Input, Select, SelectItem, Button, Chip } from "@heroui/react";
+import { Card, CardBody, Input, Select, SelectItem, Button, Chip } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { Link } from 'react-router-dom';
 import { motion } from "framer-motion";
@@ -50,7 +50,7 @@ export default function CourseList() {
     const levels = ['beginner', 'intermediate', 'advanced'];
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <PageHeader
@@ -60,7 +60,7 @@ export default function CourseList() {
                 />
 
                 {/* Filters */}
-                <Card className="border border-gray-200 dark:border-gray-800 mb-8">
+                <Card className="mb-8">
                     <CardBody className="p-6">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <Input

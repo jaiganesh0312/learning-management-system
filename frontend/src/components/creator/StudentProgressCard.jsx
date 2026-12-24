@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardBody, Chip, Progress } from "@heroui/react";
+import { Card, CardBody, Chip, Progress } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from 'framer-motion';
 
@@ -87,11 +87,11 @@ export default function StudentProgressCard({ enrollment, index = 0 }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: index * 0.05 }}
         >
-            <Card className="border border-gray-200/60 dark:border-gray-800 shadow-sm hover:shadow-md transition-all duration-300 group">
+            <Card className="group">
                 <CardBody className="p-4">
                     <div className="flex items-start gap-4">
                         {/* Avatar */}
-                        <div className="w-12 h-12 rounded-full bg-primary-600 flex items-center justify-center text-white font-semibold text-sm flex-shrink-0 shadow-md">
+                        <div className="w-12 h-12 rounded-full bg-primary-600 flex items-center justify-center text-white font-semibold text-sm flex-shrink-0">
                             {getInitials(user?.name || user?.firstName)}
                         </div>
 

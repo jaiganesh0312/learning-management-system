@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import {
-    Card, CardBody, Button, Tooltip, Chip, addToast
-} from "@heroui/react";
+import { Card, CardBody, Button, Tooltip, Chip, addToast } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { useNavigate } from 'react-router-dom';
 import { courseService } from '@/services';
@@ -57,11 +55,11 @@ function SortableMaterialCard({ material, index, onDelete, getIconForType, getCo
 
     return (
         <Card
-            ref={setNodeRef}
-            style={style}
-            className="border border-gray-200 dark:border-gray-800 
-                       hover:bg-gray-50/50 dark:hover:bg-gray-800/50
-                       transition-colors"
+ ref={setNodeRef}
+ style={style}
+ className="
+ hover:bg-gray-50/50 dark:hover:bg-gray-800/50
+ transition-colors"
         >
             <CardBody className="p-4">
                 {/* Main wrapper: column on mobile, row on desktop */}
@@ -239,7 +237,7 @@ export default function CourseMaterials({ courseId, materials = [] }) {
                         icon: "mdi:upload",
                         onClick: () => navigate(`/creator/courses/${courseId}/materials/create`),
                         color: "primary",
-                        className: "bg-primary-600 text-white shadow-lg transition-shadow"
+                        className: "bg-primary-600 text-white"
                     }
                 ]}
             />
@@ -256,7 +254,7 @@ export default function CourseMaterials({ courseId, materials = [] }) {
                 </motion.div>
             ) : (
                 <motion.div variants={itemVariants}>
-                    <Card className="border border-gray-200/60 dark:border-gray-800 shadow-xl shadow-gray-200/50 dark:shadow-none overflow-hidden">
+                    <Card className="overflow-hidden">
                         <div className="h-1 bg-primary-600" />
                         <CardBody className="p-2 lg:p-4">
                             <DndContext

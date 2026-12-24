@@ -1,5 +1,5 @@
 import React from 'react';
-import { Spinner } from "@heroui/react";
+import { Spinner } from "@/components/ui";
 
 export default function LoadingSpinner({ size = "lg", label = "Loading...", fullPage = false }) {
     if (fullPage) {

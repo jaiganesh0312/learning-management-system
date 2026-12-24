@@ -3,7 +3,7 @@ import CourseImage from '@/components/common/CourseImage';
 import formatDuration from '@/utils/formatDuration';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardBody, CardHeader, Chip, Divider, Button, Switch, Input, Select, SelectItem, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure, CircularProgress } from "@heroui/react";
+import { Card, CardBody, CardHeader, Chip, Divider, Button, Switch, Input, Select, SelectItem, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure, CircularProgress } from "@/components/ui";
 import { courseService } from '@/services';
 import { LoadingSpinner, AnalyticsMetricCard } from '@/components/common';
 import StudentProgressCard from '@/components/creator/StudentProgressCard';
@@ -165,18 +165,18 @@ export default function CourseDetailView() {
             variants={stagger}
             initial="hidden"
             animate="visible"
-            className="min-h-screen bg-gray-50 py-12 px-4 dark:bg-gray-900"
+            className="px-4 py-6 lg:py-8"
         >
-            <div className="max-w-7xl mx-auto space-y-12">
+            <div className="max-w-7xl mx-auto space-y-8">
 
                 {/* Header */}
                 <motion.div variants={fade} className="space-y-4">
-                    <div className="flex items-start gap-4">
+                    <div className="flex flex-wrap items-start gap-4">
                         {/* Thumbnail or Icon */}
                         <CourseImage course={course} className="w-24 h-24 rounded-lg flex-shrink-0" />
 
-                        <div className="flex-1">
-                            <h1 className="text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">{course.title}</h1>
+                        <div className="min-w-[12rem] flex-1">
+                            <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">{course.title}</h1>
                             <p className="text-sm text-gray-600">Course Overview & Management</p>
                         </div>
 
@@ -221,7 +221,7 @@ export default function CourseDetailView() {
 
                 {/* Course Setup Progress */}
                 <motion.div variants={fade}>
-                    <Card className="bg-primary-50 dark:bg-primary-600/20 border border-primary-200 dark:border-primary-800 shadow-sm">
+                    <Card className="bg-primary-50 dark:bg-primary-600/20 border border-primary-200 dark:border-primary-800">
                         <CardBody className="p-6">
                             <div className="flex items-center gap-6  shadow-sm">
 
@@ -281,7 +281,7 @@ export default function CourseDetailView() {
                     ].map((m, i) => (
                         <div
                             key={i}
-                            className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition dark:bg-gray-800 dark:border-gray-700"
+                            className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:bg-gray-800 dark:border-gray-700"
                         >
                             <div className="flex items-center gap-3">
                                 <Icon icon={m.icon} className="text-primary-600 text-xl" />
@@ -296,7 +296,7 @@ export default function CourseDetailView() {
 
                 {/* Course Information */}
                 <motion.div variants={fade}>
-                    <Card className="bg-white border border-gray-200 rounded-xl shadow-sm dark:bg-gray-800 dark:border-gray-700">
+                    <Card className="bg-white rounded-xl dark:bg-gray-800 dark:border-gray-700">
                         <CardHeader className="p-6 flex gap-3">
                             <Icon icon="mdi:information-outline" className="text-primary-600 text-2xl" />
                             <div>
@@ -360,7 +360,7 @@ export default function CourseDetailView() {
                 {/* Enrolled Students */}
                 {course.enrollments?.length > 0 && (
                     <motion.div variants={fade}>
-                        <Card className="bg-white border border-gray-200 rounded-xl shadow-sm dark:bg-gray-800 dark:border-gray-700">
+                        <Card className="bg-white rounded-xl dark:bg-gray-800 dark:border-gray-700">
                             <CardHeader className="p-6 flex gap-3">
                                 <Icon icon="mdi:account-group" className="text-primary-600 text-2xl" />
                                 <div className="flex-1">
@@ -438,9 +438,9 @@ export default function CourseDetailView() {
                                 className="cursor-pointer"
                                 onClick={() => navigate(item.path)}
                             >
-                                <div className="border border-gray-200 rounded-xl bg-white p-6 shadow-sm hover:shadow-md transition relative overflow-hidden dark:bg-gray-800 dark:border-gray-700">
+                                <div className="border border-gray-200 rounded-xl bg-white p-6 shadow-sm relative overflow-hidden dark:bg-gray-800 dark:border-gray-700">
                                     <div className="flex items-start gap-4">
-                                        <div className={`w-14 h-14 rounded-xl ${item.gradient} flex items-center justify-center shadow-md`}>
+                                        <div className={`w-14 h-14 rounded-xl ${item.gradient} flex items-center justify-center`}>
                                             <Icon icon={item.icon} className="text-white text-3xl" />
                                         </div>
 

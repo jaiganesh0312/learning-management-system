@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardBody, Button, Input, Textarea, Checkbox, Skeleton, addToast } from "@heroui/react";
+import { Card, CardBody, Button, Input, Textarea, Checkbox, Skeleton, addToast } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { assessmentService } from '@/services';
 import { ConfirmModal } from '@/components/common';
@@ -97,7 +97,7 @@ export default function EditCourseQuiz() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+            <div className="py-6 lg:py-8">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="mb-8 flex gap-4 items-center">
                         <Skeleton className="w-10 h-10 rounded-xl" />
@@ -123,7 +123,7 @@ export default function EditCourseQuiz() {
 
     return (
         <motion.div
-            className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8"
+            className="py-6 lg:py-8"
             initial="hidden"
             animate="visible"
             variants={{
@@ -147,7 +147,7 @@ export default function EditCourseQuiz() {
                     className="space-y-6"
                 >
                     <form onSubmit={handleSubmit(onSubmit)}>
-                        <Card className="border border-gray-200 dark:border-gray-800 shadow-sm">
+                        <Card>
                             <CardBody className="p-8 gap-6">
                                 <Controller
                                     name="title"

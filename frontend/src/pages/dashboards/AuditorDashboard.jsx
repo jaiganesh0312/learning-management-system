@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, CardHeader, Divider, Chip } from "@heroui/react";
+import { Card, CardBody, CardHeader, Divider, Chip } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -39,7 +39,7 @@ export default function AuditorDashboard() {
     const availableReports = dashboardData?.availableReports || [];
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -96,7 +96,7 @@ export default function AuditorDashboard() {
                     className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8"
                 >
                     {/* Recent Audit Logs Preview */}
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardHeader className="flex justify-between items-center px-6 py-4">
                             <div>
                                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Recent Audit Logs</h3>
@@ -135,7 +135,7 @@ export default function AuditorDashboard() {
                     </Card>
 
                     {/* Compliance Summary */}
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardHeader className="px-6 py-4">
                             <div>
                                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Compliance Summary</h3>
@@ -181,10 +181,10 @@ export default function AuditorDashboard() {
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
                 >
                     <Link to="/auditor/logs">
-                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-primary-500 transition-all cursor-pointer h-full">
+                        <Card className="hover:border-primary-500 cursor-pointer h-full">
                             <CardBody className="p-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                    <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center">
                                         <Icon icon="mdi:file-document-edit" className="text-2xl text-primary-600" />
                                     </div>
                                     <div>
@@ -197,10 +197,10 @@ export default function AuditorDashboard() {
                     </Link>
 
                     <Link to="/auditor/compliance">
-                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-success-500 transition-all cursor-pointer h-full">
+                        <Card className="hover:border-success-500 cursor-pointer h-full">
                             <CardBody className="p-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-success-100 dark:bg-success-900 rounded-xl flex items-center justify-center">
+                                    <div className="w-10 h-10 bg-success-50 dark:bg-success-500/15 rounded-lg flex items-center justify-center">
                                         <Icon icon="mdi:clipboard-check" className="text-2xl text-success-600" />
                                     </div>
                                     <div>
@@ -213,10 +213,10 @@ export default function AuditorDashboard() {
                     </Link>
 
                     <Link to="/auditor/system-settings">
-                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-primary-500 transition-all cursor-pointer h-full">
+                        <Card className="hover:border-primary-500 cursor-pointer h-full">
                             <CardBody className="p-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                    <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center">
                                         <Icon icon="mdi:cog" className="text-2xl text-primary-600" />
                                     </div>
                                     <div>
@@ -228,7 +228,7 @@ export default function AuditorDashboard() {
                         </Card>
                     </Link>
 
-                    <Card className="border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50">
+                    <Card className="bg-gray-50 dark:bg-gray-800/50">
                         <CardBody className="p-6">
                             <div className="flex items-center gap-4">
                                 <div className="w-12 h-12 bg-gray-200 dark:bg-gray-700 rounded-xl flex items-center justify-center">

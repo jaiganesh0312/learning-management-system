@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, Button } from "@heroui/react";
+import { Card, CardBody, Button } from "@/components/ui";
 import { learningPathService } from '@/services';
 import { PageHeader, LoadingSpinner, DataTable } from '@/components/common';
 
@@ -49,7 +49,7 @@ export default function LearningPaths() {
     if (loading) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="Learning Paths"
@@ -57,7 +57,7 @@ export default function LearningPaths() {
                     icon="mdi:routes"
                 />
 
-                <Card className="border border-gray-200 dark:border-gray-800">
+                <Card>
                     <CardBody className="p-6">
                         <DataTable
                             data={tableData}

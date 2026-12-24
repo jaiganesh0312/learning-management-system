@@ -1,7 +1,7 @@
 import CourseImage from '@/components/common/CourseImage';
 import formatDuration from '@/utils/formatDuration';
 import React from 'react';
-import { Card, CardBody, CardFooter, Image, Button, Chip, Progress } from "@heroui/react";
+import { Card, CardBody, CardFooter, Button, Chip, Progress } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { Link } from 'react-router-dom';
 import { motion } from "framer-motion";
@@ -19,7 +19,7 @@ export default function CourseCard({ course, showProgress = false, enrollmentPro
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.2 }}
         >
-            <Card className="border border-gray-200 dark:border-gray-800 h-full">
+            <Card className="h-full">
                 <CardBody className="p-0">
                     <div className="relative">
                         <CourseImage course={course} className="w-full aspect-video" />
@@ -43,7 +43,7 @@ export default function CourseCard({ course, showProgress = false, enrollmentPro
                     </div>
 
                     <div className="p-4">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2">
                             {course.title}
                         </h3>
                         <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 empty:hidden">
@@ -73,7 +73,7 @@ export default function CourseCard({ course, showProgress = false, enrollmentPro
                                 </div>
                                 <Progress
                                     value={enrollmentProgress}
-                                    color="secondary"
+                                    color="primary"
                                     size="sm"
                                     className="max-w-full"
                                 />
@@ -83,16 +83,16 @@ export default function CourseCard({ course, showProgress = false, enrollmentPro
                 </CardBody>
 
                 <CardFooter className="pt-0 px-4 pb-4">
-                    <Link to={`/courses/${course.id}`} className="w-full">
-                        <Button
-                            color="primary"
-                            variant="flat"
-                            className="w-full"
+                    <Button
+                        as={Link}
+                        to={`/courses/${course.id}`}
+                        color="primary"
+                        variant="flat"
+                        className="w-full"
                             endContent={<Icon icon="mdi:arrow-right" />}
                         >
                             {showProgress ? 'Continue Learning' : 'View Course'}
                         </Button>
-                    </Link>
                 </CardFooter>
             </Card>
         </motion.div>

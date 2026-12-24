@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, Button, Chip, Progress } from "@heroui/react";
+import { Card, CardBody, Button, Chip, Progress } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
@@ -53,7 +53,7 @@ export default function LearnerDashboard() {
     const completedCourses = enrollments.filter(e => e.status === 'completed');
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title={`Welcome back, ${user?.firstName}! 👋`}
@@ -74,8 +74,8 @@ export default function LearnerDashboard() {
                         title="In Progress"
                         value={inProgressCourses.length}
                         icon="mdi:progress-clock"
-                        iconColor="text-secondary-700"
-                        iconBg="bg-secondary-100 dark:bg-secondary-900"
+                        iconColor="text-primary-700"
+                        iconBg="bg-primary-100 dark:bg-primary-900"
                     />
                     <StatCard
                         title="Completed"
@@ -151,10 +151,10 @@ export default function LearnerDashboard() {
                                     initial={{ opacity: 0, scale: 0.95 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                 >
-                                    <Card className="border border-gray-200 dark:border-gray-800">
+                                    <Card>
                                         <CardBody className="p-6">
                                             <div className="flex items-start gap-4">
-                                                <div className="w-12 h-12 bg-secondary-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                                                <div className="w-12 h-12 bg-primary-500 rounded-xl flex items-center justify-center flex-shrink-0">
                                                     <Icon icon="mdi:certificate" className="text-2xl text-white" />
                                                 </div>
                                                 <div className="flex-1">
@@ -191,10 +191,10 @@ export default function LearnerDashboard() {
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <Link to="/courses">
-                            <Card className="border border-gray-200 dark:border-gray-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all cursor-pointer">
+                            <Card className="hover:border-primary-500 dark:hover:border-primary-500 cursor-pointer">
                                 <CardBody className="p-6">
                                     <div className="flex items-center gap-4">
-                                        <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                        <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center">
                                             <Icon icon="mdi:magnify" className="text-2xl text-primary-600 dark:text-primary-400" />
                                         </div>
                                         <div>
@@ -211,10 +211,10 @@ export default function LearnerDashboard() {
                         </Link>
 
                         <Link to="/my-courses">
-                            <Card className="border border-gray-200 dark:border-gray-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all cursor-pointer">
+                            <Card className="hover:border-primary-500 dark:hover:border-primary-500 cursor-pointer">
                                 <CardBody className="p-6">
                                     <div className="flex items-center gap-4">
-                                        <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                        <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center">
                                             <Icon icon="mdi:book-open-page-variant" className="text-2xl text-primary-600 dark:text-primary-400" />
                                         </div>
                                         <div>
@@ -231,10 +231,10 @@ export default function LearnerDashboard() {
                         </Link>
 
                         <Link to="/certificates">
-                            <Card className="border border-gray-200 dark:border-gray-800 hover:border-success-500 dark:hover:border-success-500 transition-all cursor-pointer">
+                            <Card className="hover:border-success-500 dark:hover:border-success-500 cursor-pointer">
                                 <CardBody className="p-6">
                                     <div className="flex items-center gap-4">
-                                        <div className="w-12 h-12 bg-success-100 dark:bg-success-900 rounded-xl flex items-center justify-center">
+                                        <div className="w-10 h-10 bg-success-50 dark:bg-success-500/15 rounded-lg flex items-center justify-center">
                                             <Icon icon="mdi:certificate" className="text-2xl text-success-600 dark:text-success-400" />
                                         </div>
                                         <div>

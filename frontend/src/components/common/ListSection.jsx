@@ -1,9 +1,9 @@
 import React from 'react';
-import { Card, CardBody } from "@heroui/react";
+import { Card, CardBody } from "@/components/ui";
 
 export const ListSection = ({ title, items, renderItem, children, emptyMessage = "No items found", className = "" }) => {
     return (
-        <Card className={`border border-gray-200 dark:border-gray-800 h-full ${className}`}>
+        <Card className={`h-full ${className}`}>
             <CardBody className="p-4">
                 <h3 className="font-semibold text-lg mb-4">{title}</h3>
                 {children ? (

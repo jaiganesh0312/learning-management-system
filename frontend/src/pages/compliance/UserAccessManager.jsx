@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { roleService } from '@/services';
 import { PageHeader, LoadingSpinner, DataTable } from '@/components/common';
-import { Card, CardBody, Button, Input, Chip, addToast } from '@heroui/react';
+import { Card, CardBody, Button, Input, Chip, addToast } from "@/components/ui";
 import { Icon } from '@iconify/react'; import { useNavigate } from 'react-router-dom';
 
 export default function UserAccessManager() {
@@ -120,7 +120,7 @@ export default function UserAccessManager() {
     if (loading && users.length === 0) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="User Access Management"

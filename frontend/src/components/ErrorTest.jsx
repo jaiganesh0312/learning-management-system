@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Card, CardBody } from '@heroui/react';
+import { Button, Card, CardBody } from "@/components/ui";
 
 const ErrorTest = () => {
   const [shouldThrow, setShouldThrow] = useState(false);

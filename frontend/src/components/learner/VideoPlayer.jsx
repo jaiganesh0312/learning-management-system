@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Card, CardBody, Button, Slider, Select, SelectItem } from "@heroui/react";
+import { Card, CardBody, Button, Slider, Select, SelectItem } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import Hls from 'hls.js';
 
@@ -207,7 +207,7 @@ export default function VideoPlayer({
     };
 
     return (
-        <Card className="border border-gray-200 dark:border-gray-800">
+        <Card>
             <CardBody className="p-0 relative group">
                 {/* Video Element */}
                 <div
@@ -234,7 +234,7 @@ export default function VideoPlayer({
 
                     {/* Resume Indicator */}
                     {initialPosition > 30 && currentTime < 10 && (
-                        <div className="absolute top-4 right-4 bg-black/80 text-white px-4 py-2 rounded-lg backdrop-blur-sm">
+                        <div className="absolute top-4 right-4 bg-black/80 text-white px-4 py-2 rounded-lg">
                             <p className="text-sm">Resume from {formatTime(initialPosition)}</p>
                         </div>
                     )}
@@ -246,7 +246,7 @@ export default function VideoPlayer({
                                 isIconOnly
                                 color="primary"
                                 size="lg"
-                                variant="shadow"
+                                variant="solid"
                                 className="w-20 h-20"
                                 onPress={togglePlay}
                             >
@@ -257,7 +257,7 @@ export default function VideoPlayer({
 
                     {/* Controls */}
                     <div
-                        className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4 transition-opacity duration-300 ${showControls ? 'opacity-100' : 'opacity-0'
+                        className={`absolute bottom-0 left-0 right-0 bg-black/75 p-4 transition-opacity duration-300 ${showControls ? 'opacity-100' : 'opacity-0'
                             }`}
                     >
                         {/* Progress Bar */}

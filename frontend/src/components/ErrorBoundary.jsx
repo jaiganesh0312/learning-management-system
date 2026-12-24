@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Button, Card, CardBody, CardHeader, Chip } from '@heroui/react';
+import { Button, Card, CardBody, CardHeader, Chip } from "@/components/ui";
 import { Icon } from '@iconify/react';
 import { Link } from 'react-router-dom';
 
@@ -49,7 +49,7 @@ class ErrorBoundary extends React.Component {
             transition={{ duration: 0.6 }}
             className="max-w-3xl w-full"
           >
-            <Card className="shadow-2xl">
+            <Card>
               <CardBody className="p-8 md:p-12">
                 {/* Error Icon */}
                 <motion.div
@@ -59,14 +59,9 @@ class ErrorBoundary extends React.Component {
                   className="flex justify-center mb-8"
                 >
                   <div className="relative">
-                    <div className="w-32 h-32 bg-danger-100 rounded-full flex items-center justify-center">
-                      <Icon icon="mdi:alert-circle" className="w-20 h-20 text-danger-600" />
+                    <div className="w-16 h-16 bg-danger-50 dark:bg-danger-500/15 rounded-full flex items-center justify-center">
+                      <Icon icon="mdi:alert-circle" className="w-8 h-8 text-danger-600" />
                     </div>
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                      className="absolute inset-0 border-4 border-danger-200 border-t-danger-500 rounded-full"
-                    />
                   </div>
                 </motion.div>
 
@@ -82,11 +77,11 @@ class ErrorBoundary extends React.Component {
                     Application Error
                   </Chip>
                   
-                  <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 dark:text-white">
+                  <h1 className="text-2xl font-semibold tracking-tight text-gray-900 mb-4 dark:text-white">
                     Oops! Something Went Wrong
                   </h1>
                   
-                  <p className="text-lg text-gray-600 mb-2">
+                  <p className="text-base text-muted-foreground mb-2">
                     We encountered an unexpected error while processing your request.
                   </p>
                   
@@ -101,7 +96,7 @@ class ErrorBoundary extends React.Component {
                     onPress={this.handleRetry}
                     color="primary"
                     size="lg"
-                    variant="shadow"
+                    variant="solid"
                     startContent={<Icon icon="mdi:refresh" className="text-xl" />}
                   >
                     Refresh Page
@@ -129,13 +124,13 @@ class ErrorBoundary extends React.Component {
                 </div>
 
                 {/* Quick Tips */}
-                <Card className="bg-primary-50 border-2 border-primary-100">
+                <Card className="bg-muted">
                   <CardBody className="p-6">
                     <div className="flex items-start gap-3 mb-3">
                       <Icon icon="mdi:lightbulb" className="text-2xl text-primary-600 flex-shrink-0 mt-1" />
                       <div>
                         <h3 className="font-bold text-gray-900 mb-2 dark:text-white">Try these quick fixes:</h3>
-                        <ul className="space-y-2 text-sm text-gray-700">
+                        <ul className="space-y-2 text-sm text-muted-foreground">
                           <li className="flex items-start gap-2">
                             <Icon icon="mdi:check" className="text-primary-600 flex-shrink-0 mt-0.5" />
                             <span>Refresh the page or clear your browser cache</span>
@@ -162,7 +157,7 @@ class ErrorBoundary extends React.Component {
                       <span>Error Details (Development Mode)</span>
                       <Icon icon="mdi:chevron-down" className="ml-auto" />
                     </summary>
-                    <Card className="bg-gray-900 border-2 border-gray-700">
+                    <Card className="bg-gray-900 border-gray-700">
                       <CardBody className="p-4">
                         <div className="text-xs font-mono text-gray-100 space-y-4">
                           <div>

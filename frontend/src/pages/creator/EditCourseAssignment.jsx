@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardBody, Button, Input, Textarea, Select, SelectItem, Checkbox } from "@heroui/react";
+import { Card, CardBody, Button, Input, Textarea, Select, SelectItem, Checkbox } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { assessmentService } from '@/services';
 import { LoadingSpinner } from '@/components/common';
@@ -90,7 +90,7 @@ export default function EditCourseAssignment() {
     if (loading) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 {/* Header */}
@@ -110,7 +110,7 @@ export default function EditCourseAssignment() {
                     transition={{ duration: 0.5, delay: 0.1 }}
                 >
                     <form onSubmit={handleSubmit(onSubmit)}>
-                        <Card className="border border-gray-200 dark:border-gray-800 shadow-sm">
+                        <Card>
                             <CardBody className="p-8 gap-6">
                                 <Controller
                                     name="title"

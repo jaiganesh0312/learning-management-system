@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-    Card, CardBody, Button,
-    Chip
-} from "@heroui/react";
+import { Card, CardBody, Button, Chip } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { assessmentService } from '@/services';
 import { useNavigate } from 'react-router-dom';
@@ -64,7 +61,7 @@ export default function CourseAssignments({ courseId, assignments = [], onUpdate
                         label: "Create Assignment",
                         icon: "mdi:plus",
                         onClick: () => navigate(`/creator/courses/${courseId}/assignments/create`),
-                        className: "bg-primary-600 text-white shadow-lg transition-shadow"
+                        className: "bg-primary-600 text-white"
                     }
                 ]}
             />
@@ -93,7 +90,7 @@ export default function CourseAssignments({ courseId, assignments = [], onUpdate
                 ) : (
                     assignments.map((assignment, index) => (
                         <motion.div key={assignment.id} variants={itemVariants}>
-                            <Card className="border border-gray-200/60 dark:border-gray-800 shadow-md hover:shadow-lg transition-all duration-300 group overflow-hidden">
+                            <Card className="group overflow-hidden">
                                 <div className="h-1 bg-primary-600 opacity-0 group-hover:opacity-100 transition-opacity" />
                                 <CardBody className="p-5">
                                     <div className="flex justify-between items-start">

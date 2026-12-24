@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardBody, Button, Chip, Skeleton, addToast } from "@heroui/react";
+import { Card, CardBody, Button, Chip, Skeleton, addToast } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { assessmentService } from '@/services';
 import { ConfirmModal, EmptyState } from '@/components/common';
@@ -42,9 +42,9 @@ function SortableQuestionCard({ question, index, onDelete }) {
 
     return (
         <Card
-            ref={setNodeRef}
-            style={style}
-            className="border border-gray-200 dark:border-gray-800"
+ ref={setNodeRef}
+ style={style}
+
         >
             <CardBody className="p-4">
                 <div className="flex justify-between items-start gap-3">
@@ -192,7 +192,7 @@ export default function ViewQuizQuestions() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+            <div className="py-6 lg:py-8">
                 <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="mb-8 flex justify-between items-center">
                         <div className="flex gap-4 items-center">
@@ -214,7 +214,7 @@ export default function ViewQuizQuestions() {
 
     return (
         <motion.div
-            className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8"
+            className="py-6 lg:py-8"
             initial="hidden"
             animate="visible"
             variants={{

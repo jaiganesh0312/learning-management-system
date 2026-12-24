@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardBody, CardHeader, Button, Chip, Divider, Tabs, Tab, addToast } from '@heroui/react';
+import { Card, CardBody, CardHeader, Button, Chip, Divider, Tabs, Tab, addToast } from "@/components/ui";
 import { Icon } from '@iconify/react';
 import { motion } from 'framer-motion';
 import assessmentService from '@/services/assessmentService';

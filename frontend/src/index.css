@@ -3,15 +3,61 @@
 @tailwind utilities;
 
 @layer base {
-  :root { color-scheme: light; }
-  .dark { color-scheme: dark; }
-  .dark .recharts-text { fill: #ae9fab; }
-  .dark .recharts-cartesian-grid line { stroke: #41323d; }
+  /* Design tokens, as HSL channels so Tailwind opacity modifiers work. */
+  :root {
+    color-scheme: light;
+    --background: 220 23% 97%;      /* #F7F8FA */
+    --card: 0 0% 100%;
+    --popover: 0 0% 100%;
+    --foreground: 218 37% 15%;      /* #172033 */
+    --muted: 210 40% 96%;           /* #F1F5F9 */
+    --muted-foreground: 215 16% 44%;
+    --border: 214 32% 91%;          /* #E2E8F0 */
+    --input: 213 27% 84%;
+    --primary: 175 77% 26%;         /* filled teal, AA on white text */
+    --primary-foreground: 0 0% 100%;
+    --ring: 175 84% 32%;            /* #0D9488 */
+    --link: 175 77% 26%;
+    --success-fill: 142 72% 29%;  --success-text: 142 72% 27%;
+    --warning-fill: 26 90% 37%;   --warning-text: 26 90% 35%;
+    --danger-fill: 345 83% 41%;   --danger-text: 345 83% 41%;
+  }
+  .dark {
+    color-scheme: dark;
+    --background: 218 47% 9%;
+    --card: 218 43% 13%;
+    --popover: 218 40% 15%;
+    --foreground: 214 32% 91%;
+    --muted: 218 36% 18%;
+    --muted-foreground: 215 20% 68%;
+    --border: 217 32% 22%;
+    --input: 217 28% 29%;
+    --link: 172 66% 50%;
+    --success-text: 142 69% 62%;
+    --warning-text: 38 92% 60%;
+    --danger-text: 351 95% 72%;
+  }
+
+  body { @apply bg-background font-sans text-foreground antialiased; }
+  h1, h2, h3, h4 { letter-spacing: -0.011em; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+
+  .recharts-text { fill: hsl(var(--muted-foreground)); font-size: 12px; }
+  .recharts-cartesian-grid line { stroke: hsl(var(--border)); }
+  .recharts-default-tooltip {
+    background: hsl(var(--popover)) !important;
+    border-color: hsl(var(--border)) !important;
+    border-radius: 10px;
+    box-shadow: 0 10px 24px -6px rgb(20 36 58 / 0.12);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
 }
 
-/* Tinted components use a dark text shade by default; lift it on dark surfaces */
-.dark .text-primary-600 { color: #d391c0; }
-.dark .text-secondary-600 { color: #cbe063; }
-.dark .text-success-600 { color: #74dfa2; }
-.dark .text-warning-600, .dark .text-warning-700 { color: #ffa658; }
-.dark .text-danger-600 { color: #f871a0; }
+/* Status and link text uses dark shades; lift them on dark surfaces. */
+.dark .text-primary-600, .dark .text-primary-700, .dark .text-secondary-600 { color: #2dd4bf; }
+.dark .text-success-600, .dark .text-success-700 { color: #4ade80; }
+.dark .text-warning-600, .dark .text-warning-700 { color: #fbbf24; }
+.dark .text-danger-600, .dark .text-danger-700 { color: #fb7185; }

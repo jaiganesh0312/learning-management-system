@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import {
-    Card, CardBody, Button, Input, Textarea, Select, SelectItem, Tabs, Tab,
-    Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure,
-    Chip
-} from "@heroui/react";
+import { Card, CardBody, Button, Input, Textarea, Select, SelectItem, Tabs, Tab, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure, Chip } from "@/components/ui";
 import { learningPathService, courseService } from '@/services';
 import { LoadingSpinner, ConfirmModal } from '@/components/common';
 import CreatorPageHeader from '@/components/creator/CreatorPageHeader';
@@ -167,7 +163,7 @@ export default function EditLearningPath() {
     if (loading) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-background py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial="hidden"
                 animate="visible"
@@ -213,11 +209,11 @@ export default function EditLearningPath() {
                                 onSubmit={handleSubmit(onSubmit)}
                                 className="mt-6"
                             >
-                                <Card className="border border-gray-200/60 dark:border-gray-800 shadow-xl shadow-gray-200/50 dark:shadow-none overflow-hidden">
+                                <Card className="overflow-hidden">
                                     <div className="h-1.5 bg-primary-600" />
                                     <CardBody className="p-8 gap-8">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-12 h-12 rounded-xl bg-primary-600 flex items-center justify-center shadow-lg">
+                                            <div className="w-12 h-12 rounded-xl bg-primary-600 flex items-center justify-center">
                                                 <Icon icon="mdi:pencil-outline" className="text-2xl text-white" />
                                             </div>
                                             <div>
@@ -364,7 +360,7 @@ export default function EditLearningPath() {
                                             <Button
                                                 type="submit"
                                                 isLoading={isSubmitting}
-                                                className="font-medium px-8 bg-primary-600 text-white shadow-lg transition-shadow"
+                                                className="font-medium px-8 bg-primary-600 text-white"
                                                 startContent={!isSubmitting && <Icon icon="mdi:content-save-outline" />}
                                             >
                                                 Save Changes
@@ -403,7 +399,7 @@ export default function EditLearningPath() {
                                     <Button
                                         startContent={<Icon icon="mdi:plus" />}
                                         onPress={handleAddCourse}
-                                        className="bg-primary-600 text-white shadow-lg transition-shadow"
+                                        className="bg-primary-600 text-white"
                                     >
                                         Add Course
                                     </Button>
@@ -438,11 +434,11 @@ export default function EditLearningPath() {
                                     ) : (
                                         pathCourses.map((course, index) => (
                                             <motion.div key={course.id} variants={cardVariants}>
-                                                <Card className="border border-gray-200/60 dark:border-gray-800 shadow-md hover:shadow-lg transition-all duration-300 group">
+                                                <Card className="group">
                                                     <CardBody className="p-4">
                                                         <div className="flex justify-between items-start">
                                                             <div className="flex gap-4 items-start flex-1">
-                                                                <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary-600 text-white font-bold text-lg shadow-lg">
+                                                                <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary-600 text-white font-bold text-lg">
                                                                     {course.sequenceOrder || index + 1}
                                                                 </div>
                                                                 <div className="space-y-1 flex-1">
@@ -591,7 +587,7 @@ export default function EditLearningPath() {
                             <Button
                                 type="submit"
                                 isLoading={isCourseSaving}
-                                className="bg-primary-600 text-white shadow-lg"
+                                className="bg-primary-600 text-white"
                             >
                                 Add Course
                             </Button>

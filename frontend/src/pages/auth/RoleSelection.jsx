@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Card, CardBody, Button } from "@heroui/react";
+import { Card, CardBody, Button } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 import { useAuth } from '@/context/AuthContext';
@@ -124,7 +124,7 @@ export default function RoleSelection() {
                 transition={{ duration: 0.5 }}
                 className="w-full max-w-4xl"
             >
-                <Card className="border border-gray-200 dark:border-gray-800">
+                <Card>
                     <CardBody className="p-8">
                         {/* Header */}
                         <div className="text-center mb-8">
@@ -133,7 +133,7 @@ export default function RoleSelection() {
                                     <Icon icon="mdi:account-switch" className="text-4xl text-white" />
                                 </div>
                             </div>
-                            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                            <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-2">
                                 Select Your Role
                             </h1>
                             <p className="text-gray-600 dark:text-gray-400">

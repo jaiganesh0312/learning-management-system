@@ -1,6 +1,6 @@
 import formatDuration from '@/utils/formatDuration';
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, Button, Chip } from "@heroui/react";
+import { Card, CardBody, Button, Chip } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -96,7 +96,7 @@ export default function CreatorCourseList() {
     if (loading) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -113,13 +113,13 @@ export default function CreatorCourseList() {
                             label: "Create Course",
                             icon: "mdi:folder-plus",
                             onClick: () => navigate('/creator/courses/create'),
-                            className: "bg-primary-600 text-white shadow-lg transition-shadow"
+                            className: "bg-primary-600 text-white"
                         }
                     ]}
                 />
 
                 {courses.length > 0 ? (
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <DataTable
                                 data={tableData}

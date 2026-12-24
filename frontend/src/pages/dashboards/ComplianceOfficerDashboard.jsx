@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody } from "@heroui/react";
+import { Card, CardBody } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { Link } from 'react-router-dom';
 import { motion } from "framer-motion";
@@ -34,10 +34,10 @@ export default function ComplianceOfficerDashboard() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-                    <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Compliance Dashboard</h1>
+                    <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-2">Compliance Dashboard</h1>
                     <p className="text-gray-600 dark:text-gray-400">Monitor training compliance and certification status</p>
                 </motion.div>
 
@@ -50,10 +50,10 @@ export default function ComplianceOfficerDashboard() {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <Link to="/compliance/reports">
-                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-primary-500 transition-all cursor-pointer">
+                        <Card className="hover:border-primary-500 cursor-pointer">
                             <CardBody className="p-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                    <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center">
                                         <Icon icon="mdi:file-chart" className="text-2xl text-primary-600" />
                                     </div>
                                     <div>
@@ -66,10 +66,10 @@ export default function ComplianceOfficerDashboard() {
                     </Link>
 
                     <Link to="/compliance/certifications">
-                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-success-500 transition-all cursor-pointer">
+                        <Card className="hover:border-success-500 cursor-pointer">
                             <CardBody className="p-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-success-100 dark:bg-success-900 rounded-xl flex items-center justify-center">
+                                    <div className="w-10 h-10 bg-success-50 dark:bg-success-500/15 rounded-lg flex items-center justify-center">
                                         <Icon icon="mdi:certificate" className="text-2xl text-success-600" />
                                     </div>
                                     <div>
@@ -82,10 +82,10 @@ export default function ComplianceOfficerDashboard() {
                     </Link>
 
                     <Link to="/compliance/overdue">
-                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-danger-500 transition-all cursor-pointer">
+                        <Card className="hover:border-danger-500 cursor-pointer">
                             <CardBody className="p-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-danger-100 dark:bg-danger-900 rounded-xl flex items-center justify-center">
+                                    <div className="w-10 h-10 bg-danger-50 dark:bg-danger-500/15 rounded-lg flex items-center justify-center">
                                         <Icon icon="mdi:alert-circle" className="text-2xl text-danger-600" />
                                     </div>
                                     <div>

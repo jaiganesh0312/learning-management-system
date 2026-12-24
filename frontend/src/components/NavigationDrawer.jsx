@@ -1,11 +1,38 @@
-import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Drawer, DrawerContent, DrawerHeader, DrawerBody, DrawerFooter, Button, Avatar, Divider, Chip } from "@heroui/react";
+import * as Dialog from '@radix-ui/react-dialog';
 import { Icon } from "@iconify/react";
 import { useAuth } from '../context/AuthContext';
-import { motion } from "framer-motion";
+import { Avatar } from "@/components/ui";
+import BrandMark from '@/components/layout/BrandMark';
+import { cn } from '@/lib/utils';
 
-export default function NavigationDrawer({ isOpen, onClose }) {
+const QUICK_LINKS = [
+    { name: 'My Profile', path: '/profile', icon: 'mdi:account' },
+    { name: 'Settings', path: '/settings', icon: 'mdi:cog' },
+    { name: 'Help & Support', path: '/help', icon: 'mdi:help-circle' },
+];
+
+const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400';
+
+function NavLink({ item, active, onClick }) {
+    return (
+        <Link
+            to={item.path}
+            onClick={onClick}
+            aria-current={active ? 'page' : undefined}
+            className={cn(
+                'relative flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors', focusRing,
+                active ? 'bg-primary-500/15 text-white' : 'text-navy-muted hover:bg-white/5 hover:text-white'
+            )}
+        >
+            {active && <span aria-hidden className="absolute inset-y-1.5 left-0 w-[3px] rounded-full bg-primary-400" />}
+            <Icon icon={item.icon} className={cn('text-lg', active && 'text-primary-300')} />
+            {item.name}
+        </Link>
+    );
+}
+
+export function SidebarContent({ onNavigate, onClose }) {
     const { user, activeRole, logout } = useAuth();
     const location = useLocation();
 
@@ -114,199 +141,82 @@ export default function NavigationDrawer({ isOpen, onClose }) {
 
     const sections = getNavigationSections();
 
-    const isActivePath = (path) => {
-        return location.pathname === path || location.pathname.startsWith(path + '/');
-    };
-
-    const handleNavigation = () => {
-        // Close drawer on mobile after navigation
-        if (window.innerWidth < 1024) {
-            onClose();
-        }
-    };
+    // Only the most specific match is highlighted (e.g. "Create Course", not also "My Courses").
+    const activePath = [...sections.flatMap((s) => s.items), ...QUICK_LINKS]
+        .map((i) => i.path)
+        .filter((path) => location.pathname === path || location.pathname.startsWith(path + '/'))
+        .sort((a, b) => b.length - a.length)[0];
 
     const handleLogout = () => {
         logout();
-        onClose();
+        onNavigate?.();
         window.location.href = '/login';
     };
 
+    const group = (title, items) => (
+        <div key={title}>
+            <h3 className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-navy-muted/80">{title}</h3>
+            <div className="space-y-0.5">
+                {items.map((item) => (
+                    <NavLink key={item.path} item={item} active={item.path === activePath} onClick={onNavigate} />
+                ))}
+            </div>
+        </div>
+    );
+
     return (
-        <Drawer
-            isOpen={isOpen}
-            onClose={onClose}
-            placement="left"
-            size="md"
-            className="bg-white dark:bg-gray-900"
-        >
-            <DrawerContent>
-                {(onClose) => (
-                    <>
-                        <DrawerHeader className="flex flex-col gap-3 p-6 border-b border-gray-200 dark:border-gray-800">
-                            {/* Close Button */}
-                            <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center">
-                                        <Icon icon="mdi:school" className="text-2xl text-white" />
-                                    </div>
-                                    <div>
-                                        <h2 className="text-lg font-bold text-gray-900 dark:text-white">LMS</h2>
-                                        <p className="text-xs text-gray-600 dark:text-gray-400">Learning Management</p>
-                                    </div>
-                                </div>
-                                <Button
-                                    isIconOnly
-                                    variant="light"
-                                    onPress={onClose}
-                                    className="lg:hidden"
-                                >
-                                    <Icon icon="mdi:close" className="text-2xl" />
-                                </Button>
-                            </div>
-
-                            {/* User Info */}
-                            {user && (
-                                <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-xl">
-                                    <Avatar
-                                        src={user.avatarUrl}
-                                        name={`${user.firstName} ${user.lastName}`}
-                                        size="md"
-                                        isBordered
-                                        color="primary"
-                                    />
-                                    <div className="flex-1 min-w-0">
-                                        <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">
-                                            {user.firstName} {user.lastName}
-                                        </p>
-                                        <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
-                                            {user.email}
-                                        </p>
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Active Role Badge */}
-                            {activeRole && (
-                                <div className="flex items-center justify-between">
-                                    <Chip
-                                        color="primary"
-                                        variant="flat"
-                                        size="sm"
-                                        className="capitalize"
-                                        startContent={<Icon icon="mdi:shield-account" />}
-                                    >
-                                        {activeRole.displayName}
-                                    </Chip>
-                                    <Link to="/roles" onClick={handleNavigation}>
-                                        <Button
-                                            size="sm"
-                                            variant="light"
-                                            color="primary"
-                                            endContent={<Icon icon="mdi:chevron-right" />}
-                                        >
-                                            Manage Roles
-                                        </Button>
-                                    </Link>
-                                </div>
-                            )}
-                        </DrawerHeader>
-
-                        <DrawerBody className="p-0">
-                            <div className="py-4">
-                                {sections.map((section, sectionIndex) => (
-                                    <div key={sectionIndex} className="mb-6">
-                                        <h3 className="px-6 mb-2 text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider">
-                                            {section.title}
-                                        </h3>
-                                        <nav className="space-y-1 px-3">
-                                            {section.items.map((item) => {
-                                                const isActive = isActivePath(item.path);
-                                                return (
-                                                    <Link
-                                                        key={item.path}
-                                                        to={item.path}
-                                                        onClick={handleNavigation}
-                                                    >
-                                                        <motion.div
-                                                            whileHover={{ x: 4 }}
-                                                            whileTap={{ scale: 0.98 }}
-                                                            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${isActive
-                                                                    ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400'
-                                                                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
-                                                                }`}
-                                                        >
-                                                            <Icon
-                                                                icon={item.icon}
-                                                                className={`text-xl ${isActive ? 'text-primary-600 dark:text-primary-400' : ''}`}
-                                                            />
-                                                            <span className={`font-medium ${isActive ? 'font-semibold' : ''}`}>
-                                                                {item.name}
-                                                            </span>
-                                                            {isActive && (
-                                                                <div className="ml-auto w-1 h-6 bg-primary-600 dark:bg-primary-400 rounded-full" />
-                                                            )}
-                                                        </motion.div>
-                                                    </Link>
-                                                );
-                                            })}
-                                        </nav>
-                                    </div>
-                                ))}
-
-                                <Divider className="my-4" />
-
-                                {/* Quick Links */}
-                                <div className="px-3">
-                                    <h3 className="px-3 mb-2 text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider">
-                                        Quick Links
-                                    </h3>
-                                    <nav className="space-y-1">
-                                        <Link to="/profile" onClick={handleNavigation}>
-                                            <motion.div
-                                                whileHover={{ x: 4 }}
-                                                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                                            >
-                                                <Icon icon="mdi:account" className="text-xl" />
-                                                <span className="font-medium">My Profile</span>
-                                            </motion.div>
-                                        </Link>
-                                        <Link to="/settings" onClick={handleNavigation}>
-                                            <motion.div
-                                                whileHover={{ x: 4 }}
-                                                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                                            >
-                                                <Icon icon="mdi:cog" className="text-xl" />
-                                                <span className="font-medium">Settings</span>
-                                            </motion.div>
-                                        </Link>
-                                        <Link to="/help" onClick={handleNavigation}>
-                                            <motion.div
-                                                whileHover={{ x: 4 }}
-                                                className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-                                            >
-                                                <Icon icon="mdi:help-circle" className="text-xl" />
-                                                <span className="font-medium">Help & Support</span>
-                                            </motion.div>
-                                        </Link>
-                                    </nav>
-                                </div>
-                            </div>
-                        </DrawerBody>
-
-                        <DrawerFooter className="p-4 border-t border-gray-200 dark:border-gray-800">
-                            <Button
-                                color="danger"
-                                variant="flat"
-                                onPress={handleLogout}
-                                className="w-full"
-                                startContent={<Icon icon="mdi:logout" className="text-xl" />}
-                            >
-                                Logout
-                            </Button>
-                        </DrawerFooter>
-                    </>
+        <div className="flex h-full flex-col bg-navy text-white">
+            <div className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 px-5">
+                <BrandMark inverted />
+                {onClose && (
+                    <button type="button" onClick={onClose} aria-label="Close navigation" className={cn('rounded-md p-1.5 text-navy-muted hover:bg-white/10 hover:text-white', focusRing)}>
+                        <Icon icon="mdi:close" className="text-xl" />
+                    </button>
                 )}
-            </DrawerContent>
-        </Drawer>
+            </div>
+
+            <nav aria-label="Main" className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
+                {sections.map((section) => group(section.title, section.items))}
+                {group('Account', QUICK_LINKS)}
+            </nav>
+
+            <div className="shrink-0 space-y-3 border-t border-white/10 p-4">
+                {user && (
+                    <div className="flex items-center gap-3">
+                        <Avatar src={user.avatarUrl} name={`${user.firstName} ${user.lastName}`} size="md" />
+                        <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-semibold">{user.firstName} {user.lastName}</p>
+                            <p className="truncate text-xs text-navy-muted">{user.email}</p>
+                        </div>
+                        <button type="button" onClick={handleLogout} aria-label="Log out" title="Log out" className={cn('rounded-md p-2 text-navy-muted hover:bg-white/10 hover:text-white', focusRing)}>
+                            <Icon icon="mdi:logout" className="text-lg" />
+                        </button>
+                    </div>
+                )}
+                {activeRole && (
+                    <Link to="/roles" onClick={onNavigate} className={cn('flex items-center justify-between gap-2 rounded-md bg-white/5 px-3 py-2 text-xs hover:bg-white/10', focusRing)}>
+                        <span className="flex min-w-0 items-center gap-2 capitalize">
+                            <Icon icon="mdi:shield-account" className="text-base text-primary-300" />
+                            <span className="truncate">{activeRole.displayName}</span>
+                        </span>
+                        <span className="shrink-0 text-navy-muted">Manage Roles</span>
+                    </Link>
+                )}
+            </div>
+        </div>
+    );
+}
+
+export default function NavigationDrawer({ isOpen, onClose }) {
+    return (
+        <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
+            <Dialog.Portal>
+                <Dialog.Overlay className="fixed inset-0 z-50 bg-navy/60 animate-in fade-in-0 lg:hidden" />
+                <Dialog.Content aria-describedby={undefined} className="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] shadow-xl outline-none animate-in slide-in-from-left lg:hidden">
+                    <Dialog.Title className="sr-only">Navigation</Dialog.Title>
+                    <SidebarContent onNavigate={onClose} onClose={onClose} />
+                </Dialog.Content>
+            </Dialog.Portal>
+        </Dialog.Root>
     );
 }

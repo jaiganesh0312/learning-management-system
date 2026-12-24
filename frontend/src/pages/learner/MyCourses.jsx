@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, Button, Chip, Progress, Tabs, Tab } from "@heroui/react";
+import { Card, CardBody, Button, Chip, Progress, Tabs, Tab } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { Link } from 'react-router-dom';
 import { motion } from "framer-motion";
@@ -61,7 +61,7 @@ export default function MyCourses() {
     const filteredEnrollments = getFilteredEnrollments();
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="My Courses"
@@ -83,56 +83,56 @@ export default function MyCourses() {
 
                 {/* Stats Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Courses</p>
-                                    <p className="text-3xl font-bold text-gray-900 dark:text-white">{courseEnrollments.length}</p>
+                                    <p className="text-2xl font-semibold tabular-nums text-gray-900 dark:text-white">{courseEnrollments.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center">
                                     <Icon icon="mdi:book-multiple" className="text-2xl text-primary-600 dark:text-primary-400" />
                                 </div>
                             </div>
                         </CardBody>
                     </Card>
 
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">In Progress</p>
-                                    <p className="text-3xl font-bold text-warning-700 dark:text-warning-400">{courseEnrollments.filter(e => e.status === 'in_progress').length}</p>
+                                    <p className="text-2xl font-semibold tabular-nums text-warning-700 dark:text-warning-400">{courseEnrollments.filter(e => e.status === 'in_progress').length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-warning-100 dark:bg-warning-900 rounded-xl flex items-center justify-center">
+                                <div className="w-10 h-10 bg-warning-50 dark:bg-warning-500/15 rounded-lg flex items-center justify-center">
                                     <Icon icon="mdi:progress-clock" className="text-2xl text-warning-700 dark:text-warning-400" />
                                 </div>
                             </div>
                         </CardBody>
                     </Card>
 
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Completed</p>
-                                    <p className="text-3xl font-bold text-success-600 dark:text-success-400">{courseEnrollments.filter(e => e.status === 'completed').length}</p>
+                                    <p className="text-2xl font-semibold tabular-nums text-success-600 dark:text-success-400">{courseEnrollments.filter(e => e.status === 'completed').length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-success-100 dark:bg-success-900 rounded-xl flex items-center justify-center">
+                                <div className="w-10 h-10 bg-success-50 dark:bg-success-500/15 rounded-lg flex items-center justify-center">
                                     <Icon icon="mdi:check-circle" className="text-2xl text-success-600 dark:text-success-400" />
                                 </div>
                             </div>
                         </CardBody>
                     </Card>
 
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Learning Paths</p>
-                                    <p className="text-3xl font-bold text-primary-600 dark:text-primary-400">{learningPathEnrollments.length}</p>
+                                    <p className="text-2xl font-semibold tabular-nums text-primary-600 dark:text-primary-400">{learningPathEnrollments.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center">
                                     <Icon icon="mdi:folder-network" className="text-2xl text-primary-600 dark:text-primary-400" />
                                 </div>
                             </div>
@@ -141,7 +141,7 @@ export default function MyCourses() {
                 </div>
 
                 {/* Tabs Filter */}
-                <Card className="border border-gray-200 dark:border-gray-800 mb-6">
+                <Card className="mb-6">
                     <CardBody className="p-0">
                         <Tabs
                             selectedKey={selectedTab}
@@ -225,7 +225,7 @@ export default function MyCourses() {
                                     />
                                 )}
                                 {enrollment.learningPath && (
-                                    <Card className="border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-shadow">
+                                    <Card>
                                         <CardBody className="p-4">
                                             <div className="aspect-video bg-primary-600 rounded-lg mb-3 flex items-center justify-center">
                                                 <Icon icon="mdi:folder-network" className="text-6xl text-white" />

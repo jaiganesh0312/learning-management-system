@@ -1,5 +1,5 @@
 import React from 'react';
-import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button } from '@heroui/react';
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button } from "@/components/ui";
 import { Icon } from '@iconify/react';
 import { motion } from 'framer-motion';
 
@@ -47,8 +47,6 @@ export default function ConfirmModal({
             isOpen={isOpen}
             onClose={onClose}
             placement="center"
-            backdrop="blur"
-
             onKeyDown={handleKeyDown}
         >
             <ModalContent>

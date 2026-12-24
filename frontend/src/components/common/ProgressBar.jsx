@@ -1,5 +1,5 @@
 import React from 'react';
-import { Progress } from "@heroui/react";
+import { Progress } from "@/components/ui";
 import { motion } from "framer-motion";
 
 export default function ProgressBar({

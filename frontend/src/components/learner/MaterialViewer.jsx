@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardBody, Button } from "@heroui/react";
+import { Card, CardBody, Button } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import VideoPlayer from './VideoPlayer';
 import api from '@/config/axiosConfig';
@@ -17,7 +17,7 @@ export default function MaterialViewer({
 }) {
     if (!material) {
         return (
-            <Card className="border border-gray-200 dark:border-gray-800">
+            <Card>
                 <CardBody className="p-8 text-center">
                     <Icon icon="mdi:file-question" className="text-6xl text-gray-500 mx-auto mb-4" />
                     <p className="text-gray-600 dark:text-gray-400">Select a material to start learning</p>
@@ -47,7 +47,7 @@ export default function MaterialViewer({
             case 'pdf':
             case 'document':
                 return (
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-0">
                             {material.mimeType === 'application/pdf' || material.fileUrl?.endsWith('.pdf') ? (
                                 <iframe
@@ -77,7 +77,7 @@ export default function MaterialViewer({
 
             case 'link':
                 return (
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-8 text-center">
                             <Icon icon="mdi:link-variant" className="text-6xl text-primary mb-4 mx-auto" />
                             <h3 className="text-xl font-semibold mb-2">{material.title}</h3>
@@ -108,9 +108,9 @@ export default function MaterialViewer({
 
             case 'scorm':
                 return (
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-8 text-center">
-                            <Icon icon="mdi:school" className="text-6xl text-secondary-700 dark:text-secondary-400 mb-4 mx-auto" />
+                            <Icon icon="mdi:school" className="text-6xl text-primary-700 dark:text-primary-400 mb-4 mx-auto" />
                             <h3 className="text-xl font-semibold mb-2">{material.title}</h3>
                             <p className="text-gray-600 dark:text-gray-400 mb-4">
                                 SCORM content is not yet supported in this player.
@@ -128,7 +128,7 @@ export default function MaterialViewer({
 
             default:
                 return (
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-8 text-center">
                             <Icon icon="mdi:file" className="text-6xl text-gray-500 mb-4 mx-auto" />
                             <h3 className="text-xl font-semibold mb-2">{material.title}</h3>
@@ -176,7 +176,7 @@ export default function MaterialViewer({
             {renderMaterialContent()}
 
             {/* Material Info */}
-            <Card className="border border-gray-200 dark:border-gray-800">
+            <Card>
                 <CardBody className="p-4">
                     <div className="flex items-center gap-6 text-sm text-gray-600 dark:text-gray-400">
                         <div className="flex items-center gap-2">
@@ -190,7 +190,7 @@ export default function MaterialViewer({
                             </div>
                         )}
                         {material.isRequired && (
-                            <div className="flex items-center gap-2 text-secondary-700 dark:text-secondary-400 dark:text-warning-400">
+                            <div className="flex items-center gap-2 text-primary-700 dark:text-primary-400 dark:text-warning-400">
                                 <Icon icon="mdi:star" />
                                 <span>Required</span>
                             </div>

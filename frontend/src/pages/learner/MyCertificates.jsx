@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, Button, Chip, Input } from "@heroui/react";
+import { Card, CardBody, Button, Chip, Input } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { Link } from 'react-router-dom';
 import { motion } from "framer-motion";
@@ -40,7 +40,7 @@ export default function MyCertificates() {
     );
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="My Certificates"
@@ -54,26 +54,26 @@ export default function MyCertificates() {
 
                 {/* Stats */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Certificates</p>
-                                    <p className="text-3xl font-bold text-gray-900 dark:text-white">{certificates.length}</p>
+                                    <p className="text-2xl font-semibold tabular-nums text-gray-900 dark:text-white">{certificates.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-secondary-100 dark:bg-secondary-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:certificate" className="text-2xl text-secondary-700 dark:text-secondary-400 dark:text-secondary-400" />
+                                <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center">
+                                    <Icon icon="mdi:certificate" className="text-2xl text-primary-700 dark:text-primary-400 dark:text-primary-400" />
                                 </div>
                             </div>
                         </CardBody>
                     </Card>
 
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">This Month</p>
-                                    <p className="text-3xl font-bold text-success-600 dark:text-success-400">
+                                    <p className="text-2xl font-semibold tabular-nums text-success-600 dark:text-success-400">
                                         {certificates.filter(c => {
                                             const issueDate = new Date(c.issuedAt);
                                             const now = new Date();
@@ -81,19 +81,19 @@ export default function MyCertificates() {
                                         }).length}
                                     </p>
                                 </div>
-                                <div className="w-12 h-12 bg-success-100 dark:bg-success-900 rounded-xl flex items-center justify-center">
+                                <div className="w-10 h-10 bg-success-50 dark:bg-success-500/15 rounded-lg flex items-center justify-center">
                                     <Icon icon="mdi:calendar-month" className="text-2xl text-success-600 dark:text-success-400" />
                                 </div>
                             </div>
                         </CardBody>
                     </Card>
 
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">This Year</p>
-                                    <p className="text-3xl font-bold text-primary-600 dark:text-primary-400">
+                                    <p className="text-2xl font-semibold tabular-nums text-primary-600 dark:text-primary-400">
                                         {certificates.filter(c => {
                                             const issueDate = new Date(c.issuedAt);
                                             const now = new Date();
@@ -101,7 +101,7 @@ export default function MyCertificates() {
                                         }).length}
                                     </p>
                                 </div>
-                                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center">
                                     <Icon icon="mdi:calendar-year" className="text-2xl text-primary-600 dark:text-primary-400" />
                                 </div>
                             </div>
@@ -135,10 +135,10 @@ export default function MyCertificates() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ duration: 0.2 }}
                             >
-                                <Card className="border border-gray-200 dark:border-gray-800 hover:border-secondary-500 dark:hover:border-secondary-500 transition-all">
+                                <Card className="hover:border-primary-500 dark:hover:border-primary-500">
                                     <CardBody className="p-6">
                                         {/* Certificate Icon */}
-                                        <div className="w-full h-40 bg-secondary-500 rounded-xl flex items-center justify-center mb-4">
+                                        <div className="w-full h-40 bg-primary-500 rounded-xl flex items-center justify-center mb-4">
                                             <Icon icon="mdi:certificate" className="text-6xl text-white" />
                                         </div>
 

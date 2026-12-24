@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, Select, SelectItem } from "@heroui/react";
+import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, Select, SelectItem } from "@/components/ui";
 import { departmentService } from '@/services';
 
 export default function UserDepartmentModal({ isOpen, onClose, user, departments, onUpdate }) {

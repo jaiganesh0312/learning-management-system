@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardBody, CardHeader, Chip, Divider, Button } from '@heroui/react';
+import { Card, CardBody, CardHeader, Chip, Divider, Button } from "@/components/ui";
 import { Icon } from '@iconify/react';
 import { format } from 'date-fns';
 
@@ -21,7 +21,7 @@ export default function GradedAssignmentView({ submission, assignment, isLatest 
     };
 
     return (
-        <Card className={isLatest ? 'border-2 border-primary' : ''}>
+        <Card className={isLatest ? 'border-primary-500' : ''}>
             <CardHeader className="flex justify-between items-start">
                 <div>
                     <div className="flex items-center gap-2 mb-1">

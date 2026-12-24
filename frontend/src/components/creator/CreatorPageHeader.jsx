@@ -1,35 +1,8 @@
 import React from 'react';
-import { Button } from "@heroui/react";
+import { Button } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 import { useNavigate } from 'react-router-dom';
-
-const VARIANTS = {
-    quiz: {
-        gradient: "bg-primary-600",
-        shadow: "",
-    },
-    material: {
-        gradient: "bg-primary-600",
-        shadow: "",
-    },
-    default: {
-        gradient: "bg-primary-600",
-        shadow: "",
-    },
-    assignment: {
-        gradient: "bg-primary-600",
-        shadow: "",
-    },
-    learningPath: {
-        gradient: "bg-primary-600",
-        shadow: "",
-    },
-    grading: {
-        gradient: "bg-primary-600",
-        shadow: "",
-    }
-};
 
 export default function CreatorPageHeader({
     title,
@@ -37,16 +10,13 @@ export default function CreatorPageHeader({
     icon,
     actions = [],
     backUrl,
-    backLabel = "Back",
-    variant = "default"
+    backLabel = "Back"
 }) {
     const navigate = useNavigate();
-    const theme = VARIANTS[variant] || VARIANTS.default;
-
     return (
         <motion.div
             variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.3 } } }}
-            className="mb-8"
+            className="mb-6"
         >
             {/* Back Button */}
             {backUrl && (
@@ -62,11 +32,11 @@ export default function CreatorPageHeader({
 
             <div className="flex items-center justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-xl ${theme.gradient} flex items-center justify-center shadow-lg ${theme.shadow}`}>
+                    <div className={`w-10 h-10 rounded-lg bg-navy dark:bg-primary-600 flex items-center justify-center`}>
                         <Icon icon={icon} className="text-white text-lg" />
                     </div>
                     <div>
-                        <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
+                        <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
                             {title}
                         </h1>
                         {subtitle && <p className="text-sm text-gray-600 dark:text-gray-400">

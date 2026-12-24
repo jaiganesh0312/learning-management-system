@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Card, CardBody, Button, Input, Avatar } from "@heroui/react";
+import { Card, CardBody, Button, Input, Avatar } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { useAuth } from '@/context/AuthContext';
 import { PageHeader } from '@/components/common';
@@ -54,7 +54,7 @@ export default function ProfilePage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="My Profile"
@@ -75,7 +75,7 @@ export default function ProfilePage() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     {/* Profile Card */}
-                    <Card className="lg:col-span-1 border border-gray-200 dark:border-gray-800">
+                    <Card className="lg:col-span-1">
                         <CardBody className="p-6 text-center">
                             <Avatar
                                 className="w-24 h-24 mx-auto mb-4"
@@ -104,7 +104,7 @@ export default function ProfilePage() {
                     </Card>
 
                     {/* Info Card */}
-                    <Card className="lg:col-span-2 border border-gray-200 dark:border-gray-800">
+                    <Card className="lg:col-span-2">
                         <CardBody className="p-6">
                             <div className="flex justify-between items-center mb-6">
                                 <div>
@@ -233,7 +233,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Additional Settings Card */}
-                <Card className="mt-6 border border-gray-200 dark:border-gray-800">
+                <Card className="mt-6">
                     <CardBody className="p-6">
                         <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Account Actions</h3>
                         <div className="flex flex-col sm:flex-row gap-3">

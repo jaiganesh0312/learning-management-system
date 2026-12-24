@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, CardHeader, Divider, Chip, Accordion, AccordionItem } from "@heroui/react";
+import { Card, CardBody, CardHeader, Divider, Chip, Accordion, AccordionItem } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { roleService } from '@/services';
 import { PageHeader, LoadingSpinner } from '@/components/common';
@@ -37,7 +37,7 @@ export default function SystemSettingsView() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="System Settings"
@@ -57,7 +57,7 @@ export default function SystemSettingsView() {
                 </div>
 
                 {/* System Information */}
-                <Card className="border border-gray-200 dark:border-gray-800 mb-6">
+                <Card className="mb-6">
                     <CardHeader className="px-6 py-4">
                         <div>
                             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">System Information</h3>
@@ -93,7 +93,7 @@ export default function SystemSettingsView() {
                 </Card>
 
                 {/* Roles and Permissions */}
-                <Card className="border border-gray-200 dark:border-gray-800">
+                <Card>
                     <CardHeader className="px-6 py-4">
                         <div>
                             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Roles & Permissions</h3>
@@ -163,7 +163,7 @@ export default function SystemSettingsView() {
                 </Card>
 
                 {/* System Configuration */}
-                <Card className="border border-gray-200 dark:border-gray-800 mt-6">
+                <Card className="mt-6">
                     <CardHeader className="px-6 py-4">
                         <div>
                             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Audit Configuration</h3>

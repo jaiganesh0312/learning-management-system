@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Card, CardBody, Button, Input, Textarea } from "@heroui/react";
+import { Card, CardBody, Button, Input, Textarea } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { enquiryService } from '@/services';
 import { PageHeader } from '@/components/common';
@@ -51,7 +51,7 @@ export default function EnquiryPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="Contact Us"
@@ -89,7 +89,7 @@ export default function EnquiryPage() {
                         </Card>
                     </motion.div>
                 ) : (
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-8">
                             <div className="mb-6">
                                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Send us a Message</h2>
@@ -237,21 +237,21 @@ export default function EnquiryPage() {
 
                 {/* Contact Info */}
                 <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-4 text-center">
                             <Icon icon="mdi:email-fast-outline" className="text-3xl text-primary mx-auto mb-2" />
                             <h4 className="font-semibold text-gray-900 dark:text-white mb-1">Email</h4>
                             <p className="text-sm text-gray-600 dark:text-gray-400">support@example.com</p>
                         </CardBody>
                     </Card>
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-4 text-center">
                             <Icon icon="mdi:phone-in-talk-outline" className="text-3xl text-primary mx-auto mb-2" />
                             <h4 className="font-semibold text-gray-900 dark:text-white mb-1">Phone</h4>
                             <p className="text-sm text-gray-600 dark:text-gray-400">+1 (555) 123-4567</p>
                         </CardBody>
                     </Card>
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-4 text-center">
                             <Icon icon="mdi:clock-time-four-outline" className="text-3xl text-primary mx-auto mb-2" />
                             <h4 className="font-semibold text-gray-900 dark:text-white mb-1">Hours</h4>

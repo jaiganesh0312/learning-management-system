@@ -1,9 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-    Card, CardBody, Button, Input,
-    Chip, Tooltip, Pagination
-} from "@heroui/react";
+import { Card, CardBody, Button, Input, Chip, Tooltip, Pagination } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from 'framer-motion';
 import { learningPathService } from '@/services';
@@ -158,7 +155,7 @@ export default function LearningPathManager() {
     ];
 
     return (
-        <div className="min-h-screen bg-background py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial="hidden"
                 animate="visible"
@@ -176,14 +173,14 @@ export default function LearningPathManager() {
                                 label: "Create Path",
                                 icon: "mdi:plus",
                                 onClick: () => navigate('/creator/learning-paths/create'),
-                                className: "bg-primary-600 shadow-lg transition-shadow"
+                                className: "bg-primary-600"
                             }
                         ]}
                     />
                 </motion.div>
 
                 <motion.div variants={itemVariants}>
-                    <Card className="border border-gray-200/60 dark:border-gray-800 shadow-xl shadow-gray-200/50 dark:shadow-none backdrop-blur-sm">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex justify-between items-center mb-6">
                                 <Input
@@ -241,7 +238,7 @@ export default function LearningPathManager() {
                                         onChange={setPage}
                                         color="secondary"
                                         classNames={{
-                                            cursor: "bg-primary-600 shadow-md"
+                                            cursor: "bg-primary-600"
                                         }}
                                     />
                                 </motion.div>

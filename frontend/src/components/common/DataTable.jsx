@@ -1,21 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import {
-    Table,
-    TableHeader,
-    TableColumn,
-    TableBody,
-    TableRow,
-    TableCell,
-    Button,
-    Input,
-    Pagination,
-    Spinner,
-    Chip,
-    Dropdown,
-    DropdownTrigger,
-    DropdownMenu,
-    DropdownItem
-} from "@heroui/react";
+import { Button, Checkbox, Input, Pagination, Spinner } from "@/components/ui";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Icon } from "@iconify/react";
 
 export default function DataTable({
@@ -86,33 +72,30 @@ export default function DataTable({
                 <div className="flex items-center gap-2">
                     {rowActions.map((action, index) => (
                         action.isDropdown ? (
-                            <Dropdown key={index}>
-                                <DropdownTrigger>
-                                    <Button
-                                        isIconOnly
-                                        size="sm"
-                                        variant="light"
-                                    >
+                            <DropdownMenu key={index}>
+                                <DropdownMenuTrigger asChild>
+                                    <Button isIconOnly size="sm" variant="light" aria-label="Row actions">
                                         <Icon icon="mdi:dots-vertical" className="text-lg" />
                                     </Button>
-                                </DropdownTrigger>
-                                <DropdownMenu aria-label="Actions">
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent>
                                     {action.items.map((dropItem, dropIndex) => (
-                                        <DropdownItem
+                                        <DropdownMenuItem
                                             key={dropIndex}
-                                            startContent={dropItem.icon && <Icon icon={dropItem.icon} />}
-                                            color={dropItem.color}
-                                            onPress={() => dropItem.onClick(item)}
+                                            destructive={dropItem.color === 'danger'}
+                                            onSelect={() => dropItem.onClick(item)}
                                         >
+                                            {dropItem.icon && <Icon icon={dropItem.icon} />}
                                             {dropItem.label}
-                                        </DropdownItem>
+                                        </DropdownMenuItem>
                                     ))}
-                                </DropdownMenu>
-                            </Dropdown>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
                         ) : (
                             <Button
                                 key={index}
                                 isIconOnly={action.isIconOnly}
+                                aria-label={action.isIconOnly ? action.label : undefined}
                                 size="sm"
                                 variant={action.variant || "light"}
                                 color={action.color}
@@ -130,86 +113,69 @@ export default function DataTable({
         return value;
     };
 
-    const topContent = useMemo(() => {
-        if (!searchable) return null;
-
-        return (
-            <div className="flex items-center justify-between gap-3 mb-4">
-                <Input
-                    isClearable
-                    className="w-full sm:max-w-[44%]"
-                    placeholder={searchPlaceholder}
-                    startContent={<Icon icon="mdi:magnify" />}
-                    value={filterValue}
-                    onClear={() => setFilterValue("")}
-                    onValueChange={setFilterValue}
-                />
-                <div className="text-sm text-gray-600 dark:text-gray-400">
-                    Total: {filteredData.length}
-                </div>
-            </div>
-        );
-    }, [filterValue, searchable, searchPlaceholder, filteredData.length]);
-
-    const bottomContent = useMemo(() => {
-        if (!pagination || pages <= 1) return null;
-
-        return (
-            <div className="flex w-full justify-center mt-4">
-                <Pagination
-                    isCompact
-                    showControls
-                    showShadow
-                    color="primary"
-                    page={page}
-                    total={pages}
-                    onChange={setPage}
-                />
-            </div>
-        );
-    }, [pagination, page, pages]);
+    const alignClass = (align) => align === 'center' ? 'text-center' : align === 'end' ? 'text-right' : 'text-left';
+    const selectable = selectionMode !== 'none';
+    const isSelected = (id) => selectedKeys === 'all' || new Set(selectedKeys).has(id);
+    const toggle = (id, on) => {
+        const next = new Set(selectedKeys === 'all' ? data.map((d) => d.id) : selectionMode === 'multiple' ? selectedKeys : []);
+        if (on) next.add(id); else next.delete(id);
+        onSelectionChange?.(next);
+    };
+    const span = columns.length + (selectable ? 1 : 0);
 
     return (
         <div>
-            {topContent}
-            <Table
-                aria-label="Data table"
-                selectionMode={selectionMode}
-                selectedKeys={selectedKeys}
-                onSelectionChange={onSelectionChange}
-                bottomContent={bottomContent}
-                classNames={{
-                    wrapper: "border border-gray-200 dark:border-gray-800",
-                }}
-            >
-                <TableHeader columns={columns}>
-                    {(column) => (
-                        <TableColumn
-                            key={column.key}
-                            align={column.align || "start"}
-                            allowsSorting={column.sortable}
-                        >
-                            {column.label}
-                        </TableColumn>
-                    )}
+            {searchable && (
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                    <Input
+                        isClearable
+                        className="w-full sm:max-w-sm"
+                        aria-label={searchPlaceholder}
+                        placeholder={searchPlaceholder}
+                        startContent={<Icon icon="mdi:magnify" />}
+                        value={filterValue}
+                        onClear={() => setFilterValue("")}
+                        onValueChange={(v) => { setFilterValue(v); setPage(1); }}
+                    />
+                    <div className="text-sm text-muted-foreground">Total: {filteredData.length}</div>
+                </div>
+            )}
+            <Table aria-label="Data table">
+                <TableHeader>
+                    <tr>
+                        {selectable && <TableHead className="w-10"><span className="sr-only">Select</span></TableHead>}
+                        {columns.map((column) => (
+                            <TableHead key={column.key} className={alignClass(column.align)}>{column.label}</TableHead>
+                        ))}
+                    </tr>
                 </TableHeader>
-                <TableBody
-                    items={paginatedData}
-                    isLoading={loading}
-                    loadingContent={<Spinner />}
-                    emptyContent={emptyContent}
-                >
-                    {(item) => (
-                        <TableRow key={item.id || Math.random()}>
-                            {(columnKey) => (
+                <TableBody>
+                    {loading ? (
+                        <tr><td colSpan={span} className="py-12 text-center"><Spinner /></td></tr>
+                    ) : paginatedData.length === 0 ? (
+                        <tr>
+                            <td colSpan={span} className="px-4 py-12 text-center text-muted-foreground">
+                                <Icon icon="mdi:inbox-outline" className="mx-auto mb-2 text-3xl opacity-70" />
+                                {emptyContent}
+                            </td>
+                        </tr>
+                    ) : paginatedData.map((item, i) => (
+                        <TableRow key={item.id ?? i}>
+                            {selectable && (
                                 <TableCell>
-                                    {renderCell(item, columnKey)}
+                                    <Checkbox aria-label="Select row" isSelected={isSelected(item.id)} onValueChange={(on) => toggle(item.id, on)} />
                                 </TableCell>
                             )}
+                            {columns.map((column) => (
+                                <TableCell key={column.key} className={alignClass(column.align)}>{renderCell(item, column.key)}</TableCell>
+                            ))}
                         </TableRow>
-                    )}
+                    ))}
                 </TableBody>
             </Table>
+            {pagination && pages > 1 && (
+                <Pagination className="mt-4 justify-end" page={page} total={pages} onChange={setPage} />
+            )}
         </div>
     );
 }

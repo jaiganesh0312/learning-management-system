@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardBody, Chip } from "@heroui/react";
+import { Card, CardBody, Chip } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from 'framer-motion';
 
@@ -21,36 +21,11 @@ export default function AnalyticsMetricCard({
     subtitle
 }) {
     const colorSchemes = {
-        blue: {
-            gradient: 'bg-primary-600',
-            bg: 'bg-primary-50 dark:bg-primary-900/20',
-            text: 'text-primary-600 dark:text-primary-400',
-            iconBg: 'bg-primary-100 dark:bg-primary-900/30',
-        },
-        green: {
-            gradient: 'bg-primary-600',
-            bg: 'bg-success-50 dark:bg-success-900/20',
-            text: 'text-success-600 dark:text-success-400',
-            iconBg: 'bg-success-100 dark:bg-success-900/30',
-        },
-        purple: {
-            gradient: 'bg-primary-600',
-            bg: 'bg-primary-50 dark:bg-primary-900/20',
-            text: 'text-primary-600 dark:text-primary-400',
-            iconBg: 'bg-primary-100 dark:bg-primary-900/30',
-        },
-        orange: {
-            gradient: 'bg-primary-600',
-            bg: 'bg-warning-50 dark:bg-warning-900/20',
-            text: 'text-warning-700 dark:text-warning-400',
-            iconBg: 'bg-warning-100 dark:bg-warning-900/30',
-        },
-        cyan: {
-            gradient: 'bg-primary-600',
-            bg: 'bg-primary-50 dark:bg-primary-900/20',
-            text: 'text-primary-600 dark:text-primary-400',
-            iconBg: 'bg-primary-100 dark:bg-primary-900/30',
-        },
+        blue: { text: 'text-primary-600', iconBg: 'bg-primary-50 dark:bg-primary-500/15' },
+        green: { text: 'text-success-700', iconBg: 'bg-success-50 dark:bg-success-500/15' },
+        purple: { text: 'text-primary-600', iconBg: 'bg-primary-50 dark:bg-primary-500/15' },
+        orange: { text: 'text-warning-700', iconBg: 'bg-warning-50 dark:bg-warning-500/15' },
+        cyan: { text: 'text-primary-600', iconBg: 'bg-primary-50 dark:bg-primary-500/15' },
     };
 
     const scheme = colorSchemes[color] || colorSchemes.blue;
@@ -60,16 +35,14 @@ export default function AnalyticsMetricCard({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            whileHover={{ y: -4 }}
         >
-            <Card className={`border border-gray-200/60 dark:border-gray-800 shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden ${scheme.bg}`}>
-                <div className={`h-1 ${scheme.gradient}`} />
-                <CardBody className="p-6">
+            <Card className="h-full">
+                <CardBody>
                     <div className="flex items-start justify-between">
                         <div className="flex-1">
                             <div className="flex items-center gap-3 mb-3">
-                                <div className={`w-12 h-12 rounded-xl ${scheme.iconBg} flex items-center justify-center`}>
-                                    <Icon icon={icon} className={`text-2xl ${scheme.text}`} />
+                                <div className={`w-10 h-10 rounded-lg ${scheme.iconBg} flex items-center justify-center`}>
+                                    <Icon icon={icon} className={`text-xl ${scheme.text}`} />
                                 </div>
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400">{label}</p>
@@ -80,7 +53,7 @@ export default function AnalyticsMetricCard({
                             </div>
 
                             <div className="flex items-end gap-2">
-                                <p className="text-3xl font-bold text-gray-900 dark:text-white">
+                                <p className="text-2xl font-semibold tabular-nums text-gray-900 dark:text-white">
                                     {value}
                                 </p>
 

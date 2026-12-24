@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Card, CardBody, Button, Input } from "@heroui/react";
+import { Card, CardBody, Button, Input } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -66,7 +66,7 @@ export default function Register() {
                 transition={{ duration: 0.5 }}
                 className="w-full max-w-2xl"
             >
-                <Card className="border border-gray-200 dark:border-gray-800">
+                <Card>
                     <CardBody className="p-8">
                         {/* Logo and Title */}
                         <div className="text-center mb-8">
@@ -75,7 +75,7 @@ export default function Register() {
                                     <Icon icon="mdi:school" className="text-4xl text-white" />
                                 </div>
                             </div>
-                            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                            <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-2">
                                 Create an Account
                             </h1>
                             <p className="text-gray-600 dark:text-gray-400">

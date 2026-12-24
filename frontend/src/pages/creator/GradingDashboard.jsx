@@ -1,9 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-    Card, CardBody, Button, Input,
-    Chip, Tooltip, Pagination, Select, SelectItem,
-    Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Textarea
-} from "@heroui/react";
+import { Card, CardBody, Button, Input, Chip, Tooltip, Pagination, Select, SelectItem, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Textarea } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from 'framer-motion';
 import { assessmentService } from '@/services';
@@ -133,7 +129,7 @@ export default function GradingDashboard() {
     ];
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -147,7 +143,7 @@ export default function GradingDashboard() {
                     variant="grading"
                 />
 
-                <Card className="border border-gray-200 dark:border-gray-800">
+                <Card>
                     <CardBody className="p-6">
                         <div className="flex flex-col md:flex-row justify-between gap-4 mb-6">
                             <Input

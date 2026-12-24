@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardBody, Button, Input, Select, SelectItem } from "@heroui/react";
+import { Card, CardBody, Button, Input, Select, SelectItem } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { courseService } from '@/services';
 import CreatorPageHeader from '@/components/creator/CreatorPageHeader';
@@ -116,7 +116,7 @@ export default function CreateCourseMaterial() {
 
     return (
         <motion.div
-            className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8"
+            className="py-6 lg:py-8"
             initial="hidden"
             animate="visible"
             variants={{
@@ -139,7 +139,7 @@ export default function CreateCourseMaterial() {
                     variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.3 } } }}
                 >
                     <form onSubmit={handleSubmit(onSubmit)}>
-                        <Card className="border border-gray-200 dark:border-gray-800 shadow-sm">
+                        <Card>
                             <CardBody className="p-8 gap-6">
                                 <Controller
                                     name="title"
@@ -303,7 +303,7 @@ export default function CreateCourseMaterial() {
                                     <Button
                                         type="submit"
                                         isLoading={uploading}
-                                        className="bg-primary-600 text-white shadow-lg font-medium px-8"
+                                        className="bg-primary-600 text-white font-medium px-8"
                                         startContent={!uploading && <Icon icon="mdi:upload" />}
                                     >
                                         Upload Material

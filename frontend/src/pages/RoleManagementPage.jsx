@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Card, CardBody, CardHeader, Button, Chip, Divider } from "@heroui/react";
+import { Card, CardBody, CardHeader, Button, Chip, Divider } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 import { useAuth } from '@/context/AuthContext';
@@ -103,7 +103,7 @@ export default function RoleManagementPage() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <motion.div
@@ -111,7 +111,7 @@ export default function RoleManagementPage() {
                     animate={{ opacity: 1, y: 0 }}
                     className="mb-8"
                 >
-                    <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                    <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-2">
                         Role Management
                     </h1>
                     <p className="text-gray-600 dark:text-gray-400">
@@ -151,7 +151,7 @@ export default function RoleManagementPage() {
                         Current Active Role
                     </h2>
                     {activeRole && (
-                        <Card className="border-2 border-primary-500 dark:border-primary-500">
+                        <Card className="border-primary-500">
                             <CardBody className="p-6">
                                 <div className="flex items-center gap-4">
                                     <div className={`w-16 h-16 rounded-2xl ${getRoleColor(activeRole.name).bg} flex items-center justify-center`}>

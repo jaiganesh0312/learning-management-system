@@ -1,18 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { complianceService, departmentService, learningPathService } from '@/services';
 import { PageHeader, LoadingSpinner, DataTable } from '@/components/common';
-import {
-    Card,
-    CardBody,
-    Button,
-    Select,
-    SelectItem,
-    Chip,
-    Progress,
-    Tabs,
-    Tab,
-    addToast
-} from '@heroui/react';
+import { Card, CardBody, Button, Select, SelectItem, Chip, Progress, Tabs, Tab, addToast } from "@/components/ui";
 import { Icon } from '@iconify/react';
 import { motion } from 'framer-motion';
 
@@ -212,7 +201,7 @@ export default function ComplianceTrackingView() {
     if (loading) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

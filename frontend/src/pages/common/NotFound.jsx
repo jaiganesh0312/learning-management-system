@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardBody, Button } from "@heroui/react";
+import { Card, CardBody, Button } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from "framer-motion";
@@ -60,33 +60,33 @@ export default function NotFound() {
     return (
         <div className="min-h-screen w-full bg-background">
             {/* Hero Section */}
-            <section className="py-20 px-4">
+            <section className="py-16 px-4">
                 <div className="max-w-7xl mx-auto">
                     <motion.div
                         initial="hidden"
                         whileInView="show"
                         viewport={{ once: true }}
                         variants={stagger}
-                        className="grid lg:grid-cols-2 gap-12 items-center"
+                        className="flex flex-col items-center"
                     >
                         <motion.div
                             variants={fadeInUp}
-                            className="text-center lg:text-left"
+                            className="max-w-xl text-center"
                         >
                             <div className="mb-8">
-                                <div className="text-8xl md:text-9xl font-bold text-danger-500 dark:text-danger-400 mb-4">
+                                <div className="text-6xl font-semibold tabular-nums text-primary-600 mb-3">
                                     404
                                 </div>
-                                <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+                                <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-6">
                                     Page Not Found
                                 </h1>
-                                <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">
+                                <p className="text-base text-muted-foreground mb-8">
                                     The page you're looking for doesn't exist or has been moved.
                                     Don't worry, we'll help you find what you need.
                                 </p>
                             </div>
 
-                            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center">
                                 <Button
                                     as={Link}
                                     to="/"
@@ -121,52 +121,12 @@ export default function NotFound() {
                                 </Button>
                             </div>
                         </motion.div>
-
-                        <motion.div variants={fadeInUp} className="flex justify-center">
-                            <div className="relative">
-                                {/* Animated Illustration using Icons instead of Image */}
-                                <div className="w-full max-w-md aspect-square rounded-xl bg-danger-100 dark:bg-danger-900/30 shadow-2xl flex items-center justify-center p-8 relative overflow-hidden">
-                                    {/* Background Pattern */}
-                                    <div className="absolute inset-0 opacity-10">
-                                        <div className="absolute top-10 left-10 w-32 h-32 bg-primary-500 rounded-full blur-3xl"></div>
-                                        <div className="absolute bottom-10 right-10 w-32 h-32 bg-danger-500 rounded-full blur-3xl"></div>
-                                    </div>
-
-                                    {/* Center Icon */}
-                                    <motion.div
-                                        animate={{
-                                            scale: [1, 1.1, 1],
-                                            rotate: [0, 5, -5, 0]
-                                        }}
-                                        transition={{
-                                            duration: 4,
-                                            repeat: Infinity,
-                                            ease: "easeInOut"
-                                        }}
-                                        className="relative z-10"
-                                    >
-                                        <Icon
-                                            icon="mdi:map-marker-question-outline"
-                                            className="w-48 h-48 text-danger-500 dark:text-danger-400"
-                                        />
-                                    </motion.div>
-                                </div>
-
-                                {/* Decorative Badge */}
-                                <div className="absolute -top-4 -right-4 w-24 h-24 bg-danger-500 dark:bg-danger-600 rounded-full flex items-center justify-center shadow-xl">
-                                    <Icon
-                                        icon="mdi:help-circle"
-                                        className="w-12 h-12 text-white"
-                                    />
-                                </div>
-                            </div>
-                        </motion.div>
                     </motion.div>
                 </div>
             </section>
 
             {/* Quick Links Section */}
-            <section className="py-20 px-4 bg-white dark:bg-gray-800">
+            <section className="py-12 px-4 border-y border-border bg-card">
                 <div className="max-w-7xl mx-auto">
                     <motion.div
                         initial="hidden"
@@ -174,11 +134,11 @@ export default function NotFound() {
                         viewport={{ once: true }}
                         variants={stagger}
                     >
-                        <motion.div variants={fadeInUp} className="text-center mb-16">
-                            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
+                        <motion.div variants={fadeInUp} className="text-center mb-8">
+                            <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">
                                 Popular Pages
                             </h2>
-                            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                            <p className="text-base text-muted-foreground max-w-3xl mx-auto">
                                 Here are some popular pages you might be looking for
                             </p>
                         </motion.div>
@@ -187,13 +147,13 @@ export default function NotFound() {
                             {quickLinks.filter(link => link.show).map((link, index) => (
                                 <motion.div key={index} variants={fadeInUp}>
                                     <Card
-                                        as={Link}
-                                        to={link.link}
-                                        isPressable
-                                        className="h-full hover:shadow-xl transition-all duration-300 hover:scale-105"
+ as={Link}
+ to={link.link}
+ isPressable
+ className="h-full"
                                     >
                                         <CardBody className="p-6 text-center">
-                                            <div className="w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                                            <div className="w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-xl flex items-center justify-center mx-auto mb-4">
                                                 <Icon
                                                     icon={link.icon}
                                                     className="w-8 h-8 text-primary-600 dark:text-primary-400"
@@ -219,7 +179,7 @@ export default function NotFound() {
             </section>
 
             {/* Help Section */}
-            <section className="py-20 px-4">
+            <section className="py-12 px-4">
                 <div className="max-w-4xl mx-auto text-center">
                     <motion.div
                         initial="hidden"
@@ -227,9 +187,9 @@ export default function NotFound() {
                         viewport={{ once: true }}
                         variants={fadeInUp}
                     >
-                        <Card className="p-8 shadow-xl">
+                        <Card className="p-8">
                             <CardBody className="space-y-6">
-                                <div className="w-20 h-20 bg-success-100 dark:bg-success-900/30 rounded-full flex items-center justify-center mx-auto">
+                                <div className="w-20 h-20 bg-success-100 dark:bg-success-900/30 rounded-xl flex items-center justify-center mx-auto">
                                     <Icon
                                         icon="mdi:headset"
                                         className="w-10 h-10 text-success-600 dark:text-success-400"

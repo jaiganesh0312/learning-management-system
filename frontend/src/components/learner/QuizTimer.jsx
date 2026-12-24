@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Card, CardBody, Chip } from '@heroui/react';
+import { Card, CardBody, Chip } from "@/components/ui";
 import { Icon } from '@iconify/react';
 
 export default function QuizTimer({ initialTime, onTimeUp }) {

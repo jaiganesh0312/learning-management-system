@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { reportingService } from '@/services';
 import { PageHeader, LoadingSpinner, StatCard } from '@/components/common';
-import { Card, CardBody, CardHeader, Progress, Button, Chip, Tabs, Tab } from '@heroui/react';
+import { Card, CardBody, CardHeader, Progress, Button, Chip, Tabs, Tab } from "@/components/ui";
 import { Icon } from '@iconify/react';
 import { useNavigate } from 'react-router-dom';
 
@@ -34,7 +34,7 @@ export default function ComplianceOfficerDashboard() {
         <Card
             isPressable
             onPress={() => navigate(path)}
-            className="border border-gray-200 dark:border-gray-800 hover:scale-[1.02] transition-transform"
+            className="border border-gray-200 dark:border-gray-800"
         >
             <CardBody className="p-4">
                 <div className="flex items-start gap-4">
@@ -52,7 +52,7 @@ export default function ComplianceOfficerDashboard() {
     );
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="Compliance Dashboard"
@@ -97,7 +97,7 @@ export default function ComplianceOfficerDashboard() {
                     <div className="lg:col-span-2 space-y-8">
 
                         {/* Compliance Status & Paths */}
-                        <Card className="border border-gray-200 dark:border-gray-800">
+                        <Card>
                             <CardHeader className="flex justify-between items-center px-6 py-4 border-b border-gray-100 dark:border-gray-800">
                                 <h3 className="text-lg font-semibold flex items-center gap-2">
                                     <Icon icon="mdi:road-variant" className="text-primary-600" />
@@ -156,7 +156,7 @@ export default function ComplianceOfficerDashboard() {
                         </Card>
 
                         {/* Alerts & Attention Items */}
-                        <Card className="border border-gray-200 dark:border-gray-800">
+                        <Card>
                             <CardBody className="p-0">
                                 <Tabs
                                     aria-label="Compliance Alerts"

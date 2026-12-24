@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, CardHeader, Button, Chip, Tabs, Tab, Progress } from "@heroui/react";
+import { Card, CardBody, CardHeader, Button, Chip, Tabs, Tab, Progress } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -35,7 +35,7 @@ export default function CreatorAnalytics() {
         <Card
             isPressable
             onPress={() => navigate(path)}
-            className="border border-gray-200 dark:border-gray-800 hover:scale-[1.02] transition-transform"
+            className="border border-gray-200 dark:border-gray-800"
         >
             <CardBody className="p-4">
                 <div className="flex items-start gap-4">
@@ -53,7 +53,7 @@ export default function CreatorAnalytics() {
     );
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -113,7 +113,7 @@ export default function CreatorAnalytics() {
                     <div className="lg:col-span-2 space-y-8">
 
                         {/* My Courses */}
-                        <Card className="border border-gray-200 dark:border-gray-800">
+                        <Card>
                             <CardHeader className="flex justify-between items-center px-6 py-4 border-b border-gray-100 dark:border-gray-800">
                                 <h3 className="text-lg font-semibold flex items-center gap-2">
                                     <Icon icon="mdi:book-open-page-variant" className="text-primary-600" />
@@ -186,7 +186,7 @@ export default function CreatorAnalytics() {
                         </Card>
 
                         {/* Recent Activity */}
-                        <Card className="border border-gray-200 dark:border-gray-800">
+                        <Card>
                             <CardBody className="p-0">
                                 <Tabs
                                     aria-label="Recent Activity"

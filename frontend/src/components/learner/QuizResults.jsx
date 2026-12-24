@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Card, CardBody, CardHeader, Button, Chip, Divider, Accordion, AccordionItem } from '@heroui/react';
+import { Card, CardBody, CardHeader, Button, Chip, Divider, Accordion, AccordionItem } from "@/components/ui";
 import { Icon } from '@iconify/react';
 
 export default function QuizResults({
@@ -102,7 +102,7 @@ export default function QuizResults({
                     </div>
 
                     {/* Title */}
-                    <h1 className="text-3xl font-bold mb-2">
+                    <h1 className="text-2xl font-semibold tracking-tight mb-2">
                         {isPassed ? 'Congratulations!' : 'Quiz Completed'}
                     </h1>
                     <p className="text-gray-600 dark:text-gray-400 mb-6">
@@ -116,14 +116,14 @@ export default function QuizResults({
                     <div className="flex justify-center gap-8 mb-6">
                         <div>
                             <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Score</p>
-                            <p className="text-4xl font-bold text-primary">
+                            <p className="text-3xl font-semibold tabular-nums text-primary">
                                 {score} / {totalScore}
                             </p>
                         </div>
                         <Divider orientation="vertical" className="h-16" />
                         <div>
                             <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Percentage</p>
-                            <p className="text-4xl font-bold text-primary">
+                            <p className="text-3xl font-semibold tabular-nums text-primary">
                                 {percentage.toFixed(1)}%
                             </p>
                         </div>

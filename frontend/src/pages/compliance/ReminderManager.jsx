@@ -1,21 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { complianceService, departmentService, learningPathService, roleService } from '@/services';
 import { PageHeader, LoadingSpinner } from '@/components/common';
-import {
-    Card,
-    CardBody,
-    Button,
-    Input,
-    Textarea,
-    Select,
-    SelectItem,
-    RadioGroup,
-    Radio,
-    Tabs,
-    Tab,
-    Chip,
-    addToast
-} from '@heroui/react';
+import { Card, CardBody, Button, Input, Textarea, Select, SelectItem, RadioGroup, Radio, Tabs, Tab, Chip, addToast } from "@/components/ui";
 import { Icon } from '@iconify/react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -167,7 +153,7 @@ export default function ReminderManager() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="Reminders & Escalations"

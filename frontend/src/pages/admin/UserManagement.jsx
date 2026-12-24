@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, Button, Chip } from "@heroui/react";
+import { Card, CardBody, Button, Chip } from "@/components/ui";
 import UserRoleModal from "@/components/admin/UserRoleModal";
 import UserDepartmentModal from "@/components/admin/UserDepartmentModal";
 import { Icon } from "@iconify/react";
@@ -106,15 +106,15 @@ export default function UserManagement() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-start justify-between gap-4 flex-wrap mb-6">
                     <div className="flex items-start gap-4 flex-1">
-                        <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center flex-shrink-0">
                             <Icon icon="mdi:account-multiple" className="text-2xl text-primary-600 dark:text-primary-400" />
                         </div>
                         <div>
-                            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                            <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-2">
                                 User Management
                             </h1>
                             <p className="text-gray-600 dark:text-gray-400">
@@ -126,28 +126,28 @@ export default function UserManagement() {
 
                 {/* Stats */}
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Users</p>
-                                    <p className="text-3xl font-bold text-gray-900 dark:text-white">{users.length}</p>
+                                    <p className="text-2xl font-semibold tabular-nums text-gray-900 dark:text-white">{users.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center">
                                     <Icon icon="mdi:account-group" className="text-2xl text-primary-600" />
                                 </div>
                             </div>
                         </CardBody>
                     </Card>
 
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Verified Users</p>
-                                    <p className="text-3xl font-bold text-success-600">{users.filter(u => u.isEmailVerified).length}</p>
+                                    <p className="text-2xl font-semibold tabular-nums text-success-600">{users.filter(u => u.isEmailVerified).length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-success-100 dark:bg-success-900 rounded-xl flex items-center justify-center">
+                                <div className="w-10 h-10 bg-success-50 dark:bg-success-500/15 rounded-lg flex items-center justify-center">
                                     <Icon icon="mdi:account-check" className="text-2xl text-success-600" />
                                 </div>
                             </div>
@@ -156,28 +156,28 @@ export default function UserManagement() {
 
 
 
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Roles</p>
-                                    <p className="text-3xl font-bold text-primary-600">{roles.length}</p>
+                                    <p className="text-2xl font-semibold tabular-nums text-primary-600">{roles.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                <div className="w-10 h-10 bg-primary-50 dark:bg-primary-500/15 rounded-lg flex items-center justify-center">
                                     <Icon icon="mdi:shield-account" className="text-2xl text-primary-600" />
                                 </div>
                             </div>
                         </CardBody>
                     </Card>
 
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Departments</p>
-                                    <p className="text-3xl font-bold text-warning-700">{departments.length}</p>
+                                    <p className="text-2xl font-semibold tabular-nums text-warning-700">{departments.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-warning-100 dark:bg-warning-900 rounded-xl flex items-center justify-center">
+                                <div className="w-10 h-10 bg-warning-50 dark:bg-warning-500/15 rounded-lg flex items-center justify-center">
                                     <Icon icon="mdi:office-building" className="text-2xl text-warning-700" />
                                 </div>
                             </div>
@@ -186,7 +186,7 @@ export default function UserManagement() {
                 </div>
 
                 {/* User Table */}
-                <Card className="border border-gray-200 dark:border-gray-800">
+                <Card>
                     <CardBody className="p-6">
                         <DataTable
                             data={tableData}

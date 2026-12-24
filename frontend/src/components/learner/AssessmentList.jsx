@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardBody, CardHeader, Chip, Divider, Button } from '@heroui/react';
+import { Card, CardBody, CardHeader, Chip, Divider, Button } from "@/components/ui";
 import { Icon } from '@iconify/react';
 import { useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
@@ -75,7 +75,7 @@ export default function AssessmentList({ assessments, courseId }) {
                             const isAvailable = statusColor === 'success';
 
                             return (
-                                <Card key={quiz.id} isPressable={isAvailable} className="hover:scale-[1.02] transition-transform">
+                                <Card key={quiz.id} isPressable={isAvailable}>
                                     <CardHeader className="flex justify-between items-start">
                                         <div className="flex-1">
                                             <h4 className="font-semibold text-lg mb-1">{quiz.title}</h4>
@@ -157,7 +157,7 @@ export default function AssessmentList({ assessments, courseId }) {
                             const status = getAssignmentStatus(assignment);
 
                             return (
-                                <Card key={assignment.id} isPressable className="hover:scale-[1.02] transition-transform">
+                                <Card key={assignment.id} isPressable>
                                     <CardHeader className="flex justify-between items-start">
                                         <div className="flex-1">
                                             <h4 className="font-semibold text-lg mb-1">{assignment.title}</h4>

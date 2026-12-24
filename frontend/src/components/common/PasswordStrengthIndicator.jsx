@@ -1,5 +1,5 @@
 import React from 'react';
-import { Progress, Chip } from "@heroui/react";
+import { Progress, Chip } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 

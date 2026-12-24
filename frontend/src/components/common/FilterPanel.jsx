@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardBody, Button, Select, SelectItem, Input, DatePicker, Chip } from "@heroui/react";
+import { Card, CardBody, Button, Select, SelectItem, Input, Chip } from "@/components/ui";
 import { Icon } from "@iconify/react";
 
 export default function FilterPanel({
@@ -101,7 +101,7 @@ export default function FilterPanel({
     };
 
     return (
-        <Card className="border border-gray-200 dark:border-gray-800">
+        <Card>
             <CardBody className="p-6">
                 <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2">

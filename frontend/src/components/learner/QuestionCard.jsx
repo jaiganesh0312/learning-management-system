@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardBody, CardFooter, Button, RadioGroup, Radio, Input, Divider, Chip } from '@heroui/react';
+import { Card, CardBody, CardFooter, Button, RadioGroup, Radio, Input, Divider, Chip } from "@/components/ui";
 import { Icon } from '@iconify/react';
 
 export default function QuestionCard({
@@ -93,7 +93,7 @@ export default function QuestionCard({
     };
 
     return (
-        <Card className="shadow-lg">
+        <Card>
             <CardBody className="gap-6 p-6">
                 {/* Question Header */}
                 <div className="flex items-start gap-4">

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardBody, Button, Progress, Chip, Divider } from "@heroui/react";
+import { Card, CardBody, Button, Progress, Chip, Divider } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from "framer-motion";
 import { enrollmentService } from '@/services';
@@ -124,7 +124,7 @@ export default function CoursePlayer() {
     const totalCount = materials.length;
     const overallProgress = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+        <div className="min-h-full">
             {/* Top Bar */}
             <div className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-10">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -162,7 +162,7 @@ export default function CoursePlayer() {
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
                     {/* Materials Sidebar */}
                     <div className="lg:col-span-1">
-                        <Card className="border border-gray-200 dark:border-gray-800 sticky top-24">
+                        <Card className="sticky top-24">
                             <CardBody className="p-4">
                                 <h2 className="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                                     <Icon icon="mdi:playlist-play" className="text-xl" />
@@ -263,7 +263,7 @@ export default function CoursePlayer() {
                                 onComplete={handleMaterialComplete}
                             />
                         ) : (
-                            <Card className="border border-gray-200 dark:border-gray-800">
+                            <Card>
                                 <CardBody className="p-12 text-center">
                                     <Icon icon="mdi:book-open-page-variant" className="text-6xl text-gray-500 mx-auto mb-4" />
                                     <p className="text-gray-600 dark:text-gray-400">

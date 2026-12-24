@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Card, CardBody, CardHeader, Button, Textarea, Divider, Chip, addToast } from '@heroui/react';
+import { Card, CardBody, CardHeader, Button, Textarea, Divider, Chip, addToast } from "@/components/ui";
 import { Icon } from '@iconify/react';
 import assessmentService from '@/services/assessmentService';
 import { ConfirmModal } from '@/components/common';

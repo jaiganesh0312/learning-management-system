@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody } from "@heroui/react";
+import { Card, CardBody } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -40,7 +40,7 @@ export default function SuperAdminDashboard() {
         <Card
             isPressable
             onPress={() => navigate(path)}
-            className="border border-gray-200 dark:border-gray-800 hover:scale-[1.02] transition-transform"
+            className="border border-gray-200 dark:border-gray-800"
         >
             <CardBody className="p-4">
                 <div className="flex items-start gap-4">
@@ -58,7 +58,7 @@ export default function SuperAdminDashboard() {
     );
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}

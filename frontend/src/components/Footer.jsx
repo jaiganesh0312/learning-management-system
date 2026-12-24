@@ -29,17 +29,17 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 mt-auto">
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+    <footer className="bg-card border-t border-border mt-auto">
+      <div className="max-w-7xl mx-auto px-6 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-6">
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center">
+              <div className="w-9 h-9 bg-navy dark:bg-primary-600 rounded-lg flex items-center justify-center">
                 <Icon icon="mdi:school" className="text-2xl text-white" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xl font-bold text-gray-900 dark:text-white">LMS</span>
+                <span className="text-base font-bold text-gray-900 dark:text-white">LMS</span>
                 <span className="text-xs text-gray-600 dark:text-gray-400">Learning Management</span>
               </div>
             </div>
@@ -64,15 +64,15 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Quick Links</h4>
-            <ul className="space-y-3">
+            <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Quick Links</h4>
+            <ul className="space-y-2">
               {links.map((link) => (
                 <li key={link.name}>
                   <Link
                     to={link.to}
                     className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors group"
                   >
-                    <Icon icon={link.icon} className="text-base group-hover:scale-110 transition-transform" />
+                    <Icon icon={link.icon} className="text-base" />
                     {link.name}
                   </Link>
                 </li>
@@ -82,15 +82,15 @@ export default function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Resources</h4>
-            <ul className="space-y-3">
+            <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Resources</h4>
+            <ul className="space-y-2">
               {resources.map((resource) => (
                 <li key={resource.name}>
                   <Link
                     to={resource.to}
                     className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors group"
                   >
-                    <Icon icon={resource.icon} className="text-base group-hover:scale-110 transition-transform" />
+                    <Icon icon={resource.icon} className="text-base" />
                     {resource.name}
                   </Link>
                 </li>
@@ -100,8 +100,8 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-semibold text-gray-900 dark:text-white mb-4">Get in Touch</h4>
-            <div className="space-y-3">
+            <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Get in Touch</h4>
+            <div className="space-y-2">
               <p className="text-sm text-gray-600 dark:text-gray-400 flex items-start gap-2">
                 <Icon icon="mdi:email" className="text-lg mt-0.5 flex-shrink-0" />
                 <span>support@lms.example.com</span>

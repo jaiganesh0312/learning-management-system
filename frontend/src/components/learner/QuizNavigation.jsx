@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardBody, CardHeader, Button, Divider, Chip } from '@heroui/react';
+import { Card, CardBody, CardHeader, Button, Divider, Chip } from "@/components/ui";
 import { Icon } from '@iconify/react';
 
 export default function QuizNavigation({

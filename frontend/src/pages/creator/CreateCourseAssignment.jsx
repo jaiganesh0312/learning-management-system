@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Card, CardBody, Button, Input, Textarea, Select, SelectItem, Checkbox } from "@heroui/react";
+import { Card, CardBody, Button, Input, Textarea, Select, SelectItem, Checkbox } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { assessmentService } from '@/services';
 import { useForm, Controller } from "react-hook-form";
@@ -61,7 +61,7 @@ export default function CreateCourseAssignment() {
 
     return (
         <motion.div
-            className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8"
+            className="py-6 lg:py-8"
             initial="hidden"
             animate="visible"
             variants={{
@@ -84,7 +84,7 @@ export default function CreateCourseAssignment() {
                     variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.3 } } }}
                 >
                     <form onSubmit={handleSubmit(onSubmit)}>
-                        <Card className="border border-gray-200 dark:border-gray-800 shadow-sm">
+                        <Card>
                             <CardBody className="p-8 gap-6">
                                 <Controller
                                     name="title"

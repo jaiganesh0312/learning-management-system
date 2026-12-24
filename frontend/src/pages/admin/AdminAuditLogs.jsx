@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, CardHeader, Divider, Button, Input, Select, SelectItem, Pagination, Chip, Accordion, AccordionItem } from "@heroui/react";
+import { Card, CardBody, CardHeader, Divider, Button, Input, Select, SelectItem, Pagination, Chip, Accordion, AccordionItem } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from 'framer-motion';
 import { auditLogService } from '@/services';
@@ -114,7 +114,7 @@ export default function AdminAuditLogs() {
     if (loading && logs.length === 0) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -138,7 +138,7 @@ export default function AdminAuditLogs() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
                 >
-                    <Card className="border border-gray-200 dark:border-gray-800 mb-6">
+                    <Card className="mb-6">
                         <CardHeader className="px-6 py-4">
                             <div className="flex items-center gap-2">
                                 <Icon icon="mdi:filter" className="text-xl text-gray-600 dark:text-gray-400" />
@@ -261,7 +261,7 @@ export default function AdminAuditLogs() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.3 }}
                 >
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardHeader className="px-6 py-4 flex justify-between items-center">
                             <div>
                                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Audit Logs</h3>

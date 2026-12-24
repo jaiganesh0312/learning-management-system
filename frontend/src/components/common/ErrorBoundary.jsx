@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Button } from "@heroui/react";
+import { Button } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -44,44 +44,15 @@ class ErrorBoundary extends Component {
             const { error, errorInfo, showDetails } = this.state;
 
             return (
-                <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-gray-50 dark:bg-gray-950 font-sans selection:bg-danger-500/30">
-                    {/* Animated Background */}
-                    <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
-                        <motion.div
-                            animate={{
-                                scale: [1, 1.2, 1],
-                                opacity: [0.3, 0.5, 0.3],
-                            }}
-                            transition={{
-                                duration: 8,
-                                repeat: Infinity,
-                                ease: "easeInOut"
-                            }}
-                            className="absolute -top-[20%] -left-[10%] w-[70vw] h-[70vw] rounded-full bg-danger-400/20 blur-3xl dark:bg-danger-900/20"
-                        />
-                        <motion.div
-                            animate={{
-                                scale: [1, 1.1, 1],
-                                opacity: [0.3, 0.6, 0.3],
-                            }}
-                            transition={{
-                                duration: 10,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                                delay: 1
-                            }}
-                            className="absolute -bottom-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full bg-primary-600/20 blur-3xl dark:bg-primary-600/20"
-                        />
-                    </div>
-
-                    {/* Glass Card */}
+                <div className="min-h-screen w-full flex items-center justify-center bg-background">
+                    {/* Error card */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         transition={{ duration: 0.5, ease: "easeOut" }}
                         className="relative z-10 w-full max-w-2xl mx-4"
                     >
-                        <div className="backdrop-blur-xl bg-white/70 dark:bg-gray-900/60 border border-white/20 dark:border-white/10 shadow-2xl rounded-3xl overflow-hidden">
+                        <div className="bg-card border border-border shadow-md rounded-2xl overflow-hidden">
                             <div className="p-8 md:p-12 text-center">
                                 {/* Icon Animation */}
                                 <motion.div
@@ -93,9 +64,9 @@ class ErrorBoundary extends Component {
                                         damping: 20,
                                         delay: 0.2
                                     }}
-                                    className="w-24 h-24 mx-auto mb-8 bg-danger-50 dark:bg-danger-900/20 rounded-full flex items-center justify-center"
+                                    className="w-16 h-16 mx-auto mb-6 bg-danger-50 dark:bg-danger-900/20 rounded-full flex items-center justify-center"
                                 >
-                                    <Icon icon="solar:danger-triangle-bold-duotone" className="w-12 h-12 text-danger-500 dark:text-danger-400" />
+                                    <Icon icon="solar:danger-triangle-bold-duotone" className="w-8 h-8 text-danger-500 dark:text-danger-400" />
                                 </motion.div>
 
                                 {/* Text Content */}
@@ -104,7 +75,7 @@ class ErrorBoundary extends Component {
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.4 }}
                                 >
-                                    <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
+                                    <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white mb-4">
                                         Something went wrong
                                     </h1>
                                     <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-md mx-auto leading-relaxed">
@@ -123,7 +94,7 @@ class ErrorBoundary extends Component {
                                         onClick={this.handleReload}
                                         size="lg"
                                         color="danger"
-                                        variant="shadow"
+                                        variant="solid"
                                         className="w-full sm:w-auto font-medium px-8"
                                         startContent={<Icon icon="solar:restart-bold" className="w-5 h-5" />}
                                     >

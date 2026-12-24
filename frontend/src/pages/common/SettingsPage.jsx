@@ -1,6 +1,6 @@
 import { useTheme } from '@/context/ThemeContext';
 import React, { useState } from 'react';
-import { Card, CardBody, Switch, Select, SelectItem } from "@heroui/react";
+import { Card, CardBody, Switch, Select, SelectItem } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from 'framer-motion';
 import { PageHeader } from '@/components/common';
@@ -14,7 +14,7 @@ export default function SettingsPage() {
     });
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -29,7 +29,7 @@ export default function SettingsPage() {
 
                 <div className="space-y-6">
                     {/* Appearance */}
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Appearance</h3>
                             <div className="flex items-center justify-between">
@@ -47,7 +47,7 @@ export default function SettingsPage() {
                     </Card>
 
                     {/* Notifications */}
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Notifications</h3>
                             <div className="space-y-4">
@@ -76,7 +76,7 @@ export default function SettingsPage() {
                     </Card>
 
                     {/* Language */}
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Language</h3>
                             <Select

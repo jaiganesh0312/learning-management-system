@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Card, CardBody, Button, Input, Switch, Tabs, Tab, addToast } from "@heroui/react";
+import { Card, CardBody, Button, Input, Switch, Tabs, Tab, addToast } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { PageHeader, LoadingSpinner } from '@/components/common';
 import { systemSettingsService } from '@/services';
@@ -161,7 +161,7 @@ export default function SystemSettings() {
     if (loading) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="System Settings"
@@ -178,7 +178,7 @@ export default function SystemSettings() {
                                 <span>General</span>
                             </div>
                         }>
-                            <Card className="mt-4 border border-gray-200 dark:border-gray-800">
+                            <Card className="mt-4">
                                 <CardBody className="p-6 grid gap-2">
                                     <Controller
                                         name="systemName"
@@ -241,7 +241,7 @@ export default function SystemSettings() {
                                 <span>Email</span>
                             </div>
                         }>
-                            <Card className="mt-4 border border-gray-200 dark:border-gray-800">
+                            <Card className="mt-4">
                                 <CardBody className="p-6 grid gap-2">
                                     <Controller
                                         name="smtpHost"
@@ -349,7 +349,7 @@ export default function SystemSettings() {
                                 <span>Security</span>
                             </div>
                         }>
-                            <Card className="mt-4 border border-gray-200 dark:border-gray-800">
+                            <Card className="mt-4">
                                 <CardBody className="p-6 grid gap-2">
                                     <div>
                                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Password Policy</h3>
@@ -479,7 +479,7 @@ export default function SystemSettings() {
                                 <span>Learning</span>
                             </div>
                         }>
-                            <Card className="mt-4 border border-gray-200 dark:border-gray-800">
+                            <Card className="mt-4">
                                 <CardBody className="p-6 grid gap-2">
                                     <Controller
                                         name="defaultCertificateTemplate"

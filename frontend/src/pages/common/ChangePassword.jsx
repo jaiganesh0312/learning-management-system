@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Card, CardBody, Button, Input, addToast } from "@heroui/react";
+import { Card, CardBody, Button, Input, addToast } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { PageHeader } from '@/components/common';
 import PasswordStrengthIndicator from '@/components/common/PasswordStrengthIndicator';
@@ -60,7 +60,7 @@ export default function ChangePassword() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
                 <PageHeader
                     title="Change Password"
@@ -68,7 +68,7 @@ export default function ChangePassword() {
                     icon="mdi:lock-reset"
                 />
 
-                <Card className="border border-gray-200 dark:border-gray-800">
+                <Card>
                     <CardBody className="p-8">
                         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                             {/* Current Password */}

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { reportingService } from '@/services';
 import { PageHeader, LoadingSpinner, StatCard, DataTable } from '@/components/common';
-import { Card, CardBody } from "@heroui/react";
+import { Card, CardBody } from "@/components/ui";
 import { Icon } from "@iconify/react";
 import { motion } from 'framer-motion';
 
@@ -30,7 +30,7 @@ export default function ManagerReports() {
     if (loading) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
+        <div className="py-6 lg:py-8">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -76,7 +76,7 @@ export default function ManagerReports() {
                 </div>
 
                 {/* Team Members Progress Table */}
-                <Card className="border border-gray-200 dark:border-gray-800 mb-6">
+                <Card className="mb-6">
                     <CardBody className="p-6">
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
                             Team Member Progress
@@ -152,7 +152,7 @@ export default function ManagerReports() {
 
                 {/* Learning Paths Summary */}
                 {stats?.learningPaths?.length > 0 && (
-                    <Card className="border border-gray-200 dark:border-gray-800">
+                    <Card>
                         <CardBody className="p-6">
                             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
                                 Department Learning Paths
