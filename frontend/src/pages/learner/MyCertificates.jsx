@@ -61,8 +61,8 @@ export default function MyCertificates() {
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Certificates</p>
                                     <p className="text-3xl font-bold text-gray-900 dark:text-white">{certificates.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-warning-100 dark:bg-warning-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:certificate" className="text-2xl text-warning-700 dark:text-warning-400" />
+                                <div className="w-12 h-12 bg-secondary-100 dark:bg-secondary-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:certificate" className="text-2xl text-secondary-700 dark:text-secondary-400 dark:text-secondary-400" />
                                 </div>
                             </div>
                         </CardBody>
@@ -135,10 +135,10 @@ export default function MyCertificates() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ duration: 0.2 }}
                             >
-                                <Card className="border border-gray-200 dark:border-gray-800 hover:border-warning-500 dark:hover:border-warning-500 transition-all">
+                                <Card className="border border-gray-200 dark:border-gray-800 hover:border-secondary-500 dark:hover:border-secondary-500 transition-all">
                                     <CardBody className="p-6">
                                         {/* Certificate Icon */}
-                                        <div className="w-full h-40 bg-warning-500 rounded-xl flex items-center justify-center mb-4">
+                                        <div className="w-full h-40 bg-secondary-500 rounded-xl flex items-center justify-center mb-4">
                                             <Icon icon="mdi:certificate" className="text-6xl text-white" />
                                         </div>
 

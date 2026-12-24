@@ -73,7 +73,7 @@ export default function CourseCard({ course, showProgress = false, enrollmentPro
                                 </div>
                                 <Progress
                                     value={enrollmentProgress}
-                                    color="warning"
+                                    color="secondary"
                                     size="sm"
                                     className="max-w-full"
                                 />

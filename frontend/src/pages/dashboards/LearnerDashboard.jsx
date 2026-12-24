@@ -74,8 +74,8 @@ export default function LearnerDashboard() {
                         title="In Progress"
                         value={inProgressCourses.length}
                         icon="mdi:progress-clock"
-                        iconColor="text-warning-700"
-                        iconBg="bg-warning-100 dark:bg-warning-900"
+                        iconColor="text-secondary-700"
+                        iconBg="bg-secondary-100 dark:bg-secondary-900"
                     />
                     <StatCard
                         title="Completed"
@@ -154,7 +154,7 @@ export default function LearnerDashboard() {
                                     <Card className="border border-gray-200 dark:border-gray-800">
                                         <CardBody className="p-6">
                                             <div className="flex items-start gap-4">
-                                                <div className="w-12 h-12 bg-warning-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                                                <div className="w-12 h-12 bg-secondary-500 rounded-xl flex items-center justify-center flex-shrink-0">
                                                     <Icon icon="mdi:certificate" className="text-2xl text-white" />
                                                 </div>
                                                 <div className="flex-1">

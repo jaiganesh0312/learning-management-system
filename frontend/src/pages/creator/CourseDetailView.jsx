@@ -230,7 +230,7 @@ export default function CourseDetailView() {
                                     <CircularProgress
                                         value={setupProgress.percentage}
                                         showValueLabel={true}
-                                        color="warning"
+                                        color="secondary"
                                         className="w-20 h-20"
                                     />
                                     <p className="text-xs text-gray-600 dark:text-gray-400 mt-2 font-medium tracking-wide">

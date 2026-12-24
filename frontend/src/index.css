@@ -5,12 +5,13 @@
 @layer base {
   :root { color-scheme: light; }
   .dark { color-scheme: dark; }
-  .dark .recharts-text { fill: #9db0ae; }
-  .dark .recharts-cartesian-grid line { stroke: #2d4143; }
+  .dark .recharts-text { fill: #ae9fab; }
+  .dark .recharts-cartesian-grid line { stroke: #41323d; }
 }
 
 /* Tinted components use a dark text shade by default; lift it on dark surfaces */
-.dark .text-primary-600, .dark .text-secondary-600 { color: #74bcb7; }
+.dark .text-primary-600 { color: #d391c0; }
+.dark .text-secondary-600 { color: #cbe063; }
 .dark .text-success-600 { color: #74dfa2; }
-.dark .text-warning-600, .dark .text-warning-700 { color: #f8c95c; }
+.dark .text-warning-600, .dark .text-warning-700 { color: #ffa658; }
 .dark .text-danger-600 { color: #f871a0; }

@@ -114,13 +114,13 @@ export default function CertificateView() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                 >
-                    <Card className="border-2 border-warning-500 dark:border-warning-600 mb-6">
+                    <Card className="border-2 border-secondary-500 dark:border-secondary-600 mb-6">
                         <CardBody className="p-12">
                             {/* Certificate Design */}
                             <div className="text-center space-y-6">
                                 {/* Header */}
-                                <div className="border-b-4 border-warning-500 pb-6">
-                                    <Icon icon="mdi:certificate" className="text-8xl text-warning-700 mb-4 mx-auto" />
+                                <div className="border-b-4 border-secondary-500 pb-6">
+                                    <Icon icon="mdi:certificate" className="text-8xl text-secondary-700 dark:text-secondary-400 mb-4 mx-auto" />
                                     <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
                                         Certificate of Completion
                                     </h1>
@@ -231,7 +231,7 @@ export default function CertificateView() {
                             {certificate.course?.duration && (
                                 <div className="flex items-start gap-3">
                                     <div className="w-10 h-10 bg-warning-100 dark:bg-warning-900 rounded-lg flex items-center justify-center flex-shrink-0">
-                                        <Icon icon="mdi:clock-outline" className="text-xl text-warning-700" />
+                                        <Icon icon="mdi:clock-outline" className="text-xl text-secondary-700 dark:text-secondary-400" />
                                     </div>
                                     <div>
                                         <p className="text-sm text-gray-600 dark:text-gray-400">Duration</p>

@@ -110,7 +110,7 @@ export default function MaterialViewer({
                 return (
                     <Card className="border border-gray-200 dark:border-gray-800">
                         <CardBody className="p-8 text-center">
-                            <Icon icon="mdi:school" className="text-6xl text-warning-700 mb-4 mx-auto" />
+                            <Icon icon="mdi:school" className="text-6xl text-secondary-700 dark:text-secondary-400 mb-4 mx-auto" />
                             <h3 className="text-xl font-semibold mb-2">{material.title}</h3>
                             <p className="text-gray-600 dark:text-gray-400 mb-4">
                                 SCORM content is not yet supported in this player.
@@ -190,7 +190,7 @@ export default function MaterialViewer({
                             </div>
                         )}
                         {material.isRequired && (
-                            <div className="flex items-center gap-2 text-warning-700 dark:text-warning-400">
+                            <div className="flex items-center gap-2 text-secondary-700 dark:text-secondary-400 dark:text-warning-400">
                                 <Icon icon="mdi:star" />
                                 <span>Required</span>
                             </div>

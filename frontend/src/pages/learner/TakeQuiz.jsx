@@ -263,7 +263,7 @@ export default function TakeQuiz() {
                     </div>
                     <Progress
                         value={progress}
-                        color="warning"
+                        color="secondary"
                         className="mb-4"
                     />
                 </CardBody>
