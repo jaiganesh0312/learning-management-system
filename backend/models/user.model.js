@@ -79,4 +79,14 @@ const User = sequelize.define("User", {
   timestamps: true,
 });
 
+const SECRET_FIELDS = ['password', 'otpHash', 'otpExpires'];
+
+// Applies to every serialised user, including ones nested through includes.
+// The values stay readable on the instance (user.password) for auth checks.
+User.prototype.toJSON = function () {
+  const values = { ...this.get() };
+  SECRET_FIELDS.forEach((field) => delete values[field]);
+  return values;
+};
+
 module.exports = User;

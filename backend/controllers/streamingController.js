@@ -2,6 +2,10 @@ const path = require('path');
 const fs = require('fs');
 const { CourseMaterial, Enrollment } = require('../models');
 
+// ffmpeg writes segments as plain "<name>.ts" files. Anything else (including
+// encoded "../") must never reach the filesystem.
+const SEGMENT_NAME = /^[A-Za-z0-9_-]+\.ts$/;
+
 /**
  * Get HLS playlist (.m3u8)
  */
@@ -39,6 +43,10 @@ const getPlaylist = async (req, res) => {
 const getSegment = async (req, res) => {
     try {
         const { materialId, segment } = req.params;
+
+        if (!SEGMENT_NAME.test(segment)) {
+            return res.status(404).send('Segment not found');
+        }
 
         const material = await CourseMaterial.findByPk(materialId);
         if (!material) {

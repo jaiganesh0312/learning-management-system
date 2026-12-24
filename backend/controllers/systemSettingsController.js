@@ -72,7 +72,6 @@ const updateSettings = async (req, res) => {
     await createAuditLog({
       action: 'UPDATE_SYSTEM_SETTINGS',
       resource: 'SystemSettings',
-      resourceId: 'system',
       details: { updates }
     }, req);
 

@@ -1,8 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const { authMiddleware } = require('../middlewares/authMiddleware');
-const { requirePermission } = require('../middlewares/rbacMiddleware');
-const PERMISSIONS = require('../constants/permissions');
 const enrollmentController = require('../controllers/enrollmentController');
 
 router.use(authMiddleware);
@@ -16,11 +14,8 @@ router.post(
   enrollmentController.updateProgress
 );
 
-// Manager/Admin routes
-router.post(
-  '/',
-  requirePermission(PERMISSIONS.ENROLL_USER),
-  enrollmentController.enrollUser
-);
+// Self-enrolment (learners) and enrolling others (managers/admins).
+// The controller decides which of the two the requester is allowed to do.
+router.post('/', enrollmentController.enrollUser);
 
 module.exports = router;

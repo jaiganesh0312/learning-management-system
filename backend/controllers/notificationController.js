@@ -1,6 +1,7 @@
 const { Notification, User } = require('../models');
 const { Op } = require('sequelize');
 const { createAuditLog } = require('../utils/auditLogger');
+const { canActOnUsers } = require('../utils/teamScope');
 
 /**
  * Get notifications for the logged-in user
@@ -69,6 +70,13 @@ const sendNotification = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: 'Message is required',
+      });
+    }
+
+    if (!(await canActOnUsers(req.user, userIds))) {
+      return res.status(403).json({
+        success: false,
+        message: 'You can only send notifications to your own team',
       });
     }
 

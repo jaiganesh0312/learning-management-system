@@ -1,5 +1,6 @@
 const { Enrollment, Course, LearningPath, CourseProgress, CourseMaterial, User, Department, Certificate } = require('../models');
 const { createAuditLog } = require('../utils/auditLogger');
+const { canActOnUsers } = require('../utils/teamScope');
 const { Op } = require('sequelize');
 
 /**
@@ -19,9 +20,30 @@ const enrollUser = async (req, res) => {
       userId = req.user.id;
     }
 
-    // Check permissions
-    // Users can enroll themselves, or managers/admins can enroll others
-    if (userId !== req.user.id && !req.user.permissions.includes('enroll_user')) {
+    const isSelf = userId === req.user.id;
+
+    if (isSelf) {
+      // Self-enrolment: published content only, and no self-chosen deadline
+      if (!req.user.permissions.includes('browse_courses')) {
+        return res.status(403).json({ success: false, message: 'Not authorized to enroll' });
+      }
+      if (courseId) {
+        const course = await Course.findByPk(courseId);
+        if (!course || course.status !== 'published') {
+          return res.status(404).json({ success: false, message: 'Course not found' });
+        }
+      }
+      if (learningPathId) {
+        const path = await LearningPath.findByPk(learningPathId);
+        if (!path || !path.isPublished) {
+          return res.status(404).json({ success: false, message: 'Learning path not found' });
+        }
+      }
+      dueDate = null;
+    } else if (
+      !req.user.permissions.includes('enroll_user') ||
+      !(await canActOnUsers(req.user, [userId]))
+    ) {
       return res.status(403).json({ success: false, message: 'Not authorized to enroll this user' });
     }
 

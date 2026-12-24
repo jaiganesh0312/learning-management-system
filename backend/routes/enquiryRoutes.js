@@ -1,12 +1,16 @@
 const express = require("express");
 const router = express.Router();
 const enquiryController = require("../controllers/enquiryController");
+const { authMiddleware } = require("../middlewares/authMiddleware");
+const { requirePermission } = require("../middlewares/rbacMiddleware");
+const PERMISSIONS = require("../constants/permissions");
 
 // Public route to submit enquiry
 router.post("/", enquiryController.createEnquiry);
 
-// Protected routes (Assuming you might want to protect these later, but keeping open for now or you can add middleware)
-// For now, I'll keep them open as per request simplicity, but typically these should be admin only.
+// Everything below exposes submitters' personal details: admins only
+router.use(authMiddleware, requirePermission(PERMISSIONS.MANAGE_SYSTEM_SETTINGS));
+
 router.get("/", enquiryController.getAllEnquiries);
 router.get("/:id", enquiryController.getEnquiryById);
 router.patch("/:id/status", enquiryController.updateEnquiryStatus);

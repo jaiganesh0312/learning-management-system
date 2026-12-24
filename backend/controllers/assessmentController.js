@@ -2,6 +2,17 @@ const { Quiz, Question, QuizAttempt, Assignment, Submission, Course, User, Enrol
 const { createAuditLog } = require('../utils/auditLogger');
 const { Op } = require('sequelize');
 
+/**
+ * Answer keys are visible only to the course owner and system admins.
+ * A role-wide permission such as edit_course is not enough.
+ */
+const canSeeAnswers = async (user, courseId) => {
+  if (user.permissions.includes('manage_system_settings')) return true;
+  if (!user.permissions.includes('edit_quiz')) return false;
+  const course = await Course.findByPk(courseId);
+  return course?.createdBy === user.id;
+};
+
 // --- QUIZ MANAGEMENT ---
 
 /**
@@ -103,8 +114,7 @@ const getQuiz = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Quiz not found' });
     }
 
-    // If admin/creator, show answers
-    if (req.user.permissions.includes('edit_course')) {
+    if (await canSeeAnswers(req.user, quiz.courseId)) {
       const fullQuiz = await Quiz.findByPk(id, {
         include: [{ model: Question, as: 'questions' }],
       });
@@ -749,6 +759,10 @@ const getQuizQuestions = async (req, res) => {
     const quiz = await Quiz.findByPk(quizId);
     if (!quiz) {
       return res.status(404).json({ success: false, message: 'Quiz not found' });
+    }
+
+    if (!(await canSeeAnswers(req.user, quiz.courseId))) {
+      return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 
     const questions = await Question.findAll({
