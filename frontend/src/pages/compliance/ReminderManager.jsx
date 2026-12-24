@@ -36,6 +36,8 @@ export default function ReminderManager() {
         handleSubmit: handleReminderSubmit,
         reset: resetReminder,
         watch: watchReminder,
+        setValue: setReminderValue,
+        getValues: getReminderValues,
         formState: { errors: reminderErrors, isSubmitting: isReminderSubmitting }
     } = useForm({
         resolver: zodResolver(reminderSchema),
@@ -54,6 +56,8 @@ export default function ReminderManager() {
         control: escalationControl,
         handleSubmit: handleEscalationSubmit,
         reset: resetEscalation,
+        watch: watchEscalation,
+        setValue: setEscalationValue,
         formState: { errors: escalationErrors, isSubmitting: isEscalationSubmitting }
     } = useForm({
         resolver: zodResolver(escalationSchema),
@@ -64,7 +68,11 @@ export default function ReminderManager() {
         }
     });
 
-    const reminderType = watchReminder('reminderType');
+    // The JSX below reads and writes the react-hook-form state
+    const reminderData = watchReminder();
+    const escalationData = watchEscalation();
+    const setReminderData = (next) => Object.entries(next).forEach(([key, value]) => setReminderValue(key, value));
+    const setEscalationData = (next) => Object.entries(next).forEach(([key, value]) => setEscalationValue(key, value));
 
     useEffect(() => {
         fetchData();
@@ -151,6 +159,16 @@ export default function ReminderManager() {
                 return '';
         }
     };
+
+    const handleSendReminder = () => {
+        // A blank message means "use the default one", as the field's help text says
+        if (!getReminderValues('message').trim()) {
+            setReminderValue('message', getDefaultMessage());
+        }
+        handleReminderSubmit(onSubmitReminder)();
+    };
+
+    const handleEscalate = handleEscalationSubmit(onSubmitEscalation);
 
     return (
         <div className="py-6 lg:py-8">
@@ -277,6 +295,8 @@ export default function ReminderManager() {
                                         }
                                         minRows={4}
                                         description="Leave blank to use default message"
+                                        isInvalid={!!reminderErrors.message}
+                                        errorMessage={reminderErrors.message?.message}
                                     />
 
                                     <div className="flex gap-3">
@@ -291,16 +311,7 @@ export default function ReminderManager() {
                                         </Button>
                                         <Button
                                             variant="flat"
-                                            onPress={() =>
-                                                setReminderData({
-                                                    reminderType: 'overdue',
-                                                    departmentIds: [],
-                                                    userIds: [],
-                                                    pathId: '',
-                                                    message: '',
-                                                    title: '',
-                                                })
-                                            }
+                                            onPress={() => resetReminder()}
                                         >
                                             Clear
                                         </Button>
@@ -367,6 +378,8 @@ export default function ReminderManager() {
                                         }
                                         min={1}
                                         description="Escalate training overdue by at least this many days"
+                                        isInvalid={!!escalationErrors.daysOverdue}
+                                        errorMessage={escalationErrors.daysOverdue?.message}
                                     />
 
                                     <Button

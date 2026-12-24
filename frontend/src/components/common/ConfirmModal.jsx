@@ -36,7 +36,8 @@ export default function ConfirmModal({
     };
 
     const handleKeyDown = (e) => {
-        if (e.key === 'Enter' && !isLoading) {
+        // Enter on a focused button must press that button (e.g. Cancel), not confirm
+        if (e.key === 'Enter' && !isLoading && !e.target.closest('button')) {
             e.preventDefault();
             handleConfirm();
         }

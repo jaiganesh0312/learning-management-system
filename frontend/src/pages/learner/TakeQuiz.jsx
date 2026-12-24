@@ -8,6 +8,7 @@ import QuizTimer from '@/components/learner/QuizTimer';
 import QuestionCard from '@/components/learner/QuestionCard';
 import QuizNavigation from '@/components/learner/QuizNavigation';
 import QuizResults from '@/components/learner/QuizResults';
+import ConfirmModal from '@/components/common/ConfirmModal';
 
 export default function TakeQuiz() {
     const { quizId } = useParams();
