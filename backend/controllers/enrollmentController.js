@@ -4,6 +4,7 @@ const { canActOnUsers } = require('../utils/teamScope');
 const { presentMaterial } = require('../utils/media');
 const { creditSince, watchedEnough } = require('../utils/watchTime');
 const { Op } = require('sequelize');
+const { syncPathEnrollment, syncPathsForCourse } = require('../utils/pathProgress');
 
 /**
  * Enroll user in a course or learning path
@@ -76,6 +77,8 @@ const enrollUser = async (req, res) => {
       progress: 0,
     });
 
+    await syncPathEnrollment(enrollment);
+
     await createAuditLog({
       action: 'ENROLL_USER',
       resource: 'Enrollment',
@@ -105,6 +108,12 @@ const getMyEnrollments = async (req, res) => {
   try {
     const { status, type } = req.query;
     const whereClause = { userId: req.user.id };
+
+    // Refresh path progress first: covers older enrollments and edited paths
+    const pathEnrollments = await Enrollment.findAll({
+      where: { userId: req.user.id, learningPathId: { [Op.not]: null } },
+    });
+    for (const enrollment of pathEnrollments) await syncPathEnrollment(enrollment);
 
     if (status) whereClause.status = status;
     
@@ -216,6 +225,7 @@ const updateProgress = async (req, res) => {
 
     // Recalculate overall enrollment progress
     await calculateEnrollmentProgress(enrollmentId);
+    await syncPathsForCourse(req.user.id, enrollment.courseId);
 
     await createAuditLog({
       action: 'UPDATE_PROGRESS',

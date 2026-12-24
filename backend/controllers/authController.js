@@ -132,6 +132,30 @@ exports.verifyOtp = async (req, res) => {
   }
 };
 
+exports.resendOtp = async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (typeof email !== 'string' || !email) {
+      return res.status(400).json({ success: false, message: 'Email is required' });
+    }
+
+    const user = await User.findOne({ where: { email } });
+    if (user && !user.isEmailVerified) {
+      const otp = crypto.randomInt(100000, 1000000).toString();
+      user.otpHash = hashOtp(otp);
+      user.otpExpires = new Date(Date.now() + 10 * 60 * 1000);
+      await user.save();
+      await sendOTP(email, otp);
+    }
+
+    // Same answer either way, so this does not reveal who has an account
+    res.status(200).json({ success: true, message: 'If this account needs verification, a new code has been sent' });
+  } catch (error) {
+    console.error('Resend OTP Error:', error);
+    res.status(500).json({ success: false, message: 'Error sending OTP' });
+  }
+};
+
 exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -205,7 +229,15 @@ exports.login = async (req, res) => {
 exports.setPassword = async (req, res) => {
   try {
     const { password } = req.body;
-    const user = req.user; // From authMiddleware
+    if (typeof password !== 'string' || password.length < 8) {
+      return res.status(400).json({ success: false, message: 'Password must be at least 8 characters' });
+    }
+    // req.user is a plain copy without the password; load the record
+    const user = await User.findByPk(req.user.id);
+    // Changing an existing password needs the old one (/update-password)
+    if (user.password) {
+      return res.status(400).json({ success: false, message: 'Password is already set' });
+    }
 
     const salt = await bcrypt.genSalt(10);
     user.password = await bcrypt.hash(password, salt);
@@ -220,9 +252,12 @@ exports.setPassword = async (req, res) => {
 exports.updatePassword = async (req, res) => {
   try {
     const { oldPassword, newPassword } = req.body;
-    const user = req.user;
+    if (typeof oldPassword !== 'string' || typeof newPassword !== 'string' || newPassword.length < 8) {
+      return res.status(400).json({ success: false, message: 'New password must be at least 8 characters' });
+    }
+    const user = await User.findByPk(req.user.id);
 
-    const isMatch = await bcrypt.compare(oldPassword, user.password);
+    const isMatch = Boolean(user.password) && await bcrypt.compare(oldPassword, user.password);
     if (!isMatch) {
       return res.status(400).json({ success: false, message: 'Incorrect old password' });
     }

@@ -20,5 +20,7 @@ module.exports = {
   }),
   // Keyed by account only, so changing IP does not give more OTP guesses
   otp: limiter({ limit: 5, skipSuccessfulRequests: true, keyGenerator: email }),
+  // Every request counts, to stop a mailbox being flooded
+  resend: limiter({ limit: 3, keyGenerator: email }),
   register: limiter({ windowMs: 60 * 60 * 1000, limit: 20 }),
 };

@@ -15,7 +15,8 @@ export default function QuizResults({
 
     const renderQuestionReview = (question, idx) => {
         const userAnswer = answers[question.id];
-        const isCorrect = userAnswer === question.correctAnswer;
+        const review = results.review?.find((r) => r.questionId === question.id) || {};
+        const { isCorrect, correctAnswer, explanation } = review;
 
         return (
             <AccordionItem
@@ -58,20 +59,20 @@ export default function QuizResults({
                                 Correct Answer:
                             </p>
                             <Chip color="success" variant="flat">
-                                {question.correctAnswer}
+                                {String(correctAnswer)}
                             </Chip>
                         </div>
                     )}
 
                     {/* Explanation */}
-                    {quiz?.showCorrectAnswers && question.explanation && (
+                    {quiz?.showCorrectAnswers && explanation && (
                         <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
                             <p className="text-sm font-semibold text-blue-900 dark:text-blue-300 mb-1 flex items-center gap-2">
                                 <Icon icon="mdi:information" />
                                 Explanation
                             </p>
                             <p className="text-sm text-blue-800 dark:text-blue-200">
-                                {question.explanation}
+                                {explanation}
                             </p>
                         </div>
                     )}

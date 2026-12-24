@@ -1,6 +1,6 @@
 const { Role, UserRole, User, AuditLog, Department } = require('../models');
 const { ROLES } = require('../constants/roles');
-const { Op } = require('sequelize');
+const { Op, fn, col, where } = require('sequelize');
 
 /**
  * Get all available roles
@@ -266,7 +266,10 @@ const getAllUsersWithRoles = async (req, res) => {
     const whereClause = search
       ? {
           [Op.or]: [
-            { name: { [Op.iLike]: `%${search}%` } },
+            { firstName: { [Op.iLike]: `%${search}%` } },
+            { lastName: { [Op.iLike]: `%${search}%` } },
+            // "First Last" typed as one term
+            where(fn('concat_ws', ' ', col('User.firstName'), col('User.lastName')), { [Op.iLike]: `%${search}%` }),
             { email: { [Op.iLike]: `%${search}%` } },
           ],
         }

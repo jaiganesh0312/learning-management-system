@@ -102,6 +102,7 @@ const getAllCourses = async (req, res) => {
       limit: parseInt(limit),
       offset: parseInt(offset),
       order: [['createdAt', 'DESC']],
+      distinct: true, // count courses, not joined enrolment rows
     });
 
     res.status(200).json({

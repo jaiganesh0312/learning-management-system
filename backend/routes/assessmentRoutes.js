@@ -52,6 +52,8 @@ router.delete(
   assessmentController.deleteQuiz
 );
 
+router.post('/quizzes/:quizId/start', assessmentController.startQuizAttempt);
+
 router.post(
   '/quizzes/:quizId/submit',
   assessmentController.submitQuizAttempt

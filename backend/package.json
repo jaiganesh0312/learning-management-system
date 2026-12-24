@@ -4,7 +4,7 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "node --test --test-force-exit tests/security.test.js",
+    "test": "node --test --test-force-exit --test-concurrency=1 tests/security.test.js tests/features.test.js",
     "start": "node app.js",
     "dev": "nodemon app.js",
     "seed": "node seeders/seedDatabase.js"

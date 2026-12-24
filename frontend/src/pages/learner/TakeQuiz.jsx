@@ -72,9 +72,12 @@ export default function TakeQuiz() {
                 }
             }
 
-            // Initialize timer
-            if (quizData.timeLimit) {
-                setTimeRemaining(quizData.timeLimit * 60); // Convert to seconds
+            // The server starts (or resumes) the clock
+            if (quizData.timeLimit && attemptsResponse?.data?.data?.canAttempt) {
+                const started = await assessmentService.startQuizAttempt(quizId);
+                if (started?.data?.success) {
+                    setTimeRemaining(started.data.data.timeRemaining);
+                }
             }
 
             setQuizStartTime(new Date());
@@ -103,7 +106,8 @@ export default function TakeQuiz() {
             description: 'Time is up! Submitting quiz...',
             color: 'warning'
         });
-        handleSubmitQuiz();
+        // Submit at once: asking about unanswered questions would miss the deadline
+        if (!isSubmitting) submitQuiz();
     };
 
     const handleSubmitQuiz = async () => {
@@ -125,15 +129,13 @@ export default function TakeQuiz() {
             setIsSubmitting(true);
 
             const payload = {
-                quizId,
                 answers: questions.map(q => ({
                     questionId: q.id,
                     answer: answers[q.id] || ''
                 })),
-                timeTaken: Math.floor((new Date() - quizStartTime) / 1000), // in seconds
             };
 
-            const response = await assessmentService.submitQuizAttempt(payload);
+            const response = await assessmentService.submitQuizAttempt(quizId, payload);
 
             if (response?.data?.success) {
                 setResults(response.data.data);
@@ -154,7 +156,7 @@ export default function TakeQuiz() {
             console.error('Error submitting quiz:', error);
             addToast({
                 title: 'Error',
-                description: 'Failed to submit quiz',
+                description: error.response?.data?.message || 'Failed to submit quiz',
                 color: 'danger'
             });
         } finally {

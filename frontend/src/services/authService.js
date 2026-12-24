@@ -44,6 +44,16 @@ const verifyOtp = async (data) => {
   }
 };
 
+/** Send a new verification code */
+const resendOtp = async (data) => {
+  try {
+    return await api.post('/auth/resend-otp', data);
+  } catch (error) {
+    console.error('Resend OTP error:', error);
+    return error.response;
+  }
+};
+
 /**
  * Login user
  * @param {Object} data - Login credentials
@@ -107,6 +117,7 @@ const updatePassword = async (data) => {
 const authService = {
   register,
   verifyOtp,
+  resendOtp,
   login,
   setPassword,
   updatePassword,

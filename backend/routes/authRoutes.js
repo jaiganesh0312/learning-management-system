@@ -6,6 +6,7 @@ const limit = require('../middlewares/authRateLimit');
 
 router.post('/register', limit.register, authController.register);
 router.post('/verify-otp', limit.perIp, limit.otp, authController.verifyOtp);
+router.post('/resend-otp', limit.perIp, limit.resend, authController.resendOtp);
 router.post('/login', limit.perIp, limit.login, authController.login);
 router.post('/set-password', authMiddleware, authController.setPassword);
 router.post('/update-password', authMiddleware, authController.updatePassword);

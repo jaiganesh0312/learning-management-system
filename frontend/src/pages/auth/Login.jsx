@@ -43,6 +43,9 @@ export default function Login() {
 
                 navigate('/select-role');
 
+            } else if (response?.data?.message === 'Email not verified') {
+                // The verification page can send a fresh code
+                navigate('/verify-otp', { state: { email: data.email } });
             } else {
                 setError(response?.data?.message || 'Login failed');
             }

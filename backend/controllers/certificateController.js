@@ -3,6 +3,7 @@ const { createAuditLog } = require('../utils/auditLogger');
 const PDFDocument = require('pdfkit');
 const fs = require('fs');
 const path = require('path');
+const fullName = require('../utils/fullName');
 
 /**
  * Generate certificate for a completed enrollment
@@ -18,7 +19,7 @@ const generateCertificate = async (req, res) => {
                 {
                     model: User,
                     as: 'user',
-                    attributes: ['id', 'name', 'email', 'empCode'],
+                    attributes: ['id', 'firstName', 'lastName', 'email'],
                 },
                 {
                     model: Course,
@@ -84,8 +85,7 @@ const generateCertificate = async (req, res) => {
             completionDate: enrollment.completedAt || new Date(),
             issuedAt: new Date(),
             metadata: {
-                userName: enrollment.user.name,
-                empCode: enrollment.user.empCode,
+                userName: fullName(enrollment.user),
                 duration: enrollment.course?.duration || enrollment.learningPath?.duration,
                 level: enrollment.course?.level,
             },
@@ -126,7 +126,7 @@ const getCertificate = async (req, res) => {
                 {
                     model: User,
                     as: 'user',
-                    attributes: ['id', 'name', 'email', 'empCode'],
+                    attributes: ['id', 'firstName', 'lastName', 'email'],
                 },
                 {
                     model: Course,
@@ -207,7 +207,7 @@ const getCertificate = async (req, res) => {
                 doc.fontSize(32)
                     .fillColor('#2c3e50')
                     .font('Helvetica-Bold')
-                    .text(certificate.user.name, 0, 240, {
+                    .text(fullName(certificate.user), 0, 240, {
                         align: 'center',
                         width: doc.page.width,
                     });
@@ -361,7 +361,7 @@ const getUserCertificates = async (req, res) => {
                 {
                     model: User,
                     as: 'user',
-                    attributes: ['id', 'name', 'email', 'empCode'],
+                    attributes: ['id', 'firstName', 'lastName', 'email'],
                 },
                 {
                     model: Course,

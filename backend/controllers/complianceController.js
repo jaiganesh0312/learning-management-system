@@ -1,6 +1,14 @@
 const { Enrollment, Course, LearningPath, User, Department, Notification, Role, sequelize } = require('../models');
 const { Op } = require('sequelize');
 const { createAuditLog } = require('../utils/auditLogger');
+const { canActOnUsers } = require('../utils/teamScope');
+const fullName = require('../utils/fullName');
+const { syncPathEnrollment } = require('../utils/pathProgress');
+const PERMISSIONS = require('../constants/permissions');
+
+// Department managers reach only the teams they manage
+const isOrgWide = (user) => [PERMISSIONS.MANAGE_USERS, PERMISSIONS.MANAGE_SYSTEM_SETTINGS]
+  .some((permission) => user.permissions.includes(permission));
 
 /**
  * Get department-wise compliance status
@@ -52,7 +60,7 @@ const getDepartmentComplianceStatus = async (req, res) => {
         e.status !== 'completed' && e.dueDate && new Date(e.dueDate) < now
       ).length;
       const inProgress = allEnrollments.filter(e => 
-        e.status === 'in_progress' || e.status === 'active'
+        e.status === 'in_progress'
       ).length;
 
       return {
@@ -128,12 +136,12 @@ const sendComplianceReminders = async (req, res) => {
     const sentBy = req.user.id;
     let targetUsers = [];
 
-    // Find compliance path
-    const compliancePath = pathId ? await LearningPath.findByPk(pathId) : null;
-
-    // Build enrollment filter
-    const enrollmentWhere = {};
-    if (pathId) enrollmentWhere.learningPathId = pathId;
+    // Only enrollments in compliance paths
+    const compliancePaths = await LearningPath.findAll({
+      where: { type: 'compliance', ...(pathId && { id: pathId }) },
+      attributes: ['id'],
+    });
+    const enrollmentWhere = { learningPathId: { [Op.in]: compliancePaths.map(p => p.id) } };
 
     const now = new Date();
     const sevenDaysFromNow = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
@@ -142,7 +150,9 @@ const sendComplianceReminders = async (req, res) => {
     if (reminderType === 'overdue') {
       enrollmentWhere.status = { [Op.ne]: 'completed' };
       enrollmentWhere.dueDate = { [Op.lt]: now };
-    } else if (reminderType === 'upcoming') {
+    } else if (reminderType !== 'upcoming') {
+      enrollmentWhere.status = { [Op.ne]: 'completed' };
+    } else {
       enrollmentWhere.status = { [Op.ne]: 'completed' };
       enrollmentWhere.dueDate = { 
         [Op.and]: [
@@ -166,7 +176,7 @@ const sendComplianceReminders = async (req, res) => {
       }, {
         model: LearningPath,
         as: 'learningPath',
-        attributes: ['name', 'dueDate'],
+        attributes: ['name'],
       }],
     });
 
@@ -176,7 +186,7 @@ const sendComplianceReminders = async (req, res) => {
       if (!userMap.has(enrollment.user.id)) {
         userMap.set(enrollment.user.id, {
           id: enrollment.user.id,
-          name: `${enrollment.user.firstName} ${enrollment.user.lastName}`,
+          name: fullName(enrollment.user),
           email: enrollment.user.email,
           paths: [],
         });
@@ -185,6 +195,11 @@ const sendComplianceReminders = async (req, res) => {
     });
 
     targetUsers = Array.from(userMap.values());
+
+    if (!isOrgWide(req.user)) {
+      const allowed = await Promise.all(targetUsers.map(u => canActOnUsers(req.user, [u.id])));
+      targetUsers = targetUsers.filter((_, index) => allowed[index]);
+    }
 
     if (targetUsers.length === 0) {
       return res.status(400).json({
@@ -200,8 +215,8 @@ const sendComplianceReminders = async (req, res) => {
           userId: user.id,
           sentBy,
           title: title || `Compliance Training Reminder`,
-          message: message || `You have ${reminderType} compliance training: ${user.paths.join(', ')}`,
-          type: 'compliance_reminder',
+          message: message || `You have ${reminderType === 'all' ? 'outstanding' : reminderType} compliance training: ${user.paths.join(', ')}`,
+          type: 'reminder',
           priority: reminderType === 'overdue' ? 'high' : 'medium',
           isRead: false,
         })
@@ -305,13 +320,17 @@ const bulkAssignCompliancePath = async (req, res) => {
         Enrollment.create({
           userId,
           learningPathId: pathId,
-          status: 'active',
+          status: 'not_started',
           progress: 0,
           enrolledBy: req.user.id,
           dueDate: dueDate || null,
         })
       )
     );
+
+    for (const enrollment of enrollments) {
+      await syncPathEnrollment(enrollment);
+    }
 
     await createAuditLog({
       action: 'BULK_ASSIGN_COMPLIANCE_PATH',
@@ -391,7 +410,7 @@ const getComplianceMetrics = async (req, res) => {
     const metrics = {
       totalEnrollments: enrollments.length,
       completed: enrollments.filter(e => e.status === 'completed').length,
-      inProgress: enrollments.filter(e => e.status === 'in_progress' || e.status === 'active').length,
+      inProgress: enrollments.filter(e => e.status === 'in_progress').length,
       overdue: enrollments.filter(e => 
         e.status !== 'completed' && e.dueDate && new Date(e.dueDate) < now
       ).length,
@@ -399,7 +418,7 @@ const getComplianceMetrics = async (req, res) => {
         e.status !== 'completed' && (!e.dueDate || new Date(e.dueDate) >= now)
       ).length,
       averageProgress: enrollments.length > 0
-        ? Math.round(enrollments.reduce((sum, e) => sum + (e.progress || 0), 0) / enrollments.length)
+        ? Math.round(enrollments.reduce((sum, e) => sum + Number(e.progress || 0), 0) / enrollments.length)
         : 0,
       complianceRate: enrollments.length > 0
         ? Math.round((enrollments.filter(e => e.status === 'completed').length / enrollments.length) * 100)
@@ -489,7 +508,7 @@ const escalateOverdueTraining = async (req, res) => {
       }, {
         model: LearningPath,
         as: 'learningPath',
-        attributes: ['name', 'dueDate'],
+        attributes: ['name'],
       }],
     });
 
@@ -505,7 +524,7 @@ const escalateOverdueTraining = async (req, res) => {
     const managerMap = new Map();
     enrollments.forEach(enrollment => {
       const manager = enrollment.user.department?.manager;
-      if (manager) {
+      if (manager && (isOrgWide(req.user) || manager.id === req.user.id)) {
         if (!managerMap.has(manager.id)) {
           managerMap.set(manager.id, {
             manager,
@@ -513,7 +532,7 @@ const escalateOverdueTraining = async (req, res) => {
           });
         }
         managerMap.get(manager.id).overdueUsers.push({
-          name: `${enrollment.user.firstName} ${enrollment.user.lastName}`,
+          name: fullName(enrollment.user),
           email: enrollment.user.email,
           path: enrollment.learningPath.name,
           dueDate: enrollment.dueDate,
@@ -534,7 +553,7 @@ const escalateOverdueTraining = async (req, res) => {
         sentBy: req.user.id,
         title: 'Compliance Training Escalation',
         message,
-        type: 'escalation',
+        type: 'deadline',
         priority: 'urgent',
         isRead: false,
       });

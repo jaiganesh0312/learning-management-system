@@ -87,6 +87,16 @@ const submitQuizAttempt = async (quizId, data) => {
   }
 };
 
+/** Start or resume a quiz attempt */
+const startQuizAttempt = async (quizId) => {
+  try {
+    return await api.post(`/assessments/quizzes/${quizId}/start`);
+  } catch (error) {
+    console.error('Start quiz attempt error:', error);
+    return error.response;
+  }
+};
+
 /**
  * Create a new assignment
  * @param {Object} data - Assignment data
@@ -331,6 +341,7 @@ const assessmentService = {
   deleteQuestion,
   getQuizQuestions,
   updateQuestionOrder,
+  startQuizAttempt,
   submitQuizAttempt,
   getQuizAttempts,
   createAssignment,

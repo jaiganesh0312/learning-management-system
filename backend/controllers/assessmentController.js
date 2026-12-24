@@ -1,7 +1,7 @@
-const { Quiz, Question, QuizAttempt, Assignment, Submission, Course, User, Enrollment } = require('../models');
+const { Quiz, Question, QuizAttempt, Assignment, Submission, Course, User, Enrollment, sequelize } = require('../models');
 const { createAuditLog } = require('../utils/auditLogger');
 const { Op } = require('sequelize');
-const { canManage, canViewCourse } = require('../utils/access');
+const { canManage, canViewCourse, canAccessContent } = require('../utils/access');
 const pick = require('../utils/pick');
 
 const QUIZ_FIELDS = ['title', 'description', 'passingScore', 'timeLimit', 'maxAttempts', 'isRequired',
@@ -163,75 +163,201 @@ const getQuiz = async (req, res) => {
   }
 };
 
+// Allowance for network delay when a timed quiz is auto-submitted
+const TIME_GRACE_SECONDS = 30;
+
+const fail = (status, message) => Object.assign(new Error(message), { statusCode: status });
+
+const sendQuizError = (res, error, message) => {
+  if (error.statusCode) {
+    return res.status(error.statusCode).json({ success: false, message: error.message });
+  }
+  console.error(`${message}:`, error);
+  return res.status(500).json({ success: false, message, error: error.message });
+};
+
+/** The quiz, if the requester may take it now. */
+const findTakeableQuiz = async (user, quizId) => {
+  const quiz = await Quiz.findByPk(quizId, { include: [{ model: Question, as: 'questions' }] });
+  const course = quiz && await Course.findByPk(quiz.courseId);
+  if (!course || !(await canViewCourse(user, course))) throw fail(404, 'Quiz not found');
+  if (!(await canAccessContent(user, course))) throw fail(403, 'Enroll in this course to take the quiz');
+  const now = new Date();
+  if (quiz.availableFrom && now < quiz.availableFrom) throw fail(403, 'This quiz is not open yet');
+  if (quiz.availableUntil && now > quiz.availableUntil) throw fail(403, 'This quiz has closed');
+  return quiz;
+};
+
+/** Locks the user row so parallel requests cannot slip past the attempt limit. */
+const withUserLock = (userId, work) => sequelize.transaction(async (transaction) => {
+  await User.findByPk(userId, { transaction, lock: transaction.LOCK.UPDATE });
+  return work(transaction);
+});
+
+const secondsSince = (date) => Math.max(Math.round((Date.now() - new Date(date)) / 1000), 0);
+
+const isExpired = (quiz, attempt) =>
+  Boolean(quiz.timeLimit) && secondsSince(attempt.startedAt) > quiz.timeLimit * 60 + TIME_GRACE_SECONDS;
+
+/** The open attempt, if any. One that has run out of time is closed with no marks. */
+const findOpenAttempt = async (quiz, userId, transaction) => {
+  const attempt = await QuizAttempt.findOne({
+    where: { quizId: quiz.id, userId, status: 'in_progress' },
+    transaction,
+  });
+  if (!attempt || !isExpired(quiz, attempt)) return attempt;
+  await attempt.update({
+    status: 'graded', score: 0, pointsEarned: 0, passed: false,
+    submittedAt: new Date(), gradedAt: new Date(),
+  }, { transaction });
+  return null;
+};
+
+const createAttempt = async (quiz, userId, transaction) => {
+  const used = await QuizAttempt.count({ where: { quizId: quiz.id, userId }, transaction });
+  if (quiz.maxAttempts && used >= quiz.maxAttempts) {
+    return null;
+  }
+  const enrollment = await Enrollment.findOne({
+    where: { userId, courseId: quiz.courseId },
+    transaction,
+  });
+  return QuizAttempt.create({
+    userId,
+    quizId: quiz.id,
+    enrollmentId: enrollment?.id || null,
+    attemptNumber: used + 1,
+    status: 'in_progress',
+    startedAt: new Date(),
+  }, { transaction });
+};
+
+/**
+ * Start an attempt, or resume the open one. The server clock runs from here.
+ */
+const startQuizAttempt = async (req, res) => {
+  try {
+    const quiz = await findTakeableQuiz(req.user, req.params.quizId);
+    const attempt = await withUserLock(req.user.id, async (transaction) =>
+      (await findOpenAttempt(quiz, req.user.id, transaction))
+        || createAttempt(quiz, req.user.id, transaction));
+    if (!attempt) throw fail(403, 'You have reached the maximum number of attempts');
+
+    res.status(200).json({
+      success: true,
+      data: {
+        attempt,
+        timeRemaining: quiz.timeLimit
+          ? Math.max(quiz.timeLimit * 60 - secondsSince(attempt.startedAt), 0)
+          : null,
+      },
+    });
+  } catch (error) {
+    sendQuizError(res, error, 'Error starting quiz');
+  }
+};
+
+/** Accepts { questionId: answer } or [{ questionId, answer }]. */
+const toAnswerMap = (answers) => {
+  if (Array.isArray(answers)) {
+    return Object.fromEntries(answers.map((a) => [a?.questionId, a?.answer]));
+  }
+  if (answers && typeof answers === 'object') return answers;
+  throw fail(400, 'Answers are required');
+};
+
+const sameAnswer = (given, correct) => {
+  if (given === undefined || given === null || correct === null) return false;
+  if (Array.isArray(correct)) {
+    return Array.isArray(given) && given.length === correct.length
+      && correct.every((value) => given.map(String).includes(String(value)));
+  }
+  return String(given) === String(correct);
+};
+
 /**
  * Submit quiz attempt
  */
 const submitQuizAttempt = async (req, res) => {
   try {
     const { quizId } = req.params;
-    const { enrollmentId, answers, timeSpent } = req.body;
+    const answers = toAnswerMap(req.body.answers);
+    const quiz = await findTakeableQuiz(req.user, quizId);
 
-    const quiz = await Quiz.findByPk(quizId, {
-      include: [{ model: Question, as: 'questions' }]
-    });
-
-    if (!quiz) return res.status(404).json({ success: false, message: 'Quiz not found' });
-
-    // Calculate score
-    let score = 0;
+    // Points are DECIMAL columns, which arrive as strings
+    let earned = 0;
     let totalPoints = 0;
-    
-    quiz.questions.forEach(question => {
-      totalPoints += question.points;
-      const userAnswer = answers[question.id];
-      
-      // Simple exact match grading for now
-      if (userAnswer === question.correctAnswer) {
-        score += question.points;
+    const review = quiz.questions.map((question) => {
+      const points = Number(question.points);
+      const isCorrect = sameAnswer(answers[question.id], question.correctAnswer);
+      totalPoints += points;
+      if (isCorrect) earned += points;
+      return {
+        questionId: question.id,
+        isCorrect,
+        ...(quiz.showCorrectAnswers && {
+          correctAnswer: question.correctAnswer,
+          explanation: question.explanation,
+        }),
+      };
+    });
+    if (totalPoints <= 0) throw fail(400, 'This quiz has no questions to grade');
+
+    const percentage = Math.round((earned / totalPoints) * 10000) / 100;
+    const passed = percentage >= quiz.passingScore;
+
+    const attempt = await withUserLock(req.user.id, async (transaction) => {
+      const open = await QuizAttempt.findOne({
+        where: { quizId, userId: req.user.id, status: 'in_progress' },
+        transaction,
+      });
+      // Committed, not thrown, so that the expired attempt stays closed
+      if (open && isExpired(quiz, open)) {
+        await findOpenAttempt(quiz, req.user.id, transaction);
+        return { error: 'Time limit exceeded' };
       }
-    });
+      if (!open && quiz.timeLimit) return { error: 'Start the quiz before submitting' };
 
-    const passed = (score / totalPoints) * 100 >= quiz.passingScore;
+      const current = open || await createAttempt(quiz, req.user.id, transaction);
+      if (!current) return { error: 'You have reached the maximum number of attempts' };
 
-    const attempt = await QuizAttempt.create({
-      userId: req.user.id,
-      quizId,
-      enrollmentId,
-      attemptNumber: 1, // TODO: Calculate attempt number
-      answers,
-      score,
-      passed,
-      status: 'completed',
-      startedAt: new Date(Date.now() - (timeSpent * 1000)), // Approximate start
-      submittedAt: new Date(),
-      gradedAt: new Date(),
-      timeSpent,
+      await current.update({
+        answers,
+        score: percentage,
+        pointsEarned: earned,
+        totalPoints,
+        passed,
+        status: 'graded',
+        submittedAt: new Date(),
+        gradedAt: new Date(),
+        timeSpent: open ? secondsSince(open.startedAt) : null,
+      }, { transaction });
+      return { record: current };
     });
+    if (attempt.error) throw fail(403, attempt.error);
 
     await createAuditLog({
       action: 'SUBMIT_QUIZ',
       resource: 'QuizAttempt',
-      resourceId: attempt.id,
-      details: { quizId, enrollmentId, score, passed }
+      resourceId: attempt.record.id,
+      details: { quizId, score: percentage, passed }
     }, req);
 
     res.status(201).json({
       success: true,
       message: 'Quiz submitted successfully',
       data: {
-        attempt,
+        attempt: attempt.record,
         passed,
-        score,
-        totalPoints
+        score: earned,
+        totalScore: totalPoints,
+        totalPoints,
+        percentage,
+        review,
       },
     });
   } catch (error) {
-    console.error('Error submitting quiz:', error);
-    res.status(500).json({
-      success: false,
-      message: 'Error submitting quiz',
-      error: error.message,
-    });
+    sendQuizError(res, error, 'Error submitting quiz');
   }
 };
 
@@ -580,14 +706,16 @@ const getQuizAttempts = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Quiz not found' });
     }
 
-    const attempts = await QuizAttempt.findAll({
+    const all = await QuizAttempt.findAll({
       where: { quizId, userId: req.user.id },
       order: [['attemptNumber', 'DESC']],
     });
 
+    // An open attempt that still has time can be resumed
+    const attempts = all.filter((a) => a.status !== 'in_progress' || isExpired(quiz, a));
     const attemptCount = attempts.length;
     const canAttempt = !quiz.maxAttempts || attemptCount < quiz.maxAttempts;
-    const remainingAttempts = quiz.maxAttempts ? quiz.maxAttempts - attemptCount : null;
+    const remainingAttempts = quiz.maxAttempts ? Math.max(quiz.maxAttempts - attemptCount, 0) : null;
 
     res.status(200).json({
       success: true,
@@ -875,6 +1003,7 @@ module.exports = {
   getQuiz,
   getQuizQuestions,
   deleteQuiz,
+  startQuizAttempt,
   submitQuizAttempt,
   getQuizAttempts,
   updateQuestionOrder,

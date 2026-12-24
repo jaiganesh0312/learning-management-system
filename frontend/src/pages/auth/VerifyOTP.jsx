@@ -19,6 +19,7 @@ export default function VerifyOTP() {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState(null);
     const [countdown, setCountdown] = useState(600); // 10 minutes in seconds
+    const [round, setRound] = useState(0);
     const navigate = useNavigate();
     const location = useLocation();
     const { login } = useAuth();
@@ -49,7 +50,7 @@ export default function VerifyOTP() {
         }, 1000);
 
         return () => clearInterval(timer);
-    }, [email, navigate]);
+    }, [email, navigate, round]);
 
     const formatTime = (seconds) => {
         const mins = Math.floor(seconds / 60);
@@ -86,13 +87,13 @@ export default function VerifyOTP() {
 
     const handleResendOTP = async () => {
         setError(null);
-        try {
-            // Call resend OTP endpoint if available
-            // await authService.resendOtp({ email });
+        const response = await authService.resendOtp({ email });
+        if (response?.data?.success) {
             setCountdown(600);
+            setRound((n) => n + 1);
             reset({ otp: '' });
-        } catch (err) {
-            setError('Failed to resend OTP');
+        } else {
+            setError(response?.data?.message || 'Failed to resend OTP');
         }
     };
 
@@ -194,7 +195,6 @@ export default function VerifyOTP() {
                                         type="button"
                                         onClick={handleResendOTP}
                                         className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
-                                        disabled={countdown > 0}
                                     >
                                         Resend OTP
                                     </button>
