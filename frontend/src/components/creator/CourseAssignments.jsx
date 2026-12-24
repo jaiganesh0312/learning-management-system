@@ -64,7 +64,7 @@ export default function CourseAssignments({ courseId, assignments = [], onUpdate
                         label: "Create Assignment",
                         icon: "mdi:plus",
                         onClick: () => navigate(`/creator/courses/${courseId}/assignments/create`),
-                        className: "bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transition-shadow"
+                        className: "bg-primary-600 text-white shadow-lg transition-shadow"
                     }
                 ]}
             />
@@ -74,16 +74,16 @@ export default function CourseAssignments({ courseId, assignments = [], onUpdate
                     <motion.div variants={itemVariants}>
                         <Card className="border-2 border-dashed border-gray-300 dark:border-gray-700 bg-transparent shadow-none">
                             <CardBody className="py-16 flex flex-col items-center text-center">
-                                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-100 dark:from-amber-900/30 dark:to-orange-900/30 flex items-center justify-center mb-4">
-                                    <Icon icon="mdi:clipboard-text" className="text-3xl text-amber-600 dark:text-amber-400" />
+                                <div className="w-16 h-16 rounded-2xl bg-primary-100 dark:bg-primary-600/30 flex items-center justify-center mb-4">
+                                    <Icon icon="mdi:clipboard-text" className="text-3xl text-warning-700 dark:text-warning-400" />
                                 </div>
                                 <p className="font-semibold text-gray-700 dark:text-gray-300 mb-1">No assignments yet</p>
-                                <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Create an assignment for your students to submit.</p>
+                                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">Create an assignment for your students to submit.</p>
                                 <Button
                                     variant="flat"
                                     startContent={<Icon icon="mdi:plus" />}
                                     onPress={() => navigate(`/creator/courses/${courseId}/assignments/create`)}
-                                    className="bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300"
+                                    className="bg-warning-100 text-warning-700 dark:bg-warning-900/40 dark:text-warning-300"
                                 >
                                     Create First Assignment
                                 </Button>
@@ -94,17 +94,17 @@ export default function CourseAssignments({ courseId, assignments = [], onUpdate
                     assignments.map((assignment, index) => (
                         <motion.div key={assignment.id} variants={itemVariants}>
                             <Card className="border border-gray-200/60 dark:border-gray-800 shadow-md hover:shadow-lg transition-all duration-300 group overflow-hidden">
-                                <div className="h-1 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                <div className="h-1 bg-primary-600 opacity-0 group-hover:opacity-100 transition-opacity" />
                                 <CardBody className="p-5">
                                     <div className="flex justify-between items-start">
                                         <div className="space-y-2 flex-1">
                                             <h4 className="text-lg font-semibold text-gray-900 dark:text-white">{assignment.title}</h4>
-                                            <p className="text-sm text-gray-500 line-clamp-2">{assignment.description || assignment.instructions}</p>
+                                            <p className="text-sm text-gray-600 line-clamp-2">{assignment.description || assignment.instructions}</p>
                                             <div className="flex items-center gap-3 mt-3">
                                                 <Chip
                                                     size="sm"
                                                     variant="flat"
-                                                    className="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
+                                                    className="bg-success-100 text-success-700 dark:bg-success-900/30 dark:text-success-300"
                                                     startContent={<Icon icon="mdi:star-outline" className="text-xs" />}
                                                 >
                                                     {assignment.maxScore} points
@@ -113,7 +113,7 @@ export default function CourseAssignments({ courseId, assignments = [], onUpdate
                                                     <Chip
                                                         size="sm"
                                                         variant="flat"
-                                                        className="bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300"
+                                                        className="bg-warning-100 text-warning-700 dark:bg-warning-900/30 dark:text-warning-300"
                                                         startContent={<Icon icon="mdi:calendar-clock" className="text-xs" />}
                                                     >
                                                         Due: {new Date(assignment.dueDate).toLocaleDateString()}
@@ -122,7 +122,7 @@ export default function CourseAssignments({ courseId, assignments = [], onUpdate
                                                 <Chip
                                                     size="sm"
                                                     variant="flat"
-                                                    className="bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300"
+                                                    className="bg-warning-100 text-warning-700 dark:bg-warning-900/30 dark:text-warning-300"
                                                     startContent={<Icon icon="mdi:file-upload" className="text-xs" />}
                                                 >
                                                     {assignment.submissionType}
@@ -134,7 +134,7 @@ export default function CourseAssignments({ courseId, assignments = [], onUpdate
                                                 isIconOnly
                                                 size="sm"
                                                 variant="light"
-                                                className="text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/20"
+                                                className="text-warning-700 hover:bg-warning-50 dark:hover:bg-warning-900/20"
                                                 onPress={() => navigate(`/creator/courses/${courseId}/assignments/${assignment.id}/edit`)}
                                             >
                                                 <Icon icon="mdi:pencil" className="text-lg" />
@@ -143,7 +143,7 @@ export default function CourseAssignments({ courseId, assignments = [], onUpdate
                                                 isIconOnly
                                                 size="sm"
                                                 variant="light"
-                                                className="text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20"
+                                                className="text-danger-600 hover:bg-danger-50 dark:hover:bg-danger-900/20"
                                                 onPress={() => handleDelete(assignment.id)}
                                             >
                                                 <Icon icon="mdi:trash-can" className="text-lg" />

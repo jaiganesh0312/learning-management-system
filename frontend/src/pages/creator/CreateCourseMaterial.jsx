@@ -196,10 +196,10 @@ export default function CreateCourseMaterial() {
                                             isInvalid={!!errors.type}
                                             errorMessage={errors.type?.message}
                                         >
-                                            <SelectItem key="video" startContent={<Icon icon="mdi:video" className="text-rose-500" />}>Video</SelectItem>
-                                            <SelectItem key="pdf" startContent={<Icon icon="mdi:file-pdf-box" className="text-amber-500" />}>PDF Document</SelectItem>
-                                            <SelectItem key="scorm" startContent={<Icon icon="mdi:package-variant-closed" className="text-violet-500" />}>SCORM Package</SelectItem>
-                                            <SelectItem key="link" startContent={<Icon icon="mdi:link" className="text-cyan-500" />}>External Link</SelectItem>
+                                            <SelectItem key="video" startContent={<Icon icon="mdi:video" className="text-danger-500" />}>Video</SelectItem>
+                                            <SelectItem key="pdf" startContent={<Icon icon="mdi:file-pdf-box" className="text-warning-700" />}>PDF Document</SelectItem>
+                                            <SelectItem key="scorm" startContent={<Icon icon="mdi:package-variant-closed" className="text-primary-500" />}>SCORM Package</SelectItem>
+                                            <SelectItem key="link" startContent={<Icon icon="mdi:link" className="text-primary-500" />}>External Link</SelectItem>
                                         </Select>
                                     )}
                                 />
@@ -215,7 +215,7 @@ export default function CreateCourseMaterial() {
                                                 placeholder="https://..."
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:link" className="text-cyan-500" />}
+                                                startContent={<Icon icon="mdi:link" className="text-primary-500" />}
                                                 isInvalid={!!errors.url}
                                                 errorMessage={errors.url?.message}
                                             />
@@ -263,7 +263,7 @@ export default function CreateCourseMaterial() {
                                                         <span className="text-sm font-medium text-gray-900 dark:text-white truncate max-w-[200px]">
                                                             {selectedFile.name}
                                                         </span>
-                                                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                                                        <span className="text-xs text-gray-600 dark:text-gray-400">
                                                             {formatFileSize(selectedFile.size)}
                                                         </span>
                                                     </div>
@@ -303,7 +303,7 @@ export default function CreateCourseMaterial() {
                                     <Button
                                         type="submit"
                                         isLoading={uploading}
-                                        className="bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg shadow-cyan-500/25 font-medium px-8"
+                                        className="bg-primary-600 text-white shadow-lg font-medium px-8"
                                         startContent={!uploading && <Icon icon="mdi:upload" />}
                                     >
                                         Upload Material

@@ -52,7 +52,7 @@ export default function AssessmentList({ assessments, courseId }) {
         return (
             <Card>
                 <CardBody className="text-center py-12">
-                    <Icon icon="mdi:clipboard-text-outline" className="text-6xl text-gray-400 mx-auto mb-4" />
+                    <Icon icon="mdi:clipboard-text-outline" className="text-6xl text-gray-500 mx-auto mb-4" />
                     <p className="text-gray-600 dark:text-gray-400">No assessments available yet</p>
                 </CardBody>
             </Card>

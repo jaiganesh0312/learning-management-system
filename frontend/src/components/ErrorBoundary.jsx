@@ -42,7 +42,7 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 flex items-center justify-center px-4 py-12">
+        <div className="min-h-screen bg-background flex items-center justify-center px-4 py-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -59,13 +59,13 @@ class ErrorBoundary extends React.Component {
                   className="flex justify-center mb-8"
                 >
                   <div className="relative">
-                    <div className="w-32 h-32 bg-red-100 rounded-full flex items-center justify-center">
-                      <Icon icon="mdi:alert-circle" className="w-20 h-20 text-red-600" />
+                    <div className="w-32 h-32 bg-danger-100 rounded-full flex items-center justify-center">
+                      <Icon icon="mdi:alert-circle" className="w-20 h-20 text-danger-600" />
                     </div>
                     <motion.div
                       animate={{ rotate: 360 }}
                       transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                      className="absolute inset-0 border-4 border-red-200 border-t-red-500 rounded-full"
+                      className="absolute inset-0 border-4 border-danger-200 border-t-danger-500 rounded-full"
                     />
                   </div>
                 </motion.div>
@@ -82,7 +82,7 @@ class ErrorBoundary extends React.Component {
                     Application Error
                   </Chip>
                   
-                  <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                  <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 dark:text-white">
                     Oops! Something Went Wrong
                   </h1>
                   
@@ -90,7 +90,7 @@ class ErrorBoundary extends React.Component {
                     We encountered an unexpected error while processing your request.
                   </p>
                   
-                  <p className="text-gray-500">
+                  <p className="text-gray-600">
                     Don't worry - our team has been notified and is working to fix the issue.
                   </p>
                 </div>
@@ -129,23 +129,23 @@ class ErrorBoundary extends React.Component {
                 </div>
 
                 {/* Quick Tips */}
-                <Card className="bg-blue-50 border-2 border-blue-100">
+                <Card className="bg-primary-50 border-2 border-primary-100">
                   <CardBody className="p-6">
                     <div className="flex items-start gap-3 mb-3">
-                      <Icon icon="mdi:lightbulb" className="text-2xl text-blue-600 flex-shrink-0 mt-1" />
+                      <Icon icon="mdi:lightbulb" className="text-2xl text-primary-600 flex-shrink-0 mt-1" />
                       <div>
-                        <h3 className="font-bold text-gray-900 mb-2">Try these quick fixes:</h3>
+                        <h3 className="font-bold text-gray-900 mb-2 dark:text-white">Try these quick fixes:</h3>
                         <ul className="space-y-2 text-sm text-gray-700">
                           <li className="flex items-start gap-2">
-                            <Icon icon="mdi:check" className="text-blue-600 flex-shrink-0 mt-0.5" />
+                            <Icon icon="mdi:check" className="text-primary-600 flex-shrink-0 mt-0.5" />
                             <span>Refresh the page or clear your browser cache</span>
                           </li>
                           <li className="flex items-start gap-2">
-                            <Icon icon="mdi:check" className="text-blue-600 flex-shrink-0 mt-0.5" />
+                            <Icon icon="mdi:check" className="text-primary-600 flex-shrink-0 mt-0.5" />
                             <span>Check your internet connection</span>
                           </li>
                           <li className="flex items-start gap-2">
-                            <Icon icon="mdi:check" className="text-blue-600 flex-shrink-0 mt-0.5" />
+                            <Icon icon="mdi:check" className="text-primary-600 flex-shrink-0 mt-0.5" />
                             <span>Try accessing the page again in a few minutes</span>
                           </li>
                         </ul>
@@ -166,22 +166,22 @@ class ErrorBoundary extends React.Component {
                       <CardBody className="p-4">
                         <div className="text-xs font-mono text-gray-100 space-y-4">
                           <div>
-                            <div className="text-red-400 font-bold mb-2 flex items-center gap-2">
+                            <div className="text-danger-400 font-bold mb-2 flex items-center gap-2">
                               <Icon icon="mdi:alert" />
                               Error Message:
                             </div>
-                            <pre className="whitespace-pre-wrap bg-gray-800 p-3 rounded text-red-300 overflow-auto">
+                            <pre className="whitespace-pre-wrap bg-gray-800 p-3 rounded text-danger-300 overflow-auto">
                               {this.state.error.toString()}
                             </pre>
                           </div>
                           
                           {this.state.errorInfo && (
                             <div>
-                              <div className="text-yellow-400 font-bold mb-2 flex items-center gap-2">
+                              <div className="text-warning-700 font-bold mb-2 flex items-center gap-2">
                                 <Icon icon="mdi:file-tree" />
                                 Component Stack:
                               </div>
-                              <pre className="whitespace-pre-wrap bg-gray-800 p-3 rounded text-yellow-200 overflow-auto max-h-60">
+                              <pre className="whitespace-pre-wrap bg-gray-800 p-3 rounded text-warning-200 overflow-auto max-h-60">
                                 {this.state.errorInfo.componentStack}
                               </pre>
                             </div>
@@ -189,11 +189,11 @@ class ErrorBoundary extends React.Component {
 
                           {this.state.error.stack && (
                             <div>
-                              <div className="text-blue-400 font-bold mb-2 flex items-center gap-2">
+                              <div className="text-primary-400 font-bold mb-2 flex items-center gap-2">
                                 <Icon icon="mdi:bug" />
                                 Stack Trace:
                               </div>
-                              <pre className="whitespace-pre-wrap bg-gray-800 p-3 rounded text-blue-200 overflow-auto max-h-60">
+                              <pre className="whitespace-pre-wrap bg-gray-800 p-3 rounded text-primary-200 overflow-auto max-h-60">
                                 {this.state.error.stack}
                               </pre>
                             </div>
@@ -205,14 +205,14 @@ class ErrorBoundary extends React.Component {
                 )}
 
                 {/* Contact Support */}
-                <div className="mt-8 pt-8 border-t border-gray-200 text-center">
+                <div className="mt-8 pt-8 border-t border-gray-200 text-center dark:border-gray-700">
                   <p className="text-sm text-gray-600 mb-4">
                     Still experiencing issues? Our support team is here to help.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center items-center text-sm">
                     <a 
                       href="mailto:service@aesservices.co.in"
-                      className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium"
+                      className="flex items-center gap-2 text-primary-600 hover:text-primary-700 font-medium"
                     >
                       <Icon icon="mdi:email" className="text-lg" />
                       service@aesservices.co.in
@@ -228,7 +228,7 @@ class ErrorBoundary extends React.Component {
             </Card>
 
             {/* Branding */}
-            <div className="text-center mt-8 text-gray-500 text-sm">
+            <div className="text-center mt-8 text-gray-600 text-sm">
               <p>
                 <Icon icon="mdi:domain" className="inline mr-1" />
                 Amar Electronic Security Services Pvt. Ltd. - Integrated Security Solutions

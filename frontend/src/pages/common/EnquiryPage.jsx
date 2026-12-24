@@ -65,11 +65,11 @@ export default function EnquiryPage() {
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.3 }}
                     >
-                        <Card className="border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20">
+                        <Card className="border border-success-200 dark:border-success-800 bg-success-50 dark:bg-success-900/20">
                             <CardBody className="p-8 text-center">
                                 <div className="flex justify-center mb-4">
-                                    <div className="w-16 h-16 bg-green-100 dark:bg-green-900/40 rounded-full flex items-center justify-center">
-                                        <Icon icon="mdi:check-circle" className="text-4xl text-green-600 dark:text-green-400" />
+                                    <div className="w-16 h-16 bg-success-100 dark:bg-success-900/40 rounded-full flex items-center justify-center">
+                                        <Icon icon="mdi:check-circle" className="text-4xl text-success-600 dark:text-success-400" />
                                     </div>
                                 </div>
                                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
@@ -93,7 +93,7 @@ export default function EnquiryPage() {
                         <CardBody className="p-8">
                             <div className="mb-6">
                                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Send us a Message</h2>
-                                <p className="text-sm text-gray-500 dark:text-gray-400">
+                                <p className="text-sm text-gray-600 dark:text-gray-400">
                                     Fill out the form below and we'll respond as soon as possible.
                                 </p>
                             </div>
@@ -111,7 +111,7 @@ export default function EnquiryPage() {
                                                 placeholder="John Doe"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:account-outline" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:account-outline" className="text-gray-500" />}
                                                 isInvalid={!!errors.name}
                                                 errorMessage={errors.name?.message}
                                                 classNames={{
@@ -133,7 +133,7 @@ export default function EnquiryPage() {
                                                 placeholder="john.doe@example.com"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:email-outline" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:email-outline" className="text-gray-500" />}
                                                 isInvalid={!!errors.email}
                                                 errorMessage={errors.email?.message}
                                                 classNames={{
@@ -156,7 +156,7 @@ export default function EnquiryPage() {
                                                 placeholder="+1 (555) 000-0000"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:phone-outline" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:phone-outline" className="text-gray-500" />}
                                                 description="Optional"
                                                 isInvalid={!!errors.phone}
                                                 errorMessage={errors.phone?.message}
@@ -178,7 +178,7 @@ export default function EnquiryPage() {
                                                 placeholder="How can we help you?"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:bookmark-outline" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:bookmark-outline" className="text-gray-500" />}
                                                 isInvalid={!!errors.subject}
                                                 errorMessage={errors.subject?.message}
                                                 classNames={{

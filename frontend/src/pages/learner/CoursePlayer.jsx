@@ -219,15 +219,15 @@ export default function CoursePlayer() {
                                                                                     material.type === 'link' ? 'mdi:link' :
                                                                                         'mdi:file'
                                                                     }
-                                                                    className="text-xs text-gray-500"
+                                                                    className="text-xs text-gray-600"
                                                                 />
-                                                                <span className="text-xs text-gray-500 capitalize">
+                                                                <span className="text-xs text-gray-600 capitalize">
                                                                     {material.type}
                                                                 </span>
                                                                 {material.duration && (
                                                                     <>
-                                                                        <span className="text-xs text-gray-400">•</span>
-                                                                        <span className="text-xs text-gray-500">
+                                                                        <span className="text-xs text-gray-500">•</span>
+                                                                        <span className="text-xs text-gray-600">
                                                                             {Math.floor(material.duration / 60)}m
                                                                         </span>
                                                                     </>
@@ -265,7 +265,7 @@ export default function CoursePlayer() {
                         ) : (
                             <Card className="border border-gray-200 dark:border-gray-800">
                                 <CardBody className="p-12 text-center">
-                                    <Icon icon="mdi:book-open-page-variant" className="text-6xl text-gray-400 mx-auto mb-4" />
+                                    <Icon icon="mdi:book-open-page-variant" className="text-6xl text-gray-500 mx-auto mb-4" />
                                     <p className="text-gray-600 dark:text-gray-400">
                                         Select a material from the sidebar to start learning
                                     </p>

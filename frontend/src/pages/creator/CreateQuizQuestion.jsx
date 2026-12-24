@@ -115,7 +115,7 @@ export default function CreateQuizQuestion() {
                                                 labelPlacement="outside"
                                                 selectedKeys={field.value ? [field.value] : []}
                                                 onSelectionChange={(keys) => field.onChange(Array.from(keys)[0])}
-                                                startContent={<Icon icon="mdi:format-list-bulleted-type" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:format-list-bulleted-type" className="text-gray-500" />}
                                                 isInvalid={!!errors.questionType}
                                                 errorMessage={errors.questionType?.message}
                                                 classNames={{
@@ -146,7 +146,7 @@ export default function CreateQuizQuestion() {
                                                 placeholder="10"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:star-outline" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:star-outline" className="text-gray-500" />}
                                                 isInvalid={!!errors.points}
                                                 errorMessage={errors.points?.message}
                                                 classNames={{

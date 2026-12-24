@@ -160,7 +160,7 @@ export default function EditCourseQuiz() {
                                             placeholder="e.g., Module 1 Assessment"
                                             variant="bordered"
                                             labelPlacement="outside"
-                                            startContent={<Icon icon="mdi:format-title" className="text-gray-400" />}
+                                            startContent={<Icon icon="mdi:format-title" className="text-gray-500" />}
                                             isInvalid={!!errors.title}
                                             errorMessage={errors.title?.message}
                                             classNames={{
@@ -202,7 +202,7 @@ export default function EditCourseQuiz() {
                                                 placeholder="70"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:percent-outline" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:percent-outline" className="text-gray-500" />}
                                                 isInvalid={!!errors.passingScore}
                                                 errorMessage={errors.passingScore?.message}
                                                 classNames={{
@@ -223,8 +223,8 @@ export default function EditCourseQuiz() {
                                                 placeholder="30"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:timer-outline" className="text-gray-400" />}
-                                                endContent={<span className="text-gray-400 text-sm">min</span>}
+                                                startContent={<Icon icon="mdi:timer-outline" className="text-gray-500" />}
+                                                endContent={<span className="text-gray-500 text-sm">min</span>}
                                                 isInvalid={!!errors.timeLimit}
                                                 errorMessage={errors.timeLimit?.message}
                                                 classNames={{
@@ -255,7 +255,7 @@ export default function EditCourseQuiz() {
                                                     variant="bordered"
                                                     labelPlacement="outside"
                                                     description="Leave empty for unlimited attempts"
-                                                    startContent={<Icon icon="mdi:repeat" className="text-gray-400" />}
+                                                    startContent={<Icon icon="mdi:repeat" className="text-gray-500" />}
                                                     isInvalid={!!errors.maxAttempts}
                                                     errorMessage={errors.maxAttempts?.message}
                                                     classNames={{
@@ -320,7 +320,7 @@ export default function EditCourseQuiz() {
                                                     variant="bordered"
                                                     labelPlacement="outside"
                                                     description="Leave empty for immediate availability"
-                                                    startContent={<Icon icon="mdi:calendar-start" className="text-gray-400" />}
+                                                    startContent={<Icon icon="mdi:calendar-start" className="text-gray-500" />}
                                                     isInvalid={!!errors.availableFrom}
                                                     errorMessage={errors.availableFrom?.message}
                                                     classNames={{
@@ -341,7 +341,7 @@ export default function EditCourseQuiz() {
                                                     variant="bordered"
                                                     labelPlacement="outside"
                                                     description="Leave empty for no end date"
-                                                    startContent={<Icon icon="mdi:calendar-end" className="text-gray-400" />}
+                                                    startContent={<Icon icon="mdi:calendar-end" className="text-gray-500" />}
                                                     isInvalid={!!errors.availableUntil}
                                                     errorMessage={errors.availableUntil?.message}
                                                     classNames={{

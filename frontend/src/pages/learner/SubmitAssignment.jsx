@@ -220,7 +220,7 @@ export default function SubmitAssignment() {
                     {submissions.length === 0 ? (
                         <Card>
                             <CardBody className="text-center py-12">
-                                <Icon icon="mdi:file-document-outline" className="text-6xl text-gray-400 mx-auto mb-4" />
+                                <Icon icon="mdi:file-document-outline" className="text-6xl text-gray-500 mx-auto mb-4" />
                                 <p className="text-gray-600 dark:text-gray-400">No submissions yet</p>
                             </CardBody>
                         </Card>

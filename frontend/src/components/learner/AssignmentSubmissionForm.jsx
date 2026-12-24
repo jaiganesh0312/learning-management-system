@@ -199,17 +199,17 @@ export default function AssignmentSubmissionForm({ assignment, onSuccess, isOver
 
                                     {!uploadedFile ? (
                                         <label htmlFor="file-upload" className="cursor-pointer">
-                                            <Icon icon="mdi:cloud-upload" className="text-6xl text-gray-400 mx-auto mb-3" />
+                                            <Icon icon="mdi:cloud-upload" className="text-6xl text-gray-500 mx-auto mb-3" />
                                             <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
                                                 Click to upload or drag and drop
                                             </p>
                                             {assignment.allowedFileTypes?.length > 0 && (
-                                                <p className="text-xs text-gray-500">
+                                                <p className="text-xs text-gray-600">
                                                     Allowed: {assignment.allowedFileTypes.join(', ')}
                                                 </p>
                                             )}
                                             {assignment.maxFileSize && (
-                                                <p className="text-xs text-gray-500">
+                                                <p className="text-xs text-gray-600">
                                                     Max size: {assignment.maxFileSize}MB
                                                 </p>
                                             )}
@@ -220,7 +220,7 @@ export default function AssignmentSubmissionForm({ assignment, onSuccess, isOver
                                                 <Icon icon="mdi:file-document" className="text-3xl text-primary" />
                                                 <div className="text-left">
                                                     <p className="font-medium">{uploadedFile.name}</p>
-                                                    <p className="text-xs text-gray-500">
+                                                    <p className="text-xs text-gray-600">
                                                         {(uploadedFile.size / 1024).toFixed(2)} KB
                                                     </p>
                                                 </div>

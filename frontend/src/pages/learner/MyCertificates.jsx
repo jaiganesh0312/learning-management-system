@@ -61,8 +61,8 @@ export default function MyCertificates() {
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Certificates</p>
                                     <p className="text-3xl font-bold text-gray-900 dark:text-white">{certificates.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-yellow-100 dark:bg-yellow-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:certificate" className="text-2xl text-yellow-600 dark:text-yellow-400" />
+                                <div className="w-12 h-12 bg-warning-100 dark:bg-warning-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:certificate" className="text-2xl text-warning-700 dark:text-warning-400" />
                                 </div>
                             </div>
                         </CardBody>
@@ -73,7 +73,7 @@ export default function MyCertificates() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">This Month</p>
-                                    <p className="text-3xl font-bold text-green-600 dark:text-green-400">
+                                    <p className="text-3xl font-bold text-success-600 dark:text-success-400">
                                         {certificates.filter(c => {
                                             const issueDate = new Date(c.issuedAt);
                                             const now = new Date();
@@ -81,8 +81,8 @@ export default function MyCertificates() {
                                         }).length}
                                     </p>
                                 </div>
-                                <div className="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:calendar-month" className="text-2xl text-green-600 dark:text-green-400" />
+                                <div className="w-12 h-12 bg-success-100 dark:bg-success-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:calendar-month" className="text-2xl text-success-600 dark:text-success-400" />
                                 </div>
                             </div>
                         </CardBody>
@@ -93,7 +93,7 @@ export default function MyCertificates() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">This Year</p>
-                                    <p className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+                                    <p className="text-3xl font-bold text-primary-600 dark:text-primary-400">
                                         {certificates.filter(c => {
                                             const issueDate = new Date(c.issuedAt);
                                             const now = new Date();
@@ -101,8 +101,8 @@ export default function MyCertificates() {
                                         }).length}
                                     </p>
                                 </div>
-                                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:calendar-year" className="text-2xl text-blue-600 dark:text-blue-400" />
+                                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:calendar-year" className="text-2xl text-primary-600 dark:text-primary-400" />
                                 </div>
                             </div>
                         </CardBody>
@@ -135,10 +135,10 @@ export default function MyCertificates() {
                                 whileHover={{ scale: 1.02 }}
                                 transition={{ duration: 0.2 }}
                             >
-                                <Card className="border border-gray-200 dark:border-gray-800 hover:border-yellow-500 dark:hover:border-yellow-500 transition-all">
+                                <Card className="border border-gray-200 dark:border-gray-800 hover:border-warning-500 dark:hover:border-warning-500 transition-all">
                                     <CardBody className="p-6">
                                         {/* Certificate Icon */}
-                                        <div className="w-full h-40 bg-gradient-to-br from-yellow-400 via-yellow-500 to-orange-600 rounded-xl flex items-center justify-center mb-4">
+                                        <div className="w-full h-40 bg-warning-500 rounded-xl flex items-center justify-center mb-4">
                                             <Icon icon="mdi:certificate" className="text-6xl text-white" />
                                         </div>
 

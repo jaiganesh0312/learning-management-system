@@ -60,7 +60,7 @@ export default function CreateLearningPath() {
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-emerald-50/30 dark:from-gray-900 dark:via-gray-900 dark:to-emerald-950/20 py-8">
+        <div className="min-h-screen bg-background py-8">
             <motion.div
                 initial="hidden"
                 animate="visible"
@@ -85,7 +85,7 @@ export default function CreateLearningPath() {
                 >
                     <Card className="border border-gray-200/60 dark:border-gray-800 shadow-xl shadow-gray-200/50 dark:shadow-none overflow-hidden">
                         {/* Gradient Header Accent */}
-                        <div className="h-1.5 bg-gradient-to-r from-teal-500 via-emerald-500 to-cyan-500" />
+                        <div className="h-1.5 bg-primary-600" />
 
                         <CardBody className="p-8 gap-8">
                             <motion.div
@@ -93,12 +93,12 @@ export default function CreateLearningPath() {
                                 className="space-y-2"
                             >
                                 <div className="flex items-center gap-3">
-                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/25">
+                                    <div className="w-12 h-12 rounded-xl bg-primary-600 flex items-center justify-center shadow-lg">
                                         <Icon icon="mdi:road-variant" className="text-2xl text-white" />
                                     </div>
                                     <div>
                                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Path Information</h3>
-                                        <p className="text-sm text-gray-500 dark:text-gray-400">
+                                        <p className="text-sm text-gray-600 dark:text-gray-400">
                                             Create a structured learning journey for your students.
                                         </p>
                                     </div>
@@ -121,10 +121,10 @@ export default function CreateLearningPath() {
                                                 labelPlacement="outside"
                                                 isInvalid={!!errors.name}
                                                 errorMessage={errors.name?.message}
-                                                startContent={<Icon icon="mdi:text-short" className="text-emerald-500" />}
+                                                startContent={<Icon icon="mdi:text-short" className="text-success-500" />}
                                                 classNames={{
                                                     label: "text-sm font-medium text-gray-700 dark:text-gray-300",
-                                                    inputWrapper: "hover:border-emerald-400 focus-within:!border-emerald-500"
+                                                    inputWrapper: "hover:border-success-400 focus-within:!border-success-500"
                                                 }}
                                             />
                                         )}
@@ -149,7 +149,7 @@ export default function CreateLearningPath() {
                                                 errorMessage={errors.description?.message}
                                                 classNames={{
                                                     label: "text-sm font-medium text-gray-700 dark:text-gray-300",
-                                                    inputWrapper: "hover:border-emerald-400 focus-within:!border-emerald-500"
+                                                    inputWrapper: "hover:border-success-400 focus-within:!border-success-500"
                                                 }}
                                             />
                                         )}
@@ -167,12 +167,12 @@ export default function CreateLearningPath() {
                                                 placeholder="e.g., Development"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:tag-outline" className="text-teal-500" />}
+                                                startContent={<Icon icon="mdi:tag-outline" className="text-primary-500" />}
                                                 isInvalid={!!errors.category}
                                                 errorMessage={errors.category?.message}
                                                 classNames={{
                                                     label: "text-sm font-medium text-gray-700 dark:text-gray-300",
-                                                    inputWrapper: "hover:border-teal-400 focus-within:!border-teal-500"
+                                                    inputWrapper: "hover:border-primary-400 focus-within:!border-primary-500"
                                                 }}
                                             />
                                         )}
@@ -189,21 +189,21 @@ export default function CreateLearningPath() {
                                                 labelPlacement="outside"
                                                 selectedKeys={field.value ? [field.value] : []}
                                                 onSelectionChange={(keys) => field.onChange(Array.from(keys)[0])}
-                                                startContent={<Icon icon="mdi:shape-outline" className="text-cyan-500" />}
+                                                startContent={<Icon icon="mdi:shape-outline" className="text-primary-500" />}
                                                 isInvalid={!!errors.type}
                                                 errorMessage={errors.type?.message}
                                                 classNames={{
                                                     label: "text-sm font-medium text-gray-700 dark:text-gray-300",
-                                                    trigger: "hover:border-cyan-400 focus:border-cyan-500"
+                                                    trigger: "hover:border-primary-400 focus:border-primary-500"
                                                 }}
                                             >
-                                                <SelectItem key="certification" startContent={<Icon icon="mdi:certificate" className="text-amber-500" />}>
+                                                <SelectItem key="certification" startContent={<Icon icon="mdi:certificate" className="text-warning-700" />}>
                                                     Certification
                                                 </SelectItem>
-                                                <SelectItem key="skill_track" startContent={<Icon icon="mdi:trending-up" className="text-emerald-500" />}>
+                                                <SelectItem key="skill_track" startContent={<Icon icon="mdi:trending-up" className="text-success-500" />}>
                                                     Skill Track
                                                 </SelectItem>
-                                                <SelectItem key="onboarding" startContent={<Icon icon="mdi:account-group" className="text-blue-500" />}>
+                                                <SelectItem key="onboarding" startContent={<Icon icon="mdi:account-group" className="text-primary-500" />}>
                                                     Onboarding
                                                 </SelectItem>
                                             </Select>
@@ -223,13 +223,13 @@ export default function CreateLearningPath() {
                                                 placeholder="e.g., 40"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                endContent={<span className="text-gray-400 text-sm">Hours</span>}
-                                                startContent={<Icon icon="mdi:clock-outline" className="text-teal-500" />}
+                                                endContent={<span className="text-gray-500 text-sm">Hours</span>}
+                                                startContent={<Icon icon="mdi:clock-outline" className="text-primary-500" />}
                                                 isInvalid={!!errors.duration}
                                                 errorMessage={errors.duration?.message}
                                                 classNames={{
                                                     label: "text-sm font-medium text-gray-700 dark:text-gray-300",
-                                                    inputWrapper: "hover:border-teal-400 focus-within:!border-teal-500"
+                                                    inputWrapper: "hover:border-primary-400 focus-within:!border-primary-500"
                                                 }}
                                             />
                                         )}
@@ -252,7 +252,7 @@ export default function CreateLearningPath() {
                                 <Button
                                     type="submit"
                                     isLoading={isSubmitting}
-                                    className="font-medium px-8 bg-gradient-to-r from-teal-600 to-emerald-600 text-white shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-shadow"
+                                    className="font-medium px-8 bg-primary-600 text-white shadow-lg transition-shadow"
                                     endContent={!isSubmitting && <Icon icon="mdi:arrow-right" />}
                                 >
                                     Create & Continue

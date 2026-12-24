@@ -6,28 +6,28 @@ import { useNavigate } from 'react-router-dom';
 
 const VARIANTS = {
     quiz: {
-        gradient: "from-violet-500 to-purple-600",
-        shadow: "shadow-violet-500/25",
+        gradient: "bg-primary-600",
+        shadow: "",
     },
     material: {
-        gradient: "from-cyan-500 to-teal-600",
-        shadow: "shadow-cyan-500/25",
+        gradient: "bg-primary-600",
+        shadow: "",
     },
     default: {
-        gradient: "from-blue-500 to-indigo-600",
-        shadow: "shadow-blue-500/25",
+        gradient: "bg-primary-600",
+        shadow: "",
     },
     assignment: {
-        gradient: "from-amber-500 to-orange-600",
-        shadow: "shadow-amber-500/25",
+        gradient: "bg-primary-600",
+        shadow: "",
     },
     learningPath: {
-        gradient: "from-fuchsia-600 to-purple-600",
-        shadow: "shadow-fuchsia-500/25",
+        gradient: "bg-primary-600",
+        shadow: "",
     },
     grading: {
-        gradient: "from-emerald-600 to-teal-600",
-        shadow: "shadow-emerald-500/25",
+        gradient: "bg-primary-600",
+        shadow: "",
     }
 };
 
@@ -62,14 +62,14 @@ export default function CreatorPageHeader({
 
             <div className="flex items-center justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${theme.gradient} flex items-center justify-center shadow-lg ${theme.shadow}`}>
+                    <div className={`w-10 h-10 rounded-xl ${theme.gradient} flex items-center justify-center shadow-lg ${theme.shadow}`}>
                         <Icon icon={icon} className="text-white text-lg" />
                     </div>
                     <div>
                         <h1 className="text-xl font-semibold text-gray-900 dark:text-white">
                             {title}
                         </h1>
-                        {subtitle && <p className="text-sm text-gray-500 dark:text-gray-400">
+                        {subtitle && <p className="text-sm text-gray-600 dark:text-gray-400">
                             {subtitle}
                         </p>}
                     </div>

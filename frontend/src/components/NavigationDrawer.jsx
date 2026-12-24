@@ -146,12 +146,12 @@ export default function NavigationDrawer({ isOpen, onClose }) {
                             {/* Close Button */}
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+                                    <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center">
                                         <Icon icon="mdi:school" className="text-2xl text-white" />
                                     </div>
                                     <div>
                                         <h2 className="text-lg font-bold text-gray-900 dark:text-white">LMS</h2>
-                                        <p className="text-xs text-gray-500 dark:text-gray-400">Learning Management</p>
+                                        <p className="text-xs text-gray-600 dark:text-gray-400">Learning Management</p>
                                     </div>
                                 </div>
                                 <Button
@@ -215,7 +215,7 @@ export default function NavigationDrawer({ isOpen, onClose }) {
                             <div className="py-4">
                                 {sections.map((section, sectionIndex) => (
                                     <div key={sectionIndex} className="mb-6">
-                                        <h3 className="px-6 mb-2 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                        <h3 className="px-6 mb-2 text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider">
                                             {section.title}
                                         </h3>
                                         <nav className="space-y-1 px-3">
@@ -231,19 +231,19 @@ export default function NavigationDrawer({ isOpen, onClose }) {
                                                             whileHover={{ x: 4 }}
                                                             whileTap={{ scale: 0.98 }}
                                                             className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors ${isActive
-                                                                    ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
+                                                                    ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400'
                                                                     : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
                                                                 }`}
                                                         >
                                                             <Icon
                                                                 icon={item.icon}
-                                                                className={`text-xl ${isActive ? 'text-blue-600 dark:text-blue-400' : ''}`}
+                                                                className={`text-xl ${isActive ? 'text-primary-600 dark:text-primary-400' : ''}`}
                                                             />
                                                             <span className={`font-medium ${isActive ? 'font-semibold' : ''}`}>
                                                                 {item.name}
                                                             </span>
                                                             {isActive && (
-                                                                <div className="ml-auto w-1 h-6 bg-blue-600 dark:bg-blue-400 rounded-full" />
+                                                                <div className="ml-auto w-1 h-6 bg-primary-600 dark:bg-primary-400 rounded-full" />
                                                             )}
                                                         </motion.div>
                                                     </Link>
@@ -257,7 +257,7 @@ export default function NavigationDrawer({ isOpen, onClose }) {
 
                                 {/* Quick Links */}
                                 <div className="px-3">
-                                    <h3 className="px-3 mb-2 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                    <h3 className="px-3 mb-2 text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider">
                                         Quick Links
                                     </h3>
                                     <nav className="space-y-1">

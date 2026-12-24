@@ -66,10 +66,10 @@ export default function ProfilePage() {
                     <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg flex items-center gap-3"
+                        className="mb-6 p-4 bg-success-50 dark:bg-success-900/20 border border-success-200 dark:border-success-800 rounded-lg flex items-center gap-3"
                     >
-                        <Icon icon="mdi:check-circle" className="text-xl text-green-600 dark:text-green-400" />
-                        <p className="text-sm text-green-600 dark:text-green-400">Profile updated successfully!</p>
+                        <Icon icon="mdi:check-circle" className="text-xl text-success-600 dark:text-success-400" />
+                        <p className="text-sm text-success-600 dark:text-success-400">Profile updated successfully!</p>
                     </motion.div>
                 )}
 
@@ -81,7 +81,7 @@ export default function ProfilePage() {
                                 className="w-24 h-24 mx-auto mb-4"
                                 name={`${user?.firstName} ${user?.lastName}`}
                                 classNames={{
-                                    base: "bg-gradient-to-br from-blue-600 to-purple-600",
+                                    base: "bg-primary-600",
                                     name: "text-white font-semibold"
                                 }}
                             />
@@ -109,7 +109,7 @@ export default function ProfilePage() {
                             <div className="flex justify-between items-center mb-6">
                                 <div>
                                     <h3 className="text-lg font-bold text-gray-900 dark:text-white">Personal Information</h3>
-                                    <p className="text-sm text-gray-500 dark:text-gray-400">Update your personal details</p>
+                                    <p className="text-sm text-gray-600 dark:text-gray-400">Update your personal details</p>
                                 </div>
                                 {!editing && (
                                     <Button
@@ -137,7 +137,7 @@ export default function ProfilePage() {
                                                 variant="bordered"
                                                 labelPlacement="outside"
                                                 isDisabled={!editing}
-                                                startContent={<Icon icon="mdi:account-outline" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:account-outline" className="text-gray-500" />}
                                                 isInvalid={!!errors.firstName}
                                                 errorMessage={errors.firstName?.message}
                                                 classNames={{
@@ -159,7 +159,7 @@ export default function ProfilePage() {
                                                 variant="bordered"
                                                 labelPlacement="outside"
                                                 isDisabled={!editing}
-                                                startContent={<Icon icon="mdi:account-outline" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:account-outline" className="text-gray-500" />}
                                                 isInvalid={!!errors.lastName}
                                                 errorMessage={errors.lastName?.message}
                                                 classNames={{
@@ -178,7 +178,7 @@ export default function ProfilePage() {
                                         variant="bordered"
                                         labelPlacement="outside"
                                         isDisabled
-                                        startContent={<Icon icon="mdi:email-outline" className="text-gray-400" />}
+                                        startContent={<Icon icon="mdi:email-outline" className="text-gray-500" />}
                                         description="Email cannot be changed"
                                         classNames={{
                                             label: "text-sm font-medium text-gray-700 dark:text-gray-300"
@@ -196,7 +196,7 @@ export default function ProfilePage() {
                                                 variant="bordered"
                                                 labelPlacement="outside"
                                                 isDisabled={!editing}
-                                                startContent={<Icon icon="mdi:phone-outline" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:phone-outline" className="text-gray-500" />}
                                                 isInvalid={!!errors.phone}
                                                 errorMessage={errors.phone?.message}
                                                 classNames={{

@@ -1,3 +1,4 @@
+import formatDuration from '@/utils/formatDuration';
 import React, { useEffect, useState } from 'react';
 import { Card, CardBody, Button, Chip } from "@heroui/react";
 import { Icon } from "@iconify/react";
@@ -66,7 +67,7 @@ export default function CreatorCourseList() {
         id: course.id,
         title: course.title,
         category: course.category || 'Uncategorized',
-        duration: `${course.duration || 0} hours`,
+        duration: formatDuration(course.duration),
         enrollments: course.enrollments?.length || 0,
         status: (
             <Chip size="sm" color={course.isPublished ? 'success' : 'warning'} variant="flat">
@@ -112,7 +113,7 @@ export default function CreatorCourseList() {
                             label: "Create Course",
                             icon: "mdi:folder-plus",
                             onClick: () => navigate('/creator/courses/create'),
-                            className: "bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-shadow"
+                            className: "bg-primary-600 text-white shadow-lg transition-shadow"
                         }
                     ]}
                 />

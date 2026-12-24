@@ -22,7 +22,7 @@ export default function ProgressBar({
                     </span>
                 )}
                 {showPercentage && (
-                    <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
+                    <span className="text-sm font-semibold text-primary-600 dark:text-primary-400">
                         {Math.round(value)}%
                     </span>
                 )}

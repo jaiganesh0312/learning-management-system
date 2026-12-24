@@ -1,4 +1,6 @@
 
+import CourseImage from '@/components/common/CourseImage';
+import formatDuration from '@/utils/formatDuration';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Card, CardBody, CardHeader, Chip, Divider, Button, Switch, Input, Select, SelectItem, Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, useDisclosure, CircularProgress } from "@heroui/react";
@@ -128,7 +130,7 @@ export default function CourseDetailView() {
             icon: 'mdi:file-document-multiple',
             path: `/creator/courses/${id}/materials`,
             count: course.materials?.length || 0,
-            gradient: 'from-cyan-500 to-teal-600',
+            gradient: 'bg-primary-600',
             isEmpty: !course.materials?.length,
         },
         {
@@ -137,7 +139,7 @@ export default function CourseDetailView() {
             icon: 'mdi:format-list-checks',
             path: `/creator/courses/${id}/quizzes`,
             count: course.quizzes?.length || 0,
-            gradient: 'from-violet-500 to-purple-600',
+            gradient: 'bg-primary-600',
             isEmpty: !course.quizzes?.length,
         },
         {
@@ -146,7 +148,7 @@ export default function CourseDetailView() {
             icon: 'mdi:clipboard-text-clock',
             path: `/creator/courses/${id}/assignments`,
             count: course.assignments?.length || 0,
-            gradient: 'from-amber-500 to-orange-600',
+            gradient: 'bg-primary-600',
             isEmpty: !course.assignments?.length,
         },
         {
@@ -154,7 +156,7 @@ export default function CourseDetailView() {
             description: 'Update course title, category, level, etc.',
             icon: 'mdi:pencil',
             path: `/creator/courses/${id}/edit`,
-            gradient: 'from-blue-500 to-indigo-600',
+            gradient: 'bg-primary-600',
         }
     ];
 
@@ -163,7 +165,7 @@ export default function CourseDetailView() {
             variants={stagger}
             initial="hidden"
             animate="visible"
-            className="min-h-screen bg-gray-50 py-12 px-4"
+            className="min-h-screen bg-gray-50 py-12 px-4 dark:bg-gray-900"
         >
             <div className="max-w-7xl mx-auto space-y-12">
 
@@ -171,30 +173,20 @@ export default function CourseDetailView() {
                 <motion.div variants={fade} className="space-y-4">
                     <div className="flex items-start gap-4">
                         {/* Thumbnail or Icon */}
-                        {course.thumbnail ? (
-                            <img
-                                src={`${import.meta.env.VITE_API_URL}${course.thumbnail}`}
-                                alt={course.title}
-                                className="w-24 h-24 rounded-lg object-cover shadow-lg border-2 border-gray-200"
-                            />
-                        ) : (
-                            <div className="w-24 h-24 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg flex-shrink-0">
-                                <Icon icon="mdi:book-open-page-variant" className="text-white text-4xl" />
-                            </div>
-                        )}
+                        <CourseImage course={course} className="w-24 h-24 rounded-lg flex-shrink-0" />
 
                         <div className="flex-1">
-                            <h1 className="text-3xl font-semibold tracking-tight text-gray-900">{course.title}</h1>
+                            <h1 className="text-3xl font-semibold tracking-tight text-gray-900 dark:text-white">{course.title}</h1>
                             <p className="text-sm text-gray-600">Course Overview & Management</p>
                         </div>
 
                         {/* Publish Toggle */}
-                        <div className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 border border-gray-200 shadow-sm">
+                        <div className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 border border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700">
                             <div className="text-right">
-                                <p className="text-sm font-medium text-gray-900">
+                                <p className="text-sm font-medium text-gray-900 dark:text-white">
                                     {course.status === 'published' ? 'Published' : 'Draft'}
                                 </p>
-                                <p className="text-xs text-gray-500">
+                                <p className="text-xs text-gray-600">
                                     {course.status === 'published' ? 'Visible to learners' : 'Hidden from learners'}
                                 </p>
                             </div>
@@ -204,7 +196,7 @@ export default function CourseDetailView() {
                                 color="success"
                                 size="lg"
                                 classNames={{
-                                    wrapper: "group-data-[selected=true]:bg-emerald-500"
+                                    wrapper: "group-data-[selected=true]:bg-success-500"
                                 }}
                             />
                         </div>
@@ -229,7 +221,7 @@ export default function CourseDetailView() {
 
                 {/* Course Setup Progress */}
                 <motion.div variants={fade}>
-                    <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800 shadow-sm">
+                    <Card className="bg-primary-50 dark:bg-primary-600/20 border border-primary-200 dark:border-primary-800 shadow-sm">
                         <CardBody className="p-6">
                             <div className="flex items-center gap-6  shadow-sm">
 
@@ -238,10 +230,10 @@ export default function CourseDetailView() {
                                     <CircularProgress
                                         value={setupProgress.percentage}
                                         showValueLabel={true}
-                                        color="primary"
+                                        color="warning"
                                         className="w-20 h-20"
                                     />
-                                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 font-medium tracking-wide">
+                                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-2 font-medium tracking-wide">
                                         {setupProgress.completed}/{setupProgress.total} steps
                                     </p>
                                 </div>
@@ -265,7 +257,7 @@ export default function CourseDetailView() {
                                                     key={idx}
                                                     className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300"
                                                 >
-                                                    <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400"></div>
+                                                    <div className="w-1.5 h-1.5 rounded-full bg-primary-500 dark:bg-primary-400"></div>
                                                     <span>{item}</span>
                                                 </div>
                                             ))}
@@ -283,19 +275,19 @@ export default function CourseDetailView() {
                 {/* Metrics Row */}
                 <motion.div variants={fade} className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     {[
-                        { label: "Duration", value: `${course.duration || 0} hrs`, icon: "mdi:clock-outline" },
+                        { label: "Duration", value: formatDuration(course.duration), icon: "mdi:clock-outline" },
                         { label: "Materials", value: course.materials?.length || 0, icon: "mdi:file-document" },
                         { label: "Assessments", value: (course.quizzes?.length || 0) + (course.assignments?.length || 0), icon: "mdi:clipboard-check" }
                     ].map((m, i) => (
                         <div
                             key={i}
-                            className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition"
+                            className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition dark:bg-gray-800 dark:border-gray-700"
                         >
                             <div className="flex items-center gap-3">
-                                <Icon icon={m.icon} className="text-blue-600 text-xl" />
+                                <Icon icon={m.icon} className="text-primary-600 text-xl" />
                                 <div>
                                     <p className="text-gray-600 text-sm">{m.label}</p>
-                                    <p className="text-xl font-semibold text-gray-900">{m.value}</p>
+                                    <p className="text-xl font-semibold text-gray-900 dark:text-white">{m.value}</p>
                                 </div>
                             </div>
                         </div>
@@ -304,11 +296,11 @@ export default function CourseDetailView() {
 
                 {/* Course Information */}
                 <motion.div variants={fade}>
-                    <Card className="bg-white border border-gray-200 rounded-xl shadow-sm">
+                    <Card className="bg-white border border-gray-200 rounded-xl shadow-sm dark:bg-gray-800 dark:border-gray-700">
                         <CardHeader className="p-6 flex gap-3">
-                            <Icon icon="mdi:information-outline" className="text-blue-600 text-2xl" />
+                            <Icon icon="mdi:information-outline" className="text-primary-600 text-2xl" />
                             <div>
-                                <h2 className="text-xl font-semibold text-gray-900">Course Information</h2>
+                                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Course Information</h2>
                                 <p className="text-gray-600 text-sm">General details and description</p>
                             </div>
                         </CardHeader>
@@ -352,11 +344,11 @@ export default function CourseDetailView() {
                             <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gray-100">
                                 <div>
                                     <p className="text-gray-600 text-sm">Passing Score</p>
-                                    <p className="text-gray-900 font-semibold">{course.passingScore || 70}%</p>
+                                    <p className="text-gray-900 font-semibold dark:text-white">{course.passingScore || 70}%</p>
                                 </div>
                                 <div>
                                     <p className="text-gray-600 text-sm">Created</p>
-                                    <p className="text-gray-900 font-semibold">
+                                    <p className="text-gray-900 font-semibold dark:text-white">
                                         {new Date(course.createdAt).toLocaleDateString()}
                                     </p>
                                 </div>
@@ -368,11 +360,11 @@ export default function CourseDetailView() {
                 {/* Enrolled Students */}
                 {course.enrollments?.length > 0 && (
                     <motion.div variants={fade}>
-                        <Card className="bg-white border border-gray-200 rounded-xl shadow-sm">
+                        <Card className="bg-white border border-gray-200 rounded-xl shadow-sm dark:bg-gray-800 dark:border-gray-700">
                             <CardHeader className="p-6 flex gap-3">
-                                <Icon icon="mdi:account-group" className="text-blue-600 text-2xl" />
+                                <Icon icon="mdi:account-group" className="text-primary-600 text-2xl" />
                                 <div className="flex-1">
-                                    <h2 className="text-xl font-semibold text-gray-900">
+                                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                                         Enrolled Students ({filteredStudents.length})
                                     </h2>
                                     <p className="text-gray-600 text-sm">Active learners in this course</p>
@@ -388,9 +380,9 @@ export default function CourseDetailView() {
                                         placeholder="Search by name or email..."
                                         value={searchQuery}
                                         onValueChange={setSearchQuery}
-                                        startContent={<Icon icon="mdi:magnify" className="text-gray-400" />}
+                                        startContent={<Icon icon="mdi:magnify" className="text-gray-500" />}
                                         classNames={{
-                                            inputWrapper: "border border-gray-200"
+                                            inputWrapper: "border border-gray-200 dark:border-gray-700"
                                         }}
                                         className="flex-1"
                                     />
@@ -400,7 +392,7 @@ export default function CourseDetailView() {
                                         onSelectionChange={(keys) => setStatusFilter(Array.from(keys)[0])}
                                         className="sm:w-48"
                                         classNames={{
-                                            trigger: "border border-gray-200"
+                                            trigger: "border border-gray-200 dark:border-gray-700"
                                         }}
                                     >
                                         <SelectItem key="all">All Statuses</SelectItem>
@@ -423,7 +415,7 @@ export default function CourseDetailView() {
                                 </div>
 
                                 {filteredStudents.length === 0 && (
-                                    <div className="text-center py-8 text-gray-500">
+                                    <div className="text-center py-8 text-gray-600">
                                         No students found matching your criteria
                                     </div>
                                 )}
@@ -434,7 +426,7 @@ export default function CourseDetailView() {
 
                 {/* Action Cards */}
                 <motion.div variants={fade} className="space-y-4">
-                    <h2 className="text-xl font-semibold text-gray-900">Course Management</h2>
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Course Management</h2>
                     <p className="text-gray-600 text-sm mb-4">Manage tools & actions for this course</p>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -446,17 +438,17 @@ export default function CourseDetailView() {
                                 className="cursor-pointer"
                                 onClick={() => navigate(item.path)}
                             >
-                                <div className="border border-gray-200 rounded-xl bg-white p-6 shadow-sm hover:shadow-md transition relative overflow-hidden">
+                                <div className="border border-gray-200 rounded-xl bg-white p-6 shadow-sm hover:shadow-md transition relative overflow-hidden dark:bg-gray-800 dark:border-gray-700">
                                     <div className="flex items-start gap-4">
-                                        <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center shadow-md`}>
+                                        <div className={`w-14 h-14 rounded-xl ${item.gradient} flex items-center justify-center shadow-md`}>
                                             <Icon icon={item.icon} className="text-white text-3xl" />
                                         </div>
 
                                         <div className="flex-1">
                                             <div className="flex justify-between mb-2">
-                                                <h3 className="text-lg font-semibold text-gray-900">{item.title}</h3>
+                                                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{item.title}</h3>
                                                 {item.count !== undefined && (
-                                                    <Chip size="sm" variant="flat" className="bg-blue-100 text-blue-700">
+                                                    <Chip size="sm" variant="flat" className="bg-primary-100 text-primary-700">
                                                         {item.count}
                                                     </Chip>
                                                 )}
@@ -464,7 +456,7 @@ export default function CourseDetailView() {
 
                                             <p className="text-gray-600 text-sm">{item.description}</p>
 
-                                            <div className="flex items-center gap-2 text-blue-600 mt-3 text-sm font-medium">
+                                            <div className="flex items-center gap-2 text-primary-600 mt-3 text-sm font-medium">
                                                 Manage <Icon icon="mdi:arrow-right" />
                                             </div>
                                         </div>

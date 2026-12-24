@@ -98,7 +98,7 @@ export default function VerifyOTP() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 p-4">
+        <div className="min-h-screen flex items-center justify-center bg-background p-4">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -110,7 +110,7 @@ export default function VerifyOTP() {
                         {/* Logo and Title */}
                         <div className="text-center mb-8">
                             <div className="flex justify-center mb-4">
-                                <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center">
+                                <div className="w-16 h-16 bg-primary-600 rounded-2xl flex items-center justify-center">
                                     <Icon icon="mdi:shield-check" className="text-4xl text-white" />
                                 </div>
                             </div>
@@ -120,7 +120,7 @@ export default function VerifyOTP() {
                             <p className="text-gray-600 dark:text-gray-400">
                                 We've sent a verification code to
                             </p>
-                            <p className="text-blue-600 dark:text-blue-400 font-semibold mt-1">
+                            <p className="text-primary-600 dark:text-primary-400 font-semibold mt-1">
                                 {email}
                             </p>
                         </div>
@@ -130,18 +130,18 @@ export default function VerifyOTP() {
                             <motion.div
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3"
+                                className="mb-6 p-4 bg-danger-50 dark:bg-danger-900/20 border border-danger-200 dark:border-danger-800 rounded-lg flex items-start gap-3"
                             >
-                                <Icon icon="mdi:alert-circle" className="text-xl text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
-                                <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+                                <Icon icon="mdi:alert-circle" className="text-xl text-danger-600 dark:text-danger-400 flex-shrink-0 mt-0.5" />
+                                <p className="text-sm text-danger-600 dark:text-danger-400">{error}</p>
                             </motion.div>
                         )}
 
                         {/* Countdown Timer */}
                         <div className="mb-6 text-center">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-                                <Icon icon="mdi:clock-outline" className="text-blue-600 dark:text-blue-400" />
-                                <span className="text-blue-600 dark:text-blue-400 font-semibold">
+                            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg">
+                                <Icon icon="mdi:clock-outline" className="text-primary-600 dark:text-primary-400" />
+                                <span className="text-primary-600 dark:text-primary-400 font-semibold">
                                     {formatTime(countdown)}
                                 </span>
                             </div>
@@ -161,7 +161,7 @@ export default function VerifyOTP() {
                                             {...field}
                                             label="Enter OTP"
                                             length={6}
-                                            startContent={<Icon icon="mdi:numeric" className="text-xl text-gray-400" />}
+                                            startContent={<Icon icon="mdi:numeric" className="text-xl text-gray-500" />}
                                             variant="bordered"
                                             size="lg"
                                             isInvalid={!!errors.otp}
@@ -179,7 +179,7 @@ export default function VerifyOTP() {
                                 type="submit"
                                 color="primary"
                                 size="lg"
-                                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 font-semibold"
+                                className="w-full bg-primary-600 font-semibold"
                                 isLoading={isLoading}
                                 isDisabled={countdown === 0}
                                 startContent={!isLoading && <Icon icon="mdi:check-circle" className="text-xl" />}
@@ -194,7 +194,7 @@ export default function VerifyOTP() {
                                     <button
                                         type="button"
                                         onClick={handleResendOTP}
-                                        className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
+                                        className="text-primary-600 dark:text-primary-400 hover:underline font-semibold"
                                     >
                                         Resend OTP
                                     </button>

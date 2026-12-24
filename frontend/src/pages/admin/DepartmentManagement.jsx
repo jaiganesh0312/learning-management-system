@@ -196,7 +196,7 @@ export default function DepartmentManagement() {
                                     <Icon icon="mdi:office-building" className="text-2xl text-primary" />
                                     <span>{editingId ? 'Edit' : 'Add'} Department</span>
                                 </div>
-                                <p className="text-sm font-normal text-gray-500 dark:text-gray-400">
+                                <p className="text-sm font-normal text-gray-600 dark:text-gray-400">
                                     {editingId ? 'Update department information' : 'Create a new department'}
                                 </p>
                             </ModalHeader>
@@ -213,7 +213,7 @@ export default function DepartmentManagement() {
                                                 placeholder="e.g., Information Technology"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:office-building-outline" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:office-building-outline" className="text-gray-500" />}
                                                 isInvalid={!!errors.name}
                                                 errorMessage={errors.name?.message}
                                                 classNames={{
@@ -236,7 +236,7 @@ export default function DepartmentManagement() {
                                                     labelPlacement="outside"
                                                     selectedKeys={field.value ? [field.value] : []}
                                                     onChange={(e) => field.onChange(e.target.value)}
-                                                    startContent={<Icon icon="mdi:domain" className="text-gray-400" />}
+                                                    startContent={<Icon icon="mdi:domain" className="text-gray-500" />}
                                                     classNames={{
                                                         label: "text-sm font-medium text-gray-700 dark:text-gray-300"
                                                     }}
@@ -264,7 +264,7 @@ export default function DepartmentManagement() {
                                                     labelPlacement="outside"
                                                     selectedKeys={field.value ? [field.value] : []}
                                                     onChange={(e) => field.onChange(e.target.value)}
-                                                    startContent={<Icon icon="mdi:account-tie" className="text-gray-400" />}
+                                                    startContent={<Icon icon="mdi:account-tie" className="text-gray-500" />}
                                                     classNames={{
                                                         label: "text-sm font-medium text-gray-700 dark:text-gray-300"
                                                     }}

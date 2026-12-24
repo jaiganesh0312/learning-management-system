@@ -90,8 +90,8 @@ export default function MyCourses() {
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Courses</p>
                                     <p className="text-3xl font-bold text-gray-900 dark:text-white">{courseEnrollments.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:book-multiple" className="text-2xl text-blue-600 dark:text-blue-400" />
+                                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:book-multiple" className="text-2xl text-primary-600 dark:text-primary-400" />
                                 </div>
                             </div>
                         </CardBody>
@@ -102,10 +102,10 @@ export default function MyCourses() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">In Progress</p>
-                                    <p className="text-3xl font-bold text-orange-600 dark:text-orange-400">{courseEnrollments.filter(e => e.status === 'in_progress').length}</p>
+                                    <p className="text-3xl font-bold text-warning-700 dark:text-warning-400">{courseEnrollments.filter(e => e.status === 'in_progress').length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:progress-clock" className="text-2xl text-orange-600 dark:text-orange-400" />
+                                <div className="w-12 h-12 bg-warning-100 dark:bg-warning-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:progress-clock" className="text-2xl text-warning-700 dark:text-warning-400" />
                                 </div>
                             </div>
                         </CardBody>
@@ -116,10 +116,10 @@ export default function MyCourses() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Completed</p>
-                                    <p className="text-3xl font-bold text-green-600 dark:text-green-400">{courseEnrollments.filter(e => e.status === 'completed').length}</p>
+                                    <p className="text-3xl font-bold text-success-600 dark:text-success-400">{courseEnrollments.filter(e => e.status === 'completed').length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:check-circle" className="text-2xl text-green-600 dark:text-green-400" />
+                                <div className="w-12 h-12 bg-success-100 dark:bg-success-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:check-circle" className="text-2xl text-success-600 dark:text-success-400" />
                                 </div>
                             </div>
                         </CardBody>
@@ -130,10 +130,10 @@ export default function MyCourses() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Learning Paths</p>
-                                    <p className="text-3xl font-bold text-purple-600 dark:text-purple-400">{learningPathEnrollments.length}</p>
+                                    <p className="text-3xl font-bold text-primary-600 dark:text-primary-400">{learningPathEnrollments.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:folder-network" className="text-2xl text-purple-600 dark:text-purple-400" />
+                                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:folder-network" className="text-2xl text-primary-600 dark:text-primary-400" />
                                 </div>
                             </div>
                         </CardBody>
@@ -227,7 +227,7 @@ export default function MyCourses() {
                                 {enrollment.learningPath && (
                                     <Card className="border border-gray-200 dark:border-gray-800 hover:shadow-lg transition-shadow">
                                         <CardBody className="p-4">
-                                            <div className="aspect-video bg-gradient-to-br from-purple-500 to-blue-500 rounded-lg mb-3 flex items-center justify-center">
+                                            <div className="aspect-video bg-primary-600 rounded-lg mb-3 flex items-center justify-center">
                                                 <Icon icon="mdi:folder-network" className="text-6xl text-white" />
                                             </div>
                                             <h3 className="font-bold text-gray-900 dark:text-white mb-2">{enrollment.learningPath.name}</h3>
@@ -241,7 +241,7 @@ export default function MyCourses() {
                                                 </div>
                                                 <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                                                     <div
-                                                        className="bg-gradient-to-r from-purple-500 to-blue-500 h-2 rounded-full transition-all"
+                                                        className="bg-primary-600 h-2 rounded-full transition-all"
                                                         style={{ width: `${enrollment.progress || 0}%` }}
                                                     />
                                                 </div>

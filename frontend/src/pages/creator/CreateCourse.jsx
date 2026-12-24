@@ -120,11 +120,11 @@ export default function CreateCourse() {
                 >
                     <form onSubmit={handleSubmit(onSubmit)}>
                         <Card className="border border-gray-200/60 dark:border-gray-800 shadow-xl shadow-gray-200/50 dark:shadow-none overflow-hidden">
-                            <div className="h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500" />
+                            <div className="h-1 bg-primary-600" />
                             <CardBody className="p-8 gap-8">
                                 <div className="space-y-2">
                                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Course Information</h3>
-                                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                                    <p className="text-sm text-gray-600 dark:text-gray-400">
                                         Provide a clear title and description to help students understand what they'll learn.
                                     </p>
                                 </div>
@@ -187,7 +187,7 @@ export default function CreateCourse() {
                                                     placeholder="e.g., Web Development"
                                                     variant="bordered"
                                                     labelPlacement="outside"
-                                                    startContent={<Icon icon="mdi:tag-outline" className="text-gray-400" />}
+                                                    startContent={<Icon icon="mdi:tag-outline" className="text-gray-500" />}
                                                     isInvalid={!!errors.category}
                                                     errorMessage={errors.category?.message}
                                                     classNames={{
@@ -208,7 +208,7 @@ export default function CreateCourse() {
                                                     labelPlacement="outside"
                                                     selectedKeys={field.value ? [field.value] : []}
                                                     onSelectionChange={(keys) => field.onChange(Array.from(keys)[0])}
-                                                    startContent={<Icon icon="mdi:stairs" className="text-gray-400" />}
+                                                    startContent={<Icon icon="mdi:stairs" className="text-gray-500" />}
                                                     isInvalid={!!errors.level}
                                                     errorMessage={errors.level?.message}
                                                     classNames={{
@@ -239,8 +239,8 @@ export default function CreateCourse() {
                                                     placeholder="e.g., 10"
                                                     variant="bordered"
                                                     labelPlacement="outside"
-                                                    endContent={<span className="text-gray-400 text-sm">Hours</span>}
-                                                    startContent={<Icon icon="mdi:clock-outline" className="text-gray-400" />}
+                                                    endContent={<span className="text-gray-500 text-sm">Hours</span>}
+                                                    startContent={<Icon icon="mdi:clock-outline" className="text-gray-500" />}
                                                     isInvalid={!!errors.duration}
                                                     errorMessage={errors.duration?.message}
                                                     classNames={{
@@ -256,7 +256,7 @@ export default function CreateCourse() {
                                         <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
                                             Course Thumbnail
                                         </label>
-                                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                                        <p className="text-xs text-gray-600 dark:text-gray-400">
                                             Upload an image to represent your course (Max 5MB, JPEG/PNG/WebP)
                                         </p>
 
@@ -313,7 +313,7 @@ export default function CreateCourse() {
                                     <Button
                                         type="submit"
                                         isLoading={isSubmitting}
-                                        className="font-medium px-8 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-shadow"
+                                        className="font-medium px-8 bg-primary-600 text-white shadow-lg transition-shadow"
                                         endContent={<Icon icon="mdi:arrow-right" />}
                                     >
                                         Create Course

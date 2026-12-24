@@ -49,9 +49,9 @@ export default function SuperAdminDashboard() {
                     </div>
                     <div className="flex-1 text-left">
                         <h3 className="font-semibold text-gray-900 dark:text-white">{title}</h3>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{description}</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{description}</p>
                     </div>
-                    <Icon icon="mdi:chevron-right" className="text-gray-400 mt-1" width="20" />
+                    <Icon icon="mdi:chevron-right" className="text-gray-500 mt-1" width="20" />
                 </div>
             </CardBody>
         </Card>
@@ -82,29 +82,29 @@ export default function SuperAdminDashboard() {
                         title="Total Users"
                         value={statistics?.totalUsers || 0}
                         icon="mdi:account-group"
-                        iconColor="text-blue-600"
-                        iconBg="bg-blue-100 dark:bg-blue-900"
+                        iconColor="text-primary-600"
+                        iconBg="bg-primary-100 dark:bg-primary-900"
                     />
                     <StatCard
                         title="Total Courses"
                         value={statistics?.totalCourses || 0}
                         icon="mdi:book-open-page-variant"
-                        iconColor="text-green-600"
-                        iconBg="bg-green-100 dark:bg-green-900"
+                        iconColor="text-success-600"
+                        iconBg="bg-success-100 dark:bg-success-900"
                     />
                     <StatCard
                         title="Active Roles"
                         value={statistics?.activeRoles || 0}
                         icon="mdi:shield-account"
-                        iconColor="text-purple-600"
-                        iconBg="bg-purple-100 dark:bg-purple-900"
+                        iconColor="text-primary-600"
+                        iconBg="bg-primary-100 dark:bg-primary-900"
                     />
                     <StatCard
                         title="Total Enrollments"
                         value={statistics?.totalEnrollments || 0}
                         icon="mdi:school"
-                        iconColor="text-orange-600"
-                        iconBg="bg-orange-100 dark:bg-orange-900"
+                        iconColor="text-warning-700"
+                        iconBg="bg-warning-100 dark:bg-warning-900"
                     />
                 </motion.div>
 
@@ -122,13 +122,13 @@ export default function SuperAdminDashboard() {
                             renderItem={(log) => (
                                 <div className="flex items-start gap-3">
                                     <div className="p-2 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                                        <Icon icon="mdi:clock-outline" className="text-gray-500" />
+                                        <Icon icon="mdi:clock-outline" className="text-gray-600" />
                                     </div>
                                     <div>
                                         <p className="text-sm font-medium text-gray-900 dark:text-white">
                                             <span className="font-bold">{log.action}</span> on {log.resource}
                                         </p>
-                                        <p className="text-xs text-gray-500">
+                                        <p className="text-xs text-gray-600">
                                             by {log.user ? `${log.user.firstName} ${log.user.lastName}` : 'System'} • {format(new Date(log.createdAt), 'EEE, dd MMM yyyy, hh:mm a')}
                                         </p>
                                     </div>
@@ -145,21 +145,21 @@ export default function SuperAdminDashboard() {
                                 title="Manage Users"
                                 description="Add, edit, or remove users"
                                 icon="mdi:account-group"
-                                color="bg-blue-100"
+                                color="bg-primary-100"
                                 path="/admin/users"
                             />
                             <ActionCard
                                 title="System Settings"
                                 description="Configure system parameters"
                                 icon="mdi:cog"
-                                color="bg-red-100"
+                                color="bg-danger-100"
                                 path="/admin/settings"
                             />
                             <ActionCard
                                 title="Audit Logs"
                                 description="View full system logs"
                                 icon="mdi:file-document"
-                                color="bg-yellow-100"
+                                color="bg-warning-100"
                                 path="/admin/audit-logs"
                             />
                         </div>
@@ -179,17 +179,17 @@ export default function SuperAdminDashboard() {
                         renderItem={(user) => (
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs">
+                                    <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-bold text-xs">
                                         {user.firstName[0]}{user.lastName[0]}
                                     </div>
                                     <div>
                                         <p className="text-sm font-medium text-gray-900 dark:text-white">
                                             {user.firstName} {user.lastName}
                                         </p>
-                                        <p className="text-xs text-gray-500">{user.email}</p>
+                                        <p className="text-xs text-gray-600">{user.email}</p>
                                     </div>
                                 </div>
-                                <span className="text-xs text-gray-400">{format(new Date(user.createdAt), 'EEE, dd MMM yyyy, hh:mm a')}</span>
+                                <span className="text-xs text-gray-500">{format(new Date(user.createdAt), 'EEE, dd MMM yyyy, hh:mm a')}</span>
                             </div>
                         )}
                     />
@@ -202,9 +202,9 @@ export default function SuperAdminDashboard() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm font-medium text-gray-900 dark:text-white">{course.title}</p>
-                                    <p className="text-xs text-gray-500 capitalize">{course.status}</p>
+                                    <p className="text-xs text-gray-600 capitalize">{course.status}</p>
                                 </div>
-                                <span className="text-xs text-gray-400">{format(new Date(course.updatedAt), 'EEE, dd MMM yyyy, hh:mm a')}</span>
+                                <span className="text-xs text-gray-500">{format(new Date(course.updatedAt), 'EEE, dd MMM yyyy, hh:mm a')}</span>
                             </div>
                         )}
                     />
@@ -219,11 +219,11 @@ export default function SuperAdminDashboard() {
                                     <p className="text-sm font-medium text-gray-900 dark:text-white">
                                         {enrollment.user?.firstName} {enrollment.user?.lastName}
                                     </p>
-                                    <p className="text-xs text-gray-500">
+                                    <p className="text-xs text-gray-600">
                                         enrolled in <span className="font-medium">{enrollment.course?.title}</span>
                                     </p>
                                 </div>
-                                <span className="text-xs text-gray-400">{format(new Date(enrollment.createdAt), 'EEE, dd MMM yyyy, hh:mm a')}</span>
+                                <span className="text-xs text-gray-500">{format(new Date(enrollment.createdAt), 'EEE, dd MMM yyyy, hh:mm a')}</span>
                             </div>
                         )}
                     />

@@ -171,7 +171,7 @@ export default function AdminAuditLogs() {
                                     value={filters.action}
                                     onChange={(e) => handleFilterChange('action', e.target.value)}
                                     variant="bordered"
-                                    startContent={<Icon icon="mdi:lightning-bolt" className="text-gray-400" />}
+                                    startContent={<Icon icon="mdi:lightning-bolt" className="text-gray-500" />}
                                 />
 
                                 {/* Resource Filter */}
@@ -181,7 +181,7 @@ export default function AdminAuditLogs() {
                                     value={filters.resource}
                                     onChange={(e) => handleFilterChange('resource', e.target.value)}
                                     variant="bordered"
-                                    startContent={<Icon icon="mdi:folder" className="text-gray-400" />}
+                                    startContent={<Icon icon="mdi:folder" className="text-gray-500" />}
                                 />
 
                                 {/* Status Filter */}
@@ -204,7 +204,7 @@ export default function AdminAuditLogs() {
                                     value={filters.userId}
                                     onChange={(e) => handleFilterChange('userId', e.target.value)}
                                     variant="bordered"
-                                    startContent={<Icon icon="mdi:account" className="text-gray-400" />}
+                                    startContent={<Icon icon="mdi:account" className="text-gray-500" />}
                                 />
                             </div>
 
@@ -293,7 +293,7 @@ export default function AdminAuditLogs() {
                                                         <span className="text-gray-600 dark:text-gray-400">-</span>
                                                         <span className="text-gray-600 dark:text-gray-400">{log.resource}</span>
                                                     </div>
-                                                    <span className="text-sm text-gray-500 dark:text-gray-500">
+                                                    <span className="text-sm text-gray-600 dark:text-gray-400">
                                                         {format(new Date(log.createdAt), 'MMM dd, HH:mm')}
                                                     </span>
                                                 </div>
@@ -302,7 +302,7 @@ export default function AdminAuditLogs() {
                                             <div className="space-y-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
                                                 <div className="grid grid-cols-2 gap-4">
                                                     <div>
-                                                        <p className="text-xs text-gray-500 dark:text-gray-400 font-semibold mb-1">User</p>
+                                                        <p className="text-xs text-gray-600 dark:text-gray-400 font-semibold mb-1">User</p>
                                                         <p className="text-sm text-gray-900 dark:text-white">
                                                             {log.user ? `${log.user.firstName} ${log.user.lastName}` : 'System'}
                                                         </p>
@@ -311,31 +311,31 @@ export default function AdminAuditLogs() {
                                                         </p>
                                                     </div>
                                                     <div>
-                                                        <p className="text-xs text-gray-500 dark:text-gray-400 font-semibold mb-1">Role</p>
+                                                        <p className="text-xs text-gray-600 dark:text-gray-400 font-semibold mb-1">Role</p>
                                                         <p className="text-sm text-gray-900 dark:text-white">
                                                             {log.role?.displayName || 'N/A'}
                                                         </p>
                                                     </div>
                                                     <div>
-                                                        <p className="text-xs text-gray-500 dark:text-gray-400 font-semibold mb-1">Resource ID</p>
+                                                        <p className="text-xs text-gray-600 dark:text-gray-400 font-semibold mb-1">Resource ID</p>
                                                         <p className="text-xs text-gray-900 dark:text-white font-mono">
                                                             {log.resourceId || 'N/A'}
                                                         </p>
                                                     </div>
                                                     <div>
-                                                        <p className="text-xs text-gray-500 dark:text-gray-400 font-semibold mb-1">IP Address</p>
+                                                        <p className="text-xs text-gray-600 dark:text-gray-400 font-semibold mb-1">IP Address</p>
                                                         <p className="text-sm text-gray-900 dark:text-white">
                                                             {log.ipAddress || 'N/A'}
                                                         </p>
                                                     </div>
                                                     <div className="col-span-2">
-                                                        <p className="text-xs text-gray-500 dark:text-gray-400 font-semibold mb-1">User Agent</p>
+                                                        <p className="text-xs text-gray-600 dark:text-gray-400 font-semibold mb-1">User Agent</p>
                                                         <p className="text-xs text-gray-900 dark:text-white truncate">
                                                             {log.userAgent || 'N/A'}
                                                         </p>
                                                     </div>
                                                     <div className="col-span-2">
-                                                        <p className="text-xs text-gray-500 dark:text-gray-400 font-semibold mb-1">Timestamp</p>
+                                                        <p className="text-xs text-gray-600 dark:text-gray-400 font-semibold mb-1">Timestamp</p>
                                                         <p className="text-sm text-gray-900 dark:text-white">
                                                             {format(new Date(log.createdAt), 'MMMM dd, yyyy HH:mm:ss')}
                                                         </p>
@@ -347,9 +347,9 @@ export default function AdminAuditLogs() {
                                 </Accordion>
                             ) : (
                                 <div className="p-8 text-center">
-                                    <Icon icon="mdi:inbox" className="text-6xl text-gray-400 mx-auto mb-2" />
+                                    <Icon icon="mdi:inbox" className="text-6xl text-gray-500 mx-auto mb-2" />
                                     <p className="text-gray-600 dark:text-gray-400">No audit logs found</p>
-                                    <p className="text-sm text-gray-500 dark:text-gray-500">Try adjusting your filters</p>
+                                    <p className="text-sm text-gray-600 dark:text-gray-400">Try adjusting your filters</p>
                                 </div>
                             )}
                         </CardBody>

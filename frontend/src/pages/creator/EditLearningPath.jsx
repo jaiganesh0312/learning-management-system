@@ -167,7 +167,7 @@ export default function EditLearningPath() {
     if (loading) return <LoadingSpinner fullPage />;
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-purple-50/30 dark:from-gray-900 dark:via-gray-900 dark:to-purple-950/20 py-8">
+        <div className="min-h-screen bg-background py-8">
             <motion.div
                 initial="hidden"
                 animate="visible"
@@ -192,9 +192,9 @@ export default function EditLearningPath() {
                         variant="underlined"
                         classNames={{
                             tabList: "gap-6 w-full relative rounded-none p-0 border-b border-divider",
-                            cursor: "w-full bg-gradient-to-r from-purple-600 to-violet-600",
+                            cursor: "w-full bg-primary-600",
                             tab: "max-w-fit px-0 h-12",
-                            tabContent: "group-data-[selected=true]:text-purple-600 dark:group-data-[selected=true]:text-purple-400 font-medium text-base"
+                            tabContent: "group-data-[selected=true]:text-primary-600 dark:group-data-[selected=true]:text-primary-400 font-medium text-base"
                         }}
                     >
                         <Tab
@@ -214,15 +214,15 @@ export default function EditLearningPath() {
                                 className="mt-6"
                             >
                                 <Card className="border border-gray-200/60 dark:border-gray-800 shadow-xl shadow-gray-200/50 dark:shadow-none overflow-hidden">
-                                    <div className="h-1.5 bg-gradient-to-r from-purple-500 via-violet-500 to-fuchsia-500" />
+                                    <div className="h-1.5 bg-primary-600" />
                                     <CardBody className="p-8 gap-8">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center shadow-lg shadow-purple-500/25">
+                                            <div className="w-12 h-12 rounded-xl bg-primary-600 flex items-center justify-center shadow-lg">
                                                 <Icon icon="mdi:pencil-outline" className="text-2xl text-white" />
                                             </div>
                                             <div>
                                                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Path Details</h3>
-                                                <p className="text-sm text-gray-500 dark:text-gray-400">
+                                                <p className="text-sm text-gray-600 dark:text-gray-400">
                                                     Update the basic information for this learning path.
                                                 </p>
                                             </div>
@@ -240,12 +240,12 @@ export default function EditLearningPath() {
                                                         placeholder="e.g., Full Stack Development"
                                                         variant="bordered"
                                                         labelPlacement="outside"
-                                                        startContent={<Icon icon="mdi:road-variant" className="text-purple-500" />}
+                                                        startContent={<Icon icon="mdi:road-variant" className="text-primary-500" />}
                                                         isInvalid={!!errors.name}
                                                         errorMessage={errors.name?.message}
                                                         classNames={{
                                                             label: "text-sm font-medium text-gray-700 dark:text-gray-300",
-                                                            inputWrapper: "hover:border-purple-400 focus-within:!border-purple-500"
+                                                            inputWrapper: "hover:border-primary-400 focus-within:!border-primary-500"
                                                         }}
                                                     />
                                                 )}
@@ -267,7 +267,7 @@ export default function EditLearningPath() {
                                                         errorMessage={errors.description?.message}
                                                         classNames={{
                                                             label: "text-sm font-medium text-gray-700 dark:text-gray-300",
-                                                            inputWrapper: "hover:border-purple-400 focus-within:!border-purple-500"
+                                                            inputWrapper: "hover:border-primary-400 focus-within:!border-primary-500"
                                                         }}
                                                     />
                                                 )}
@@ -284,12 +284,12 @@ export default function EditLearningPath() {
                                                             placeholder="e.g., Development"
                                                             variant="bordered"
                                                             labelPlacement="outside"
-                                                            startContent={<Icon icon="mdi:tag-outline" className="text-violet-500" />}
+                                                            startContent={<Icon icon="mdi:tag-outline" className="text-primary-500" />}
                                                             isInvalid={!!errors.category}
                                                             errorMessage={errors.category?.message}
                                                             classNames={{
                                                                 label: "text-sm font-medium text-gray-700 dark:text-gray-300",
-                                                                inputWrapper: "hover:border-violet-400 focus-within:!border-violet-500"
+                                                                inputWrapper: "hover:border-primary-400 focus-within:!border-primary-500"
                                                             }}
                                                         />
                                                     )}
@@ -306,21 +306,21 @@ export default function EditLearningPath() {
                                                             labelPlacement="outside"
                                                             selectedKeys={field.value ? [field.value] : []}
                                                             onSelectionChange={(keys) => field.onChange(Array.from(keys)[0])}
-                                                            startContent={<Icon icon="mdi:shape-outline" className="text-fuchsia-500" />}
+                                                            startContent={<Icon icon="mdi:shape-outline" className="text-primary-500" />}
                                                             isInvalid={!!errors.type}
                                                             errorMessage={errors.type?.message}
                                                             classNames={{
                                                                 label: "text-sm font-medium text-gray-700 dark:text-gray-300",
-                                                                trigger: "hover:border-fuchsia-400 focus:border-fuchsia-500"
+                                                                trigger: "hover:border-primary-400 focus:border-primary-500"
                                                             }}
                                                         >
-                                                            <SelectItem key="certification" startContent={<Icon icon="mdi:certificate" className="text-amber-500" />}>
+                                                            <SelectItem key="certification" startContent={<Icon icon="mdi:certificate" className="text-warning-700" />}>
                                                                 Certification
                                                             </SelectItem>
-                                                            <SelectItem key="skill_track" startContent={<Icon icon="mdi:trending-up" className="text-emerald-500" />}>
+                                                            <SelectItem key="skill_track" startContent={<Icon icon="mdi:trending-up" className="text-success-500" />}>
                                                                 Skill Track
                                                             </SelectItem>
-                                                            <SelectItem key="onboarding" startContent={<Icon icon="mdi:account-group" className="text-blue-500" />}>
+                                                            <SelectItem key="onboarding" startContent={<Icon icon="mdi:account-group" className="text-primary-500" />}>
                                                                 Onboarding
                                                             </SelectItem>
                                                         </Select>
@@ -338,13 +338,13 @@ export default function EditLearningPath() {
                                                             placeholder="e.g., 40"
                                                             variant="bordered"
                                                             labelPlacement="outside"
-                                                            endContent={<span className="text-gray-400 text-sm">Hours</span>}
-                                                            startContent={<Icon icon="mdi:clock-outline" className="text-purple-500" />}
+                                                            endContent={<span className="text-gray-500 text-sm">Hours</span>}
+                                                            startContent={<Icon icon="mdi:clock-outline" className="text-primary-500" />}
                                                             isInvalid={!!errors.duration}
                                                             errorMessage={errors.duration?.message}
                                                             classNames={{
                                                                 label: "text-sm font-medium text-gray-700 dark:text-gray-300",
-                                                                inputWrapper: "hover:border-purple-400 focus-within:!border-purple-500"
+                                                                inputWrapper: "hover:border-primary-400 focus-within:!border-primary-500"
                                                             }}
                                                         />
                                                     )}
@@ -364,7 +364,7 @@ export default function EditLearningPath() {
                                             <Button
                                                 type="submit"
                                                 isLoading={isSubmitting}
-                                                className="font-medium px-8 bg-gradient-to-r from-purple-600 to-violet-600 text-white shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-shadow"
+                                                className="font-medium px-8 bg-primary-600 text-white shadow-lg transition-shadow"
                                                 startContent={!isSubmitting && <Icon icon="mdi:content-save-outline" />}
                                             >
                                                 Save Changes
@@ -382,7 +382,7 @@ export default function EditLearningPath() {
                                     <Icon icon="mdi:book-multiple-outline" className="text-lg" />
                                     <span>Courses</span>
                                     {pathCourses.length > 0 && (
-                                        <Chip size="sm" variant="flat" className="bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">
+                                        <Chip size="sm" variant="flat" className="bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300">
                                             {pathCourses.length}
                                         </Chip>
                                     )}
@@ -398,12 +398,12 @@ export default function EditLearningPath() {
                                 <div className="flex justify-between items-center">
                                     <div>
                                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Path Courses</h3>
-                                        <p className="text-sm text-gray-500">Manage the courses in this learning path.</p>
+                                        <p className="text-sm text-gray-600">Manage the courses in this learning path.</p>
                                     </div>
                                     <Button
                                         startContent={<Icon icon="mdi:plus" />}
                                         onPress={handleAddCourse}
-                                        className="bg-gradient-to-r from-purple-600 to-violet-600 text-white shadow-lg shadow-purple-500/25 hover:shadow-purple-500/40 transition-shadow"
+                                        className="bg-primary-600 text-white shadow-lg transition-shadow"
                                     >
                                         Add Course
                                     </Button>
@@ -419,16 +419,16 @@ export default function EditLearningPath() {
                                         <motion.div variants={cardVariants}>
                                             <Card className="border-2 border-dashed border-gray-300 dark:border-gray-700 bg-transparent shadow-none">
                                                 <CardBody className="py-16 flex flex-col items-center text-center">
-                                                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-100 to-violet-100 dark:from-purple-900/30 dark:to-violet-900/30 flex items-center justify-center mb-4">
-                                                        <Icon icon="mdi:book-outline" className="text-3xl text-purple-600 dark:text-purple-400" />
+                                                    <div className="w-16 h-16 rounded-2xl bg-primary-100 dark:bg-primary-600/30 flex items-center justify-center mb-4">
+                                                        <Icon icon="mdi:book-outline" className="text-3xl text-primary-600 dark:text-primary-400" />
                                                     </div>
                                                     <p className="font-semibold text-gray-700 dark:text-gray-300 mb-1">No courses assigned yet</p>
-                                                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Add courses to build this learning path.</p>
+                                                    <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">Add courses to build this learning path.</p>
                                                     <Button
                                                         variant="flat"
                                                         startContent={<Icon icon="mdi:plus" />}
                                                         onPress={handleAddCourse}
-                                                        className="bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300"
+                                                        className="bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300"
                                                     >
                                                         Add First Course
                                                     </Button>
@@ -442,15 +442,15 @@ export default function EditLearningPath() {
                                                     <CardBody className="p-4">
                                                         <div className="flex justify-between items-start">
                                                             <div className="flex gap-4 items-start flex-1">
-                                                                <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-600 text-white font-bold text-lg shadow-lg shadow-purple-500/25">
+                                                                <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-primary-600 text-white font-bold text-lg shadow-lg">
                                                                     {course.sequenceOrder || index + 1}
                                                                 </div>
                                                                 <div className="space-y-1 flex-1">
                                                                     <h4 className="text-lg font-semibold text-gray-900 dark:text-white">{course.title}</h4>
-                                                                    <p className="text-sm text-gray-500 line-clamp-2">{course.description}</p>
+                                                                    <p className="text-sm text-gray-600 line-clamp-2">{course.description}</p>
                                                                     <div className="flex items-center gap-2 mt-2">
                                                                         {course.isRequired ? (
-                                                                            <Chip size="sm" variant="flat" className="bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300" startContent={<Icon icon="mdi:star" className="text-xs" />}>
+                                                                            <Chip size="sm" variant="flat" className="bg-danger-100 text-danger-700 dark:bg-danger-900/30 dark:text-danger-300" startContent={<Icon icon="mdi:star" className="text-xs" />}>
                                                                                 Required
                                                                             </Chip>
                                                                         ) : (
@@ -459,7 +459,7 @@ export default function EditLearningPath() {
                                                                             </Chip>
                                                                         )}
                                                                         {course.level && (
-                                                                            <Chip size="sm" variant="flat" className="bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">
+                                                                            <Chip size="sm" variant="flat" className="bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300">
                                                                                 {course.level}
                                                                             </Chip>
                                                                         )}
@@ -470,7 +470,7 @@ export default function EditLearningPath() {
                                                                 isIconOnly
                                                                 size="sm"
                                                                 variant="light"
-                                                                className="text-rose-600 opacity-0 group-hover:opacity-100 hover:bg-rose-50 dark:hover:bg-rose-900/20 transition-all"
+                                                                className="text-danger-600 opacity-0 group-hover:opacity-100 hover:bg-danger-50 dark:hover:bg-danger-900/20 transition-all"
                                                                 onPress={() => handleRemoveCourse(course.id)}
                                                             >
                                                                 <Icon icon="mdi:trash-can" className="text-lg" />
@@ -494,12 +494,12 @@ export default function EditLearningPath() {
                     <form onSubmit={handleCourseSubmit(onSubmitCourse)}>
                         <ModalHeader className="flex flex-col gap-1 pb-0">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center">
+                                <div className="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center">
                                     <Icon icon="mdi:book-plus-outline" className="text-xl text-white" />
                                 </div>
                                 <div>
                                     <span className="text-lg font-semibold">Add Course to Path</span>
-                                    <p className="text-sm text-gray-500 font-normal">Select a course to include in this learning path</p>
+                                    <p className="text-sm text-gray-600 font-normal">Select a course to include in this learning path</p>
                                 </div>
                             </div>
                         </ModalHeader>
@@ -517,11 +517,11 @@ export default function EditLearningPath() {
                                         labelPlacement="outside"
                                         selectedKeys={field.value ? [field.value] : []}
                                         onSelectionChange={(keys) => field.onChange(Array.from(keys)[0])}
-                                        startContent={<Icon icon="mdi:book-outline" className="text-purple-500" />}
+                                        startContent={<Icon icon="mdi:book-outline" className="text-primary-500" />}
                                         isInvalid={!!courseErrors.courseId}
                                         errorMessage={courseErrors.courseId?.message}
                                         classNames={{
-                                            trigger: "hover:border-purple-400 focus:border-purple-500"
+                                            trigger: "hover:border-primary-400 focus:border-primary-500"
                                         }}
                                     >
                                         {availableCourses.map((course) => (
@@ -545,11 +545,11 @@ export default function EditLearningPath() {
                                             placeholder="1"
                                             variant="bordered"
                                             labelPlacement="outside"
-                                            startContent={<Icon icon="mdi:order-numeric-ascending" className="text-violet-500" />}
+                                            startContent={<Icon icon="mdi:order-numeric-ascending" className="text-primary-500" />}
                                             isInvalid={!!courseErrors.sequenceOrder}
                                             errorMessage={courseErrors.sequenceOrder?.message}
                                             classNames={{
-                                                inputWrapper: "hover:border-violet-400 focus-within:!border-violet-500"
+                                                inputWrapper: "hover:border-primary-400 focus-within:!border-primary-500"
                                             }}
                                         />
                                     )}
@@ -566,17 +566,17 @@ export default function EditLearningPath() {
                                             labelPlacement="outside"
                                             selectedKeys={field.value ? [field.value] : []}
                                             onSelectionChange={(keys) => field.onChange(Array.from(keys)[0])}
-                                            startContent={<Icon icon="mdi:flag-outline" className="text-fuchsia-500" />}
+                                            startContent={<Icon icon="mdi:flag-outline" className="text-primary-500" />}
                                             isInvalid={!!courseErrors.isRequired}
                                             errorMessage={courseErrors.isRequired?.message}
                                             classNames={{
-                                                trigger: "hover:border-fuchsia-400 focus:border-fuchsia-500"
+                                                trigger: "hover:border-primary-400 focus:border-primary-500"
                                             }}
                                         >
-                                            <SelectItem key="true" startContent={<Icon icon="mdi:star" className="text-rose-500" />}>
+                                            <SelectItem key="true" startContent={<Icon icon="mdi:star" className="text-danger-500" />}>
                                                 Required
                                             </SelectItem>
-                                            <SelectItem key="false" startContent={<Icon icon="mdi:circle-outline" className="text-gray-400" />}>
+                                            <SelectItem key="false" startContent={<Icon icon="mdi:circle-outline" className="text-gray-500" />}>
                                                 Optional
                                             </SelectItem>
                                         </Select>
@@ -591,7 +591,7 @@ export default function EditLearningPath() {
                             <Button
                                 type="submit"
                                 isLoading={isCourseSaving}
-                                className="bg-gradient-to-r from-purple-600 to-violet-600 text-white shadow-lg shadow-purple-500/25"
+                                className="bg-primary-600 text-white shadow-lg"
                             >
                                 Add Course
                             </Button>

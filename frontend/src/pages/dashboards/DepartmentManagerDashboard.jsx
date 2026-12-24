@@ -49,9 +49,9 @@ export default function DepartmentManagerDashboard() {
                     </div>
                     <div className="flex-1 text-left">
                         <h3 className="font-semibold text-gray-900 dark:text-white">{title}</h3>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{description}</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{description}</p>
                     </div>
-                    <Icon icon="mdi:chevron-right" className="text-gray-400 mt-1" width="20" />
+                    <Icon icon="mdi:chevron-right" className="text-gray-500 mt-1" width="20" />
                 </div>
             </CardBody>
         </Card>
@@ -82,29 +82,29 @@ export default function DepartmentManagerDashboard() {
                         title="Team Members"
                         value={statistics?.teamSize || 0}
                         icon="mdi:account-group"
-                        iconColor="text-blue-600"
-                        iconBg="bg-blue-100 dark:bg-blue-900"
+                        iconColor="text-primary-600"
+                        iconBg="bg-primary-100 dark:bg-primary-900"
                     />
                     <StatCard
                         title="Active Enrollments"
                         value={statistics?.activeEnrollments || 0}
                         icon="mdi:book-open-page-variant"
-                        iconColor="text-green-600"
-                        iconBg="bg-green-100 dark:bg-green-900"
+                        iconColor="text-success-600"
+                        iconBg="bg-success-100 dark:bg-success-900"
                     />
                     <StatCard
                         title="Completion Rate"
                         value={`${statistics?.completionRate || 0}%`}
                         icon="mdi:chart-line"
-                        iconColor="text-purple-600"
-                        iconBg="bg-purple-100 dark:bg-purple-900"
+                        iconColor="text-primary-600"
+                        iconBg="bg-primary-100 dark:bg-primary-900"
                     />
                     <StatCard
                         title="Certificates Earned"
                         value={statistics?.certificatesEarned || 0}
                         icon="mdi:certificate"
-                        iconColor="text-yellow-600"
-                        iconBg="bg-yellow-100 dark:bg-yellow-900"
+                        iconColor="text-warning-700"
+                        iconBg="bg-warning-100 dark:bg-warning-900"
                     />
                 </motion.div>
 
@@ -125,15 +125,15 @@ export default function DepartmentManagerDashboard() {
                                         title={
                                             <div className="flex justify-between items-center w-full">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-xs">
+                                                    <div className="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-bold text-xs">
                                                         {member.firstName[0]}{member.lastName[0]}
                                                     </div>
                                                     <div>
                                                         <p className="text-sm font-medium text-gray-900 dark:text-white">{member.name}</p>
-                                                        <p className="text-xs text-gray-500">{member.email}</p>
+                                                        <p className="text-xs text-gray-600">{member.email}</p>
                                                     </div>
                                                 </div>
-                                                <div className="flex gap-4 text-xs text-gray-500">
+                                                <div className="flex gap-4 text-xs text-gray-600">
                                                     <span>{member.activeCourses} Active Courses</span>
                                                     <span>Last Active: {format(new Date(member.lastActivity), 'MMM dd, yyyy')}</span>
                                                 </div>
@@ -141,7 +141,7 @@ export default function DepartmentManagerDashboard() {
                                         }
                                     >
                                         <div className="py-2 space-y-3">
-                                            <h4 className="text-xs font-semibold uppercase text-gray-500">Enrollments</h4>
+                                            <h4 className="text-xs font-semibold uppercase text-gray-600">Enrollments</h4>
                                             {member.enrollments && member.enrollments.length > 0 ? (
                                                 <div className="space-y-3">
                                                     {member.enrollments.map((enrollment) => (
@@ -159,7 +159,7 @@ export default function DepartmentManagerDashboard() {
                                                     ))}
                                                 </div>
                                             ) : (
-                                                <p className="text-sm text-gray-500 italic">No active enrollments</p>
+                                                <p className="text-sm text-gray-600 italic">No active enrollments</p>
                                             )}
                                         </div>
                                     </AccordionItem>
@@ -176,21 +176,21 @@ export default function DepartmentManagerDashboard() {
                                 title="My Team"
                                 description="View and manage team members"
                                 icon="mdi:account-group"
-                                color="bg-blue-100"
+                                color="bg-primary-100"
                                 path="/manager/team"
                             />
                             <ActionCard
                                 title="Learning Paths"
                                 description="Assign and track learning paths"
                                 icon="mdi:map-marker-path"
-                                color="bg-purple-100"
+                                color="bg-primary-100"
                                 path="/manager/learning-paths"
                             />
                             <ActionCard
                                 title="Reports"
                                 description="View team performance reports"
                                 icon="mdi:file-chart"
-                                color="bg-green-100"
+                                color="bg-success-100"
                                 path="/manager/reports"
                             />
                         </div>
@@ -202,7 +202,7 @@ export default function DepartmentManagerDashboard() {
                                 <div className="flex justify-between items-start">
                                     <div>
                                         <h4 className="text-sm font-medium text-gray-900 dark:text-white">{path.name}</h4>
-                                        <p className="text-xs text-gray-500 mt-1 line-clamp-2">{path.description}</p>
+                                        <p className="text-xs text-gray-600 mt-1 line-clamp-2">{path.description}</p>
                                     </div>
                                     <Chip size="sm" variant="flat" color="secondary">{path.type}</Chip>
                                 </div>

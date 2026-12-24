@@ -159,7 +159,7 @@ export default function ComplianceTrackingView() {
             render: (user) => (
                 <div>
                     <p className="font-medium">{user.name}</p>
-                    <p className="text-sm text-gray-500">{user.email}</p>
+                    <p className="text-sm text-gray-600">{user.email}</p>
                 </div>
             ),
         },
@@ -272,8 +272,8 @@ export default function ComplianceTrackingView() {
                         <Card>
                             <CardBody>
                                 <div className="flex items-center gap-3">
-                                    <div className="p-3 rounded-lg bg-blue-100 dark:bg-blue-900">
-                                        <Icon icon="mdi:account-group" width="24" className="text-blue-600" />
+                                    <div className="p-3 rounded-lg bg-primary-100 dark:bg-primary-900">
+                                        <Icon icon="mdi:account-group" width="24" className="text-primary-600" />
                                     </div>
                                     <div>
                                         <p className="text-sm text-gray-600 dark:text-gray-400">Total Users</p>
@@ -285,8 +285,8 @@ export default function ComplianceTrackingView() {
                         <Card>
                             <CardBody>
                                 <div className="flex items-center gap-3">
-                                    <div className="p-3 rounded-lg bg-green-100 dark:bg-green-900">
-                                        <Icon icon="mdi:check-circle" width="24" className="text-green-600" />
+                                    <div className="p-3 rounded-lg bg-success-100 dark:bg-success-900">
+                                        <Icon icon="mdi:check-circle" width="24" className="text-success-600" />
                                     </div>
                                     <div>
                                         <p className="text-sm text-gray-600 dark:text-gray-400">Completed</p>
@@ -298,8 +298,8 @@ export default function ComplianceTrackingView() {
                         <Card>
                             <CardBody>
                                 <div className="flex items-center gap-3">
-                                    <div className="p-3 rounded-lg bg-red-100 dark:bg-red-900">
-                                        <Icon icon="mdi:alert-circle" width="24" className="text-red-600" />
+                                    <div className="p-3 rounded-lg bg-danger-100 dark:bg-danger-900">
+                                        <Icon icon="mdi:alert-circle" width="24" className="text-danger-600" />
                                     </div>
                                     <div>
                                         <p className="text-sm text-gray-600 dark:text-gray-400">Overdue</p>
@@ -311,8 +311,8 @@ export default function ComplianceTrackingView() {
                         <Card>
                             <CardBody>
                                 <div className="flex items-center gap-3">
-                                    <div className="p-3 rounded-lg bg-purple-100 dark:bg-purple-900">
-                                        <Icon icon="mdi:chart-line" width="24" className="text-purple-600" />
+                                    <div className="p-3 rounded-lg bg-primary-100 dark:bg-primary-900">
+                                        <Icon icon="mdi:chart-line" width="24" className="text-primary-600" />
                                     </div>
                                     <div>
                                         <p className="text-sm text-gray-600 dark:text-gray-400">Enrollments</p>

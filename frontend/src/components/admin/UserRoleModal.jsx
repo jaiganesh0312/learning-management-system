@@ -86,7 +86,7 @@ export default function UserRoleModal({ isOpen, onClose, user, roles, onUpdate }
                                     </Button>
                                 </div>
                             ) : (
-                                <p className="text-sm text-gray-500 italic">All available roles are already assigned to this user.</p>
+                                <p className="text-sm text-gray-600 italic">All available roles are already assigned to this user.</p>
                             )}
                         </div>
 
@@ -117,7 +117,7 @@ export default function UserRoleModal({ isOpen, onClose, user, roles, onUpdate }
                                     </Button>
                                 </div>
                             ) : (
-                                <p className="text-sm text-gray-500 italic">No roles assigned to revoke.</p>
+                                <p className="text-sm text-gray-600 italic">No roles assigned to revoke.</p>
                             )}
                         </div>
                     </div>

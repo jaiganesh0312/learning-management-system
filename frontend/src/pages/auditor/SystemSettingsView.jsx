@@ -46,11 +46,11 @@ export default function SystemSettingsView() {
                 />
 
                 {/* Read-Only Warning */}
-                <div className="mb-6 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg flex items-start gap-3">
-                    <Icon icon="mdi:shield-lock" className="text-amber-600 text-2xl flex-shrink-0 mt-0.5" />
+                <div className="mb-6 p-4 bg-warning-50 dark:bg-warning-900/20 border border-warning-200 dark:border-warning-800 rounded-lg flex items-start gap-3">
+                    <Icon icon="mdi:shield-lock" className="text-warning-700 text-2xl flex-shrink-0 mt-0.5" />
                     <div>
-                        <h4 className="font-semibold text-amber-900 dark:text-amber-200 mb-1">Read-Only Mode</h4>
-                        <p className="text-sm text-amber-800 dark:text-amber-300">
+                        <h4 className="font-semibold text-warning-900 dark:text-warning-200 mb-1">Read-Only Mode</h4>
+                        <p className="text-sm text-warning-800 dark:text-warning-300">
                             You have view-only access to system settings. You cannot make any modifications to the system configuration.
                         </p>
                     </div>
@@ -67,23 +67,23 @@ export default function SystemSettingsView() {
                     <Divider />
                     <CardBody className="p-6">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                            <div className="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg">
                                 <div className="flex items-center gap-3 mb-2">
-                                    <Icon icon="mdi:information" className="text-blue-600 text-xl" />
+                                    <Icon icon="mdi:information" className="text-primary-600 text-xl" />
                                     <p className="text-sm font-semibold text-gray-600 dark:text-gray-400">Version</p>
                                 </div>
                                 <p className="text-lg font-bold text-gray-900 dark:text-white">{systemInfo.version}</p>
                             </div>
-                            <div className="p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                            <div className="p-4 bg-success-50 dark:bg-success-900/20 rounded-lg">
                                 <div className="flex items-center gap-3 mb-2">
-                                    <Icon icon="mdi:server" className="text-green-600 text-xl" />
+                                    <Icon icon="mdi:server" className="text-success-600 text-xl" />
                                     <p className="text-sm font-semibold text-gray-600 dark:text-gray-400">Environment</p>
                                 </div>
                                 <p className="text-lg font-bold text-gray-900 dark:text-white">{systemInfo.environment}</p>
                             </div>
-                            <div className="p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                            <div className="p-4 bg-primary-50 dark:bg-primary-900/20 rounded-lg">
                                 <div className="flex items-center gap-3 mb-2">
-                                    <Icon icon="mdi:calendar" className="text-purple-600 text-xl" />
+                                    <Icon icon="mdi:calendar" className="text-primary-600 text-xl" />
                                     <p className="text-sm font-semibold text-gray-600 dark:text-gray-400">Deployed</p>
                                 </div>
                                 <p className="text-lg font-bold text-gray-900 dark:text-white">{systemInfo.deployedDate}</p>
@@ -110,7 +110,7 @@ export default function SystemSettingsView() {
                                         title={
                                             <div className="flex items-center justify-between w-full pr-4">
                                                 <div className="flex items-center gap-3">
-                                                    <Icon icon="mdi:shield-account" className="text-blue-600 text-xl" />
+                                                    <Icon icon="mdi:shield-account" className="text-primary-600 text-xl" />
                                                     <div>
                                                         <p className="font-semibold text-gray-900 dark:text-white">
                                                             {role.displayName || role.name}
@@ -139,14 +139,14 @@ export default function SystemSettingsView() {
                                                             key={rolePermission.Permission.id}
                                                             className="flex items-center gap-2 p-2 bg-white dark:bg-gray-700 rounded border border-gray-200 dark:border-gray-600"
                                                         >
-                                                            <Icon icon="mdi:check-circle" className="text-green-600 text-sm" />
+                                                            <Icon icon="mdi:check-circle" className="text-success-600 text-sm" />
                                                             <span className="text-xs text-gray-900 dark:text-white font-medium">
                                                                 {rolePermission.Permission.name}
                                                             </span>
                                                         </div>
                                                     ))
                                                 ) : (
-                                                    <p className="text-sm text-gray-500 dark:text-gray-400 col-span-3">No permissions assigned</p>
+                                                    <p className="text-sm text-gray-600 dark:text-gray-400 col-span-3">No permissions assigned</p>
                                                 )}
                                             </div>
                                         </div>
@@ -155,7 +155,7 @@ export default function SystemSettingsView() {
                             </Accordion>
                         ) : (
                             <div className="text-center py-8">
-                                <Icon icon="mdi:shield-off" className="text-4xl text-gray-400 mx-auto mb-2" />
+                                <Icon icon="mdi:shield-off" className="text-4xl text-gray-500 mx-auto mb-2" />
                                 <p className="text-gray-600 dark:text-gray-400">No roles found</p>
                             </div>
                         )}

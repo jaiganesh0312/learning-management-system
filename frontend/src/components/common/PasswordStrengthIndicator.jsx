@@ -131,13 +131,13 @@ export default function PasswordStrengthIndicator({ password, showTips = true })
                             <Icon
                                 icon={checks[req.key] ? 'mdi:check-circle' : 'mdi:circle-outline'}
                                 className={`text-sm ${checks[req.key]
-                                        ? 'text-green-600 dark:text-green-400'
-                                        : 'text-gray-400 dark:text-gray-600'
+                                        ? 'text-success-600 dark:text-success-400'
+                                        : 'text-gray-500 dark:text-gray-400'
                                     }`}
                             />
                             <span
                                 className={`text-xs ${checks[req.key]
-                                        ? 'text-green-600 dark:text-green-400'
+                                        ? 'text-success-600 dark:text-success-400'
                                         : 'text-gray-600 dark:text-gray-400'
                                     }`}
                             >
@@ -149,7 +149,7 @@ export default function PasswordStrengthIndicator({ password, showTips = true })
             )}
 
             {feedback.length === 0 && (
-                <div className="flex items-center gap-2 mt-2 text-green-600 dark:text-green-400">
+                <div className="flex items-center gap-2 mt-2 text-success-600 dark:text-success-400">
                     <Icon icon="mdi:shield-check" className="text-sm" />
                     <span className="text-xs">Great password!</span>
                 </div>

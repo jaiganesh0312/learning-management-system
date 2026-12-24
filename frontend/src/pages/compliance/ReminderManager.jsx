@@ -329,7 +329,7 @@ export default function ReminderManager() {
                         <Card>
                             <CardBody>
                                 <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-                                    <Icon icon="mdi:alert-octagon" width="24" className="text-red-600" />
+                                    <Icon icon="mdi:alert-octagon" width="24" className="text-danger-600" />
                                     Escalate to Managers
                                 </h3>
 

@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <link rel="icon" href="favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#3b82f6" />
+  <meta name="theme-color" content="#0F6B66" />
 
   <!-- Primary Meta Tags -->
   <title>Learning Management System - HireLyft</title>
@@ -34,6 +34,13 @@
   <meta name="geo.region" content="IN-MH" />
   <meta name="geo.placename" content="Pune" />
   <meta name="author" content="HireLyft" />
+  <script>
+    // Set the theme before first paint to avoid a flash
+    try {
+      var t = localStorage.getItem('theme');
+      if (t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
 </head>
 
 <body>

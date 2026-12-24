@@ -22,34 +22,34 @@ export default function AnalyticsMetricCard({
 }) {
     const colorSchemes = {
         blue: {
-            gradient: 'from-blue-500 to-indigo-600',
-            bg: 'bg-blue-50 dark:bg-blue-900/20',
-            text: 'text-blue-600 dark:text-blue-400',
-            iconBg: 'bg-blue-100 dark:bg-blue-900/30',
+            gradient: 'bg-primary-600',
+            bg: 'bg-primary-50 dark:bg-primary-900/20',
+            text: 'text-primary-600 dark:text-primary-400',
+            iconBg: 'bg-primary-100 dark:bg-primary-900/30',
         },
         green: {
-            gradient: 'from-emerald-500 to-teal-600',
-            bg: 'bg-emerald-50 dark:bg-emerald-900/20',
-            text: 'text-emerald-600 dark:text-emerald-400',
-            iconBg: 'bg-emerald-100 dark:bg-emerald-900/30',
+            gradient: 'bg-primary-600',
+            bg: 'bg-success-50 dark:bg-success-900/20',
+            text: 'text-success-600 dark:text-success-400',
+            iconBg: 'bg-success-100 dark:bg-success-900/30',
         },
         purple: {
-            gradient: 'from-violet-500 to-purple-600',
-            bg: 'bg-violet-50 dark:bg-violet-900/20',
-            text: 'text-violet-600 dark:text-violet-400',
-            iconBg: 'bg-violet-100 dark:bg-violet-900/30',
+            gradient: 'bg-primary-600',
+            bg: 'bg-primary-50 dark:bg-primary-900/20',
+            text: 'text-primary-600 dark:text-primary-400',
+            iconBg: 'bg-primary-100 dark:bg-primary-900/30',
         },
         orange: {
-            gradient: 'from-amber-500 to-orange-600',
-            bg: 'bg-amber-50 dark:bg-amber-900/20',
-            text: 'text-amber-600 dark:text-amber-400',
-            iconBg: 'bg-amber-100 dark:bg-amber-900/30',
+            gradient: 'bg-primary-600',
+            bg: 'bg-warning-50 dark:bg-warning-900/20',
+            text: 'text-warning-700 dark:text-warning-400',
+            iconBg: 'bg-warning-100 dark:bg-warning-900/30',
         },
         cyan: {
-            gradient: 'from-cyan-500 to-teal-600',
-            bg: 'bg-cyan-50 dark:bg-cyan-900/20',
-            text: 'text-cyan-600 dark:text-cyan-400',
-            iconBg: 'bg-cyan-100 dark:bg-cyan-900/30',
+            gradient: 'bg-primary-600',
+            bg: 'bg-primary-50 dark:bg-primary-900/20',
+            text: 'text-primary-600 dark:text-primary-400',
+            iconBg: 'bg-primary-100 dark:bg-primary-900/30',
         },
     };
 
@@ -63,7 +63,7 @@ export default function AnalyticsMetricCard({
             whileHover={{ y: -4 }}
         >
             <Card className={`border border-gray-200/60 dark:border-gray-800 shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden ${scheme.bg}`}>
-                <div className={`h-1 bg-gradient-to-r ${scheme.gradient}`} />
+                <div className={`h-1 ${scheme.gradient}`} />
                 <CardBody className="p-6">
                     <div className="flex items-start justify-between">
                         <div className="flex-1">
@@ -74,7 +74,7 @@ export default function AnalyticsMetricCard({
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400">{label}</p>
                                     {subtitle && (
-                                        <p className="text-xs text-gray-500 dark:text-gray-500">{subtitle}</p>
+                                        <p className="text-xs text-gray-600 dark:text-gray-400">{subtitle}</p>
                                     )}
                                 </div>
                             </div>
@@ -89,8 +89,8 @@ export default function AnalyticsMetricCard({
                                         size="sm"
                                         variant="flat"
                                         className={trend.direction === 'up'
-                                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
-                                            : 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300'
+                                            ? 'bg-success-100 text-success-700 dark:bg-success-900/30 dark:text-success-300'
+                                            : 'bg-danger-100 text-danger-700 dark:bg-danger-900/30 dark:text-danger-300'
                                         }
                                         startContent={
                                             <Icon

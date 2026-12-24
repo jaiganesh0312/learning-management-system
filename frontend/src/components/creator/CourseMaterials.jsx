@@ -79,7 +79,7 @@ function SortableMaterialCard({ material, index, onDelete, getIconForType, getCo
                             style={{ touchAction: "none" }}
                             aria-label="Drag to reorder"
                         >
-                            <Icon icon="mdi:drag-vertical" className="text-gray-400 text-xl" />
+                            <Icon icon="mdi:drag-vertical" className="text-gray-500 text-xl" />
                         </Button>
 
                         <Chip
@@ -98,7 +98,7 @@ function SortableMaterialCard({ material, index, onDelete, getIconForType, getCo
                             {material.title}
                         </p>
                         {material.description && (
-                            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+                            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-1">
                                 {material.description}
                             </p>
                         )}
@@ -119,7 +119,7 @@ function SortableMaterialCard({ material, index, onDelete, getIconForType, getCo
                                 isIconOnly
                                 size="sm"
                                 variant="light"
-                                className="text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20"
+                                className="text-danger-600 hover:bg-danger-50 dark:hover:bg-danger-900/20"
                                 onPress={() => onDelete(material.id)}
                                 aria-label="Delete Material"
                             >
@@ -213,10 +213,10 @@ export default function CourseMaterials({ courseId, materials = [] }) {
 
     const getColorForType = (type) => {
         switch (type) {
-            case 'video': return 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300';
-            case 'pdf': return 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300';
-            case 'scorm': return 'bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300';
-            case 'link': return 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/30 dark:text-cyan-300';
+            case 'video': return 'bg-danger-100 text-danger-700 dark:bg-danger-900/30 dark:text-danger-300';
+            case 'pdf': return 'bg-warning-100 text-warning-700 dark:bg-warning-900/30 dark:text-warning-300';
+            case 'scorm': return 'bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300';
+            case 'link': return 'bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300';
             default: return 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300';
         }
     };
@@ -239,7 +239,7 @@ export default function CourseMaterials({ courseId, materials = [] }) {
                         icon: "mdi:upload",
                         onClick: () => navigate(`/creator/courses/${courseId}/materials/create`),
                         color: "primary",
-                        className: "bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-shadow"
+                        className: "bg-primary-600 text-white shadow-lg transition-shadow"
                     }
                 ]}
             />
@@ -257,7 +257,7 @@ export default function CourseMaterials({ courseId, materials = [] }) {
             ) : (
                 <motion.div variants={itemVariants}>
                     <Card className="border border-gray-200/60 dark:border-gray-800 shadow-xl shadow-gray-200/50 dark:shadow-none overflow-hidden">
-                        <div className="h-1 bg-gradient-to-r from-cyan-500 via-teal-500 to-emerald-500" />
+                        <div className="h-1 bg-primary-600" />
                         <CardBody className="p-2 lg:p-4">
                             <DndContext
                                 sensors={sensors}

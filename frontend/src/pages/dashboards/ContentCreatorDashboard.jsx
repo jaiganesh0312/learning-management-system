@@ -44,9 +44,9 @@ export default function CreatorAnalytics() {
                     </div>
                     <div className="flex-1 text-left">
                         <h3 className="font-semibold text-gray-900 dark:text-white">{title}</h3>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{description}</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{description}</p>
                     </div>
-                    <Icon icon="mdi:chevron-right" className="text-gray-400 mt-1" width="20" />
+                    <Icon icon="mdi:chevron-right" className="text-gray-500 mt-1" width="20" />
                 </div>
             </CardBody>
         </Card>
@@ -77,29 +77,29 @@ export default function CreatorAnalytics() {
                         title="Total Courses"
                         value={stats?.statistics?.totalCourses || 0}
                         icon="mdi:book-multiple"
-                        iconColor="text-blue-600"
-                        iconBg="bg-blue-100 dark:bg-blue-900"
+                        iconColor="text-primary-600"
+                        iconBg="bg-primary-100 dark:bg-primary-900"
                     />
                     <StatCard
                         title="Published Courses"
                         value={stats?.statistics?.publishedCourses || 0}
                         icon="mdi:check-circle"
-                        iconColor="text-green-600"
-                        iconBg="bg-green-100 dark:bg-green-900"
+                        iconColor="text-success-600"
+                        iconBg="bg-success-100 dark:bg-success-900"
                     />
                     <StatCard
                         title="Draft Courses"
                         value={stats?.statistics?.draftCourses || 0}
                         icon="mdi:file-document-edit"
-                        iconColor="text-amber-600"
-                        iconBg="bg-amber-100 dark:bg-amber-900"
+                        iconColor="text-warning-700"
+                        iconBg="bg-warning-100 dark:bg-warning-900"
                     />
                     <StatCard
                         title="Total Students"
                         value={stats?.statistics?.totalStudents || 0}
                         icon="mdi:account-group"
-                        iconColor="text-purple-600"
-                        iconBg="bg-purple-100 dark:bg-purple-900"
+                        iconColor="text-primary-600"
+                        iconBg="bg-primary-100 dark:bg-primary-900"
                     />
                 </motion.div>
 
@@ -116,7 +116,7 @@ export default function CreatorAnalytics() {
                         <Card className="border border-gray-200 dark:border-gray-800">
                             <CardHeader className="flex justify-between items-center px-6 py-4 border-b border-gray-100 dark:border-gray-800">
                                 <h3 className="text-lg font-semibold flex items-center gap-2">
-                                    <Icon icon="mdi:book-open-page-variant" className="text-blue-600" />
+                                    <Icon icon="mdi:book-open-page-variant" className="text-primary-600" />
                                     My Courses
                                 </h3>
                                 <Button
@@ -140,7 +140,7 @@ export default function CreatorAnalytics() {
                                                     <div className="flex justify-between items-center mb-2">
                                                         <div>
                                                             <h4 className="font-medium text-gray-900 dark:text-white">{course.title}</h4>
-                                                            <p className="text-xs text-gray-500">{course.enrollmentCount} Enrolled • {course.completedCount} Completed</p>
+                                                            <p className="text-xs text-gray-600">{course.enrollmentCount} Enrolled • {course.completedCount} Completed</p>
                                                         </div>
                                                         <div className="flex items-center gap-2">
                                                             <Chip
@@ -150,8 +150,8 @@ export default function CreatorAnalytics() {
                                                             >
                                                                 {course.status}
                                                             </Chip>
-                                                            <span className={`text-sm font-bold ${completionRate >= 80 ? 'text-green-600' :
-                                                                completionRate >= 50 ? 'text-orange-600' : 'text-red-600'
+                                                            <span className={`text-sm font-bold ${completionRate >= 80 ? 'text-success-600' :
+                                                                completionRate >= 50 ? 'text-warning-700' : 'text-danger-600'
                                                                 }`}>
                                                                 {completionRate}%
                                                             </span>
@@ -167,7 +167,7 @@ export default function CreatorAnalytics() {
                                             );
                                         })
                                     ) : (
-                                        <div className="text-center py-8 text-gray-500">
+                                        <div className="text-center py-8 text-gray-600">
                                             <Icon icon="mdi:book-off-outline" className="mx-auto mb-2 text-4xl opacity-50" />
                                             <p>No courses created yet</p>
                                             <Button
@@ -193,16 +193,16 @@ export default function CreatorAnalytics() {
                                     variant="underlined"
                                     classNames={{
                                         tabList: "px-6 pt-4",
-                                        cursor: "w-full bg-blue-600",
+                                        cursor: "w-full bg-primary-600",
                                         tab: "max-w-fit px-4 h-12",
-                                        tabContent: "group-data-[selected=true]:text-blue-600 font-medium"
+                                        tabContent: "group-data-[selected=true]:text-primary-600 font-medium"
                                     }}
                                 >
                                     <Tab
                                         key="completions"
                                         title={
                                             <div className="flex items-center gap-2">
-                                                <Icon icon="mdi:trophy" className="text-green-500" />
+                                                <Icon icon="mdi:trophy" className="text-success-500" />
                                                 <span>Recent Completions</span>
                                                 <Chip size="sm" color="success" variant="flat">{stats?.recentCompletions?.length || 0}</Chip>
                                             </div>
@@ -212,23 +212,23 @@ export default function CreatorAnalytics() {
                                             <div className="space-y-3">
                                                 {stats?.recentCompletions?.length > 0 ? (
                                                     stats.recentCompletions.slice(0, 5).map((completion, index) => (
-                                                        <div key={index} className="flex items-center justify-between p-3 bg-green-50 dark:bg-green-900/10 rounded-lg border border-green-100 dark:border-green-900/20">
+                                                        <div key={index} className="flex items-center justify-between p-3 bg-success-50 dark:bg-success-900/10 rounded-lg border border-success-100 dark:border-success-900/20">
                                                             <div className="flex items-center gap-3">
-                                                                <div className="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600">
+                                                                <div className="w-8 h-8 rounded-full bg-success-100 dark:bg-success-900/30 flex items-center justify-center text-success-600">
                                                                     <span className="text-xs font-bold">{completion.user?.firstName?.charAt(0)}{completion.user?.lastName?.charAt(0)}</span>
                                                                 </div>
                                                                 <div>
                                                                     <p className="text-sm font-medium text-gray-900 dark:text-white">{completion.user?.firstName} {completion.user?.lastName}</p>
-                                                                    <p className="text-xs text-gray-500">{completion.course?.title}</p>
+                                                                    <p className="text-xs text-gray-600">{completion.course?.title}</p>
                                                                 </div>
                                                             </div>
                                                             <div className="text-right">
-                                                                <p className="text-xs text-gray-500">{new Date(completion.updatedAt).toLocaleDateString()}</p>
+                                                                <p className="text-xs text-gray-600">{new Date(completion.updatedAt).toLocaleDateString()}</p>
                                                             </div>
                                                         </div>
                                                     ))
                                                 ) : (
-                                                    <p className="text-center text-gray-500 py-4">No recent completions</p>
+                                                    <p className="text-center text-gray-600 py-4">No recent completions</p>
                                                 )}
                                             </div>
                                         </div>
@@ -237,7 +237,7 @@ export default function CreatorAnalytics() {
                                         key="quizzes"
                                         title={
                                             <div className="flex items-center gap-2">
-                                                <Icon icon="mdi:clipboard-check" className="text-blue-500" />
+                                                <Icon icon="mdi:clipboard-check" className="text-primary-500" />
                                                 <span>Quiz Attempts</span>
                                                 <Chip size="sm" color="primary" variant="flat">{stats?.recentQuizAttempts?.length || 0}</Chip>
                                             </div>
@@ -247,24 +247,24 @@ export default function CreatorAnalytics() {
                                             <div className="space-y-3">
                                                 {stats?.recentQuizAttempts?.length > 0 ? (
                                                     stats.recentQuizAttempts.slice(0, 5).map((attempt, index) => (
-                                                        <div key={index} className="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-900/10 rounded-lg border border-blue-100 dark:border-blue-900/20">
+                                                        <div key={index} className="flex items-center justify-between p-3 bg-primary-50 dark:bg-primary-900/10 rounded-lg border border-primary-100 dark:border-primary-900/20">
                                                             <div className="flex items-center gap-3">
-                                                                <div className="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600">
+                                                                <div className="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-primary-600">
                                                                     <span className="text-xs font-bold">{attempt.user?.firstName?.charAt(0)}{attempt.user?.lastName?.charAt(0)}</span>
                                                                 </div>
                                                                 <div>
                                                                     <p className="text-sm font-medium text-gray-900 dark:text-white">{attempt.user?.firstName} {attempt.user?.lastName}</p>
-                                                                    <p className="text-xs text-gray-500">{attempt.quiz?.title}</p>
+                                                                    <p className="text-xs text-gray-600">{attempt.quiz?.title}</p>
                                                                 </div>
                                                             </div>
                                                             <div className="text-right">
-                                                                <p className="text-xs font-medium text-blue-600">{attempt.score || 0}%</p>
-                                                                <p className="text-xs text-gray-500">{new Date(attempt.createdAt).toLocaleDateString()}</p>
+                                                                <p className="text-xs font-medium text-primary-600">{attempt.score || 0}%</p>
+                                                                <p className="text-xs text-gray-600">{new Date(attempt.createdAt).toLocaleDateString()}</p>
                                                             </div>
                                                         </div>
                                                     ))
                                                 ) : (
-                                                    <p className="text-center text-gray-500 py-4">No recent quiz attempts</p>
+                                                    <p className="text-center text-gray-600 py-4">No recent quiz attempts</p>
                                                 )}
                                             </div>
                                         </div>
@@ -277,47 +277,47 @@ export default function CreatorAnalytics() {
                     {/* Sidebar / Quick Actions */}
                     <div className="space-y-6">
                         <div>
-                            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Content Management</h3>
+                            <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wider mb-4">Content Management</h3>
                             <div className="grid gap-3">
                                 <ActionCard
                                     title="My Courses"
                                     description="Create and manage courses"
                                     icon="mdi:book-multiple"
-                                    color="bg-blue-100"
+                                    color="bg-primary-100"
                                     path="/creator/courses"
                                 />
                                 <ActionCard
                                     title="Learning Paths"
                                     description="Manage learning paths"
                                     icon="mdi:road-variant"
-                                    color="bg-purple-100"
+                                    color="bg-primary-100"
                                     path="/creator/learning-paths"
                                 />
                                 <ActionCard
                                     title="Grading"
                                     description="Review student submissions"
                                     icon="mdi:fountain-pen-tip"
-                                    color="bg-green-100"
+                                    color="bg-success-100"
                                     path="/creator/grading"
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Quick Links</h3>
+                            <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wider mb-4">Quick Links</h3>
                             <div className="grid gap-3">
                                 <ActionCard
                                     title="Create Course"
                                     description="Start building new content"
                                     icon="mdi:plus-circle"
-                                    color="bg-indigo-100"
+                                    color="bg-primary-100"
                                     path="/creator/courses/create"
                                 />
                                 <ActionCard
                                     title="Create Learning Path"
                                     description="Build a curriculum"
                                     icon="mdi:plus-box"
-                                    color="bg-pink-100"
+                                    color="bg-primary-100"
                                     path="/creator/learning-paths/create"
                                 />
                             </div>

@@ -44,7 +44,7 @@ class ErrorBoundary extends Component {
             const { error, errorInfo, showDetails } = this.state;
 
             return (
-                <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-slate-50 dark:bg-slate-950 font-sans selection:bg-red-500/30">
+                <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden bg-gray-50 dark:bg-gray-950 font-sans selection:bg-danger-500/30">
                     {/* Animated Background */}
                     <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
                         <motion.div
@@ -57,7 +57,7 @@ class ErrorBoundary extends Component {
                                 repeat: Infinity,
                                 ease: "easeInOut"
                             }}
-                            className="absolute -top-[20%] -left-[10%] w-[70vw] h-[70vw] rounded-full bg-gradient-to-br from-red-400/20 to-orange-300/20 blur-3xl dark:from-red-900/20 dark:to-orange-900/20"
+                            className="absolute -top-[20%] -left-[10%] w-[70vw] h-[70vw] rounded-full bg-danger-400/20 blur-3xl dark:bg-danger-900/20"
                         />
                         <motion.div
                             animate={{
@@ -70,7 +70,7 @@ class ErrorBoundary extends Component {
                                 ease: "easeInOut",
                                 delay: 1
                             }}
-                            className="absolute -bottom-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-tr from-blue-400/20 to-purple-300/20 blur-3xl dark:from-blue-900/20 dark:to-purple-900/20"
+                            className="absolute -bottom-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full bg-primary-600/20 blur-3xl dark:bg-primary-600/20"
                         />
                     </div>
 
@@ -81,7 +81,7 @@ class ErrorBoundary extends Component {
                         transition={{ duration: 0.5, ease: "easeOut" }}
                         className="relative z-10 w-full max-w-2xl mx-4"
                     >
-                        <div className="backdrop-blur-xl bg-white/70 dark:bg-slate-900/60 border border-white/20 dark:border-white/10 shadow-2xl rounded-3xl overflow-hidden">
+                        <div className="backdrop-blur-xl bg-white/70 dark:bg-gray-900/60 border border-white/20 dark:border-white/10 shadow-2xl rounded-3xl overflow-hidden">
                             <div className="p-8 md:p-12 text-center">
                                 {/* Icon Animation */}
                                 <motion.div
@@ -93,9 +93,9 @@ class ErrorBoundary extends Component {
                                         damping: 20,
                                         delay: 0.2
                                     }}
-                                    className="w-24 h-24 mx-auto mb-8 bg-red-50 dark:bg-red-900/20 rounded-full flex items-center justify-center"
+                                    className="w-24 h-24 mx-auto mb-8 bg-danger-50 dark:bg-danger-900/20 rounded-full flex items-center justify-center"
                                 >
-                                    <Icon icon="solar:danger-triangle-bold-duotone" className="w-12 h-12 text-red-500 dark:text-red-400" />
+                                    <Icon icon="solar:danger-triangle-bold-duotone" className="w-12 h-12 text-danger-500 dark:text-danger-400" />
                                 </motion.div>
 
                                 {/* Text Content */}
@@ -104,10 +104,10 @@ class ErrorBoundary extends Component {
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.4 }}
                                 >
-                                    <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 tracking-tight">
+                                    <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">
                                         Something went wrong
                                     </h1>
-                                    <p className="text-lg text-slate-600 dark:text-slate-300 mb-8 max-w-md mx-auto leading-relaxed">
+                                    <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-md mx-auto leading-relaxed">
                                         An unexpected error has occurred. We've been notified and are working to fix it.
                                     </p>
                                 </motion.div>
@@ -133,7 +133,7 @@ class ErrorBoundary extends Component {
                                         onClick={this.handleGoHome}
                                         size="lg"
                                         variant="bordered"
-                                        className="w-full sm:w-auto font-medium px-8 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                        className="w-full sm:w-auto font-medium px-8 border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800"
                                         startContent={<Icon icon="solar:home-2-bold" className="w-5 h-5" />}
                                     >
                                         Go Home
@@ -146,11 +146,11 @@ class ErrorBoundary extends Component {
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ delay: 0.8 }}
-                                        className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800"
+                                        className="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800"
                                     >
                                         <button
                                             onClick={this.toggleDetails}
-                                            className="text-sm text-slate-500 hover:text-red-500 dark:text-slate-400 dark:hover:text-red-400 transition-colors flex items-center justify-center gap-2 mx-auto"
+                                            className="text-sm text-gray-600 hover:text-danger-500 dark:text-gray-400 dark:hover:text-danger-400 transition-colors flex items-center justify-center gap-2 mx-auto"
                                         >
                                             <Icon icon={showDetails ? "solar:alt-arrow-up-linear" : "solar:alt-arrow-down-linear"} />
                                             {showDetails ? 'Hide Technical Details' : 'Show Technical Details'}
@@ -166,19 +166,19 @@ class ErrorBoundary extends Component {
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: "auto", opacity: 1 }}
                                         exit={{ height: 0, opacity: 0 }}
-                                        className="bg-slate-50 dark:bg-slate-950/50 border-t border-slate-200 dark:border-slate-800"
+                                        className="bg-gray-50 dark:bg-gray-950/50 border-t border-gray-200 dark:border-gray-800"
                                     >
                                         <div className="p-8 text-left overflow-x-auto">
                                             <div className="mb-6">
-                                                <h3 className="text-xs font-bold uppercase tracking-wider text-red-500 mb-2">Error Message</h3>
-                                                <div className="font-mono text-sm text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 p-4 rounded-lg border border-red-100 dark:border-red-900/30">
+                                                <h3 className="text-xs font-bold uppercase tracking-wider text-danger-500 mb-2">Error Message</h3>
+                                                <div className="font-mono text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-900 p-4 rounded-lg border border-danger-100 dark:border-danger-900/30">
                                                     {error.toString()}
                                                 </div>
                                             </div>
                                             {errorInfo && (
                                                 <div>
-                                                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Stack Trace</h3>
-                                                    <pre className="font-mono text-xs text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 p-4 rounded-lg border border-slate-200 dark:border-slate-800 overflow-x-auto whitespace-pre-wrap">
+                                                    <h3 className="text-xs font-bold uppercase tracking-wider text-gray-600 mb-2">Stack Trace</h3>
+                                                    <pre className="font-mono text-xs text-gray-600 dark:text-gray-400 bg-white dark:bg-gray-900 p-4 rounded-lg border border-gray-200 dark:border-gray-800 overflow-x-auto whitespace-pre-wrap">
                                                         {errorInfo.componentStack}
                                                     </pre>
                                                 </div>

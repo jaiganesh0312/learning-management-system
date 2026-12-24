@@ -49,29 +49,29 @@ export default function ManagerReports() {
                         title="Team Members"
                         value={stats?.statistics?.teamSize || 0}
                         icon="mdi:account-group"
-                        iconColor="text-blue-600"
-                        iconBg="bg-blue-100 dark:bg-blue-900"
+                        iconColor="text-primary-600"
+                        iconBg="bg-primary-100 dark:bg-primary-900"
                     />
                     <StatCard
                         title="Active Enrollments"
                         value={stats?.statistics?.activeEnrollments || 0}
                         icon="mdi:book-open"
-                        iconColor="text-green-600"
-                        iconBg="bg-green-100 dark:bg-green-900"
+                        iconColor="text-success-600"
+                        iconBg="bg-success-100 dark:bg-success-900"
                     />
                     <StatCard
                         title="Completion Rate"
                         value={`${stats?.statistics?.completionRate || 0}%`}
                         icon="mdi:chart-arc"
-                        iconColor="text-purple-600"
-                        iconBg="bg-purple-100 dark:bg-purple-900"
+                        iconColor="text-primary-600"
+                        iconBg="bg-primary-100 dark:bg-primary-900"
                     />
                     <StatCard
                         title="Certificates Earned"
                         value={stats?.statistics?.certificatesEarned || 0}
                         icon="mdi:certificate"
-                        iconColor="text-yellow-600"
-                        iconBg="bg-yellow-100 dark:bg-yellow-900"
+                        iconColor="text-warning-700"
+                        iconBg="bg-warning-100 dark:bg-warning-900"
                     />
                 </div>
 
@@ -90,7 +90,7 @@ export default function ManagerReports() {
                                     label: 'NAME',
                                     render: (member) => (
                                         <div className="flex items-center">
-                                            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold">
+                                            <div className="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center text-white font-semibold">
                                                 {member.firstName?.[0]}{member.lastName?.[0]}
                                             </div>
                                             <div className="ml-4">
@@ -106,7 +106,7 @@ export default function ManagerReports() {
                                     key: 'activeCourses',
                                     label: 'ACTIVE',
                                     render: (member) => (
-                                        <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">
+                                        <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-success-100 text-success-800 dark:bg-success-900 dark:text-success-200">
                                             {member.activeCourses || 0}
                                         </span>
                                     )
@@ -115,7 +115,7 @@ export default function ManagerReports() {
                                     key: 'completedCourses',
                                     label: 'COMPLETED',
                                     render: (member) => (
-                                        <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                                        <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200">
                                             {member.completedCourses || 0}
                                         </span>
                                     )
@@ -127,7 +127,7 @@ export default function ManagerReports() {
                                         <div className="flex items-center gap-2">
                                             <div className="w-20 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                                                 <div
-                                                    className="bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full"
+                                                    className="bg-primary-600 h-2 rounded-full"
                                                     style={{ width: `${member.averageProgress || 0}%` }}
                                                 />
                                             </div>
@@ -141,7 +141,7 @@ export default function ManagerReports() {
                             pagination={true}
                             searchable={true}
                             emptyContent={
-                                <div className="text-center py-8 text-gray-500">
+                                <div className="text-center py-8 text-gray-600">
                                     <Icon icon="mdi:account-off-outline" className="text-4xl mx-auto mb-2 opacity-50" />
                                     <p>No team members found</p>
                                 </div>
@@ -161,10 +161,10 @@ export default function ManagerReports() {
                                 {stats.learningPaths.map((lp) => (
                                     <div
                                         key={lp.id}
-                                        className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-blue-500 dark:hover:border-blue-500 transition-colors"
+                                        className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:border-primary-500 dark:hover:border-primary-500 transition-colors"
                                     >
                                         <div className="flex items-start gap-3">
-                                            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                            <div className="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center flex-shrink-0">
                                                 <Icon icon="mdi:map-marker-path" className="text-xl text-white" />
                                             </div>
                                             <div className="flex-1 min-w-0">
@@ -175,7 +175,7 @@ export default function ManagerReports() {
                                                     {lp.description || 'No description'}
                                                 </p>
                                                 {lp.type && (
-                                                    <span className="inline-block mt-2 px-2 py-1 text-xs rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200">
+                                                    <span className="inline-block mt-2 px-2 py-1 text-xs rounded-full bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200">
                                                         {lp.type}
                                                     </span>
                                                 )}

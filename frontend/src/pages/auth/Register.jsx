@@ -59,7 +59,7 @@ export default function Register() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 p-4">
+        <div className="min-h-screen flex items-center justify-center bg-background p-4">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -71,7 +71,7 @@ export default function Register() {
                         {/* Logo and Title */}
                         <div className="text-center mb-8">
                             <div className="flex justify-center mb-4">
-                                <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center">
+                                <div className="w-16 h-16 bg-primary-600 rounded-2xl flex items-center justify-center">
                                     <Icon icon="mdi:school" className="text-4xl text-white" />
                                 </div>
                             </div>
@@ -88,10 +88,10 @@ export default function Register() {
                             <motion.div
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3"
+                                className="mb-6 p-4 bg-danger-50 dark:bg-danger-900/20 border border-danger-200 dark:border-danger-800 rounded-lg flex items-start gap-3"
                             >
-                                <Icon icon="mdi:alert-circle" className="text-xl text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
-                                <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+                                <Icon icon="mdi:alert-circle" className="text-xl text-danger-600 dark:text-danger-400 flex-shrink-0 mt-0.5" />
+                                <p className="text-sm text-danger-600 dark:text-danger-400">{error}</p>
                             </motion.div>
                         )}
 
@@ -111,7 +111,7 @@ export default function Register() {
                                             size="lg"
                                             isInvalid={!!errors.firstName}
                                             errorMessage={errors.firstName?.message}
-                                            startContent={<Icon icon="mdi:account-outline" className="text-xl text-gray-400" />}
+                                            startContent={<Icon icon="mdi:account-outline" className="text-xl text-gray-500" />}
                                             classNames={{
                                                 label: "text-sm font-medium text-gray-700 dark:text-gray-300"
                                             }}
@@ -132,7 +132,7 @@ export default function Register() {
                                             size="lg"
                                             isInvalid={!!errors.lastName}
                                             errorMessage={errors.lastName?.message}
-                                            startContent={<Icon icon="mdi:account-outline" className="text-xl text-gray-400" />}
+                                            startContent={<Icon icon="mdi:account-outline" className="text-xl text-gray-500" />}
                                             classNames={{
                                                 label: "text-sm font-medium text-gray-700 dark:text-gray-300"
                                             }}
@@ -155,7 +155,7 @@ export default function Register() {
                                         size="lg"
                                         isInvalid={!!errors.email}
                                         errorMessage={errors.email?.message}
-                                        startContent={<Icon icon="mdi:email-outline" className="text-xl text-gray-400" />}
+                                        startContent={<Icon icon="mdi:email-outline" className="text-xl text-gray-500" />}
                                         classNames={{
                                             label: "text-sm font-medium text-gray-700 dark:text-gray-300"
                                         }}
@@ -177,7 +177,7 @@ export default function Register() {
                                         size="lg"
                                         isInvalid={!!errors.phoneNumber}
                                         errorMessage={errors.phoneNumber?.message}
-                                        startContent={<Icon icon="mdi:phone-outline" className="text-xl text-gray-400" />}
+                                        startContent={<Icon icon="mdi:phone-outline" className="text-xl text-gray-500" />}
                                         classNames={{
                                             label: "text-sm font-medium text-gray-700 dark:text-gray-300"
                                         }}
@@ -200,7 +200,7 @@ export default function Register() {
                                             size="lg"
                                             isInvalid={!!errors.password}
                                             errorMessage={errors.password?.message}
-                                            startContent={<Icon icon="mdi:lock-outline" className="text-xl text-gray-400" />}
+                                            startContent={<Icon icon="mdi:lock-outline" className="text-xl text-gray-500" />}
                                             classNames={{
                                                 label: "text-sm font-medium text-gray-700 dark:text-gray-300"
                                             }}
@@ -222,7 +222,7 @@ export default function Register() {
                                             size="lg"
                                             isInvalid={!!errors.confirmPassword}
                                             errorMessage={errors.confirmPassword?.message}
-                                            startContent={<Icon icon="mdi:lock-check-outline" className="text-xl text-gray-400" />}
+                                            startContent={<Icon icon="mdi:lock-check-outline" className="text-xl text-gray-500" />}
                                             classNames={{
                                                 label: "text-sm font-medium text-gray-700 dark:text-gray-300"
                                             }}
@@ -237,7 +237,7 @@ export default function Register() {
                                 type="submit"
                                 color="primary"
                                 size="lg"
-                                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 font-semibold mt-2"
+                                className="w-full bg-primary-600 font-semibold mt-2"
                                 isLoading={isSubmitting}
                                 startContent={!isSubmitting && <Icon icon="mdi:account-plus" className="text-xl" />}
                             >
@@ -251,7 +251,7 @@ export default function Register() {
                                 Already have an account?{' '}
                                 <Link
                                     to="/login"
-                                    className="text-blue-600 dark:text-blue-400 hover:underline font-semibold"
+                                    className="text-primary-600 dark:text-primary-400 hover:underline font-semibold"
                                 >
                                     Sign in
                                 </Link>

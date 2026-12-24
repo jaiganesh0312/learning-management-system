@@ -63,29 +63,29 @@ export default function AuditorDashboard() {
                         title="Total Audit Logs"
                         value={stats.totalAuditLogs || 0}
                         icon="mdi:file-document-multiple"
-                        iconColor="text-blue-600"
-                        iconBg="bg-blue-100 dark:bg-blue-900"
+                        iconColor="text-primary-600"
+                        iconBg="bg-primary-100 dark:bg-primary-900"
                     />
                     <StatCard
                         title="Recent Activity (7d)"
                         value={stats.recentActivity || 0}
                         icon="mdi:clock-outline"
-                        iconColor="text-green-600"
-                        iconBg="bg-green-100 dark:bg-green-900"
+                        iconColor="text-success-600"
+                        iconBg="bg-success-100 dark:bg-success-900"
                     />
                     <StatCard
                         title="System Changes (30d)"
                         value={stats.systemChanges || 0}
                         icon="mdi:database-sync"
-                        iconColor="text-orange-600"
-                        iconBg="bg-orange-100 dark:bg-orange-900"
+                        iconColor="text-warning-700"
+                        iconBg="bg-warning-100 dark:bg-warning-900"
                     />
                     <StatCard
                         title="Active Reports"
                         value={availableReports.length || 0}
                         icon="mdi:file-chart"
-                        iconColor="text-purple-600"
-                        iconBg="bg-purple-100 dark:bg-purple-900"
+                        iconColor="text-primary-600"
+                        iconBg="bg-primary-100 dark:bg-primary-900"
                     />
                 </motion.div>
 
@@ -111,8 +111,8 @@ export default function AuditorDashboard() {
                             <div className="space-y-3">
                                 {recentLogs.map((log) => (
                                     <div key={log.id} className="flex items-start gap-3 p-3 rounded-lg bg-gray-50 dark:bg-gray-800">
-                                        <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center flex-shrink-0">
-                                            <Icon icon="mdi:file-document" className="text-blue-600" />
+                                        <div className="w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center flex-shrink-0">
+                                            <Icon icon="mdi:file-document" className="text-primary-600" />
                                         </div>
                                         <div className="flex-1 min-w-0">
                                             <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
@@ -121,14 +121,14 @@ export default function AuditorDashboard() {
                                             <p className="text-xs text-gray-600 dark:text-gray-400">
                                                 {log.user ? `${log.user.firstName} ${log.user.lastName}` : 'System'}
                                             </p>
-                                            <p className="text-xs text-gray-500 dark:text-gray-500">
+                                            <p className="text-xs text-gray-600 dark:text-gray-400">
                                                 {log.createdAt && format(new Date(log.createdAt), 'MMM dd, yyyy HH:mm')}
                                             </p>
                                         </div>
                                     </div>
                                 ))}
                                 {recentLogs.length === 0 && (
-                                    <p className="text-center text-gray-500 dark:text-gray-400 py-4">No recent logs</p>
+                                    <p className="text-center text-gray-600 dark:text-gray-400 py-4">No recent logs</p>
                                 )}
                             </div>
                         </CardBody>
@@ -153,18 +153,18 @@ export default function AuditorDashboard() {
                                 </div>
                                 <div className="flex justify-between items-center">
                                     <span className="text-sm text-gray-600 dark:text-gray-400">Completed</span>
-                                    <span className="text-lg font-bold text-green-600">
+                                    <span className="text-lg font-bold text-success-600">
                                         {complianceSummary.completedCompliance || 0}
                                     </span>
                                 </div>
                                 <div className="flex justify-between items-center">
                                     <span className="text-sm text-gray-600 dark:text-gray-400">Compliance Rate</span>
-                                    <span className="text-2xl font-bold text-blue-600">
+                                    <span className="text-2xl font-bold text-primary-600">
                                         {complianceSummary.complianceRate || 0}%
                                     </span>
                                 </div>
                                 <Link to="/auditor/compliance" className="block w-full">
-                                    <button className="w-full mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors">
+                                    <button className="w-full mt-4 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors">
                                         View Detailed Report
                                     </button>
                                 </Link>
@@ -181,11 +181,11 @@ export default function AuditorDashboard() {
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
                 >
                     <Link to="/auditor/logs">
-                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-blue-500 transition-all cursor-pointer h-full">
+                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-primary-500 transition-all cursor-pointer h-full">
                             <CardBody className="p-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-xl flex items-center justify-center">
-                                        <Icon icon="mdi:file-document-edit" className="text-2xl text-blue-600" />
+                                    <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                        <Icon icon="mdi:file-document-edit" className="text-2xl text-primary-600" />
                                     </div>
                                     <div>
                                         <h3 className="font-semibold text-gray-900 dark:text-white">Audit Logs</h3>
@@ -197,11 +197,11 @@ export default function AuditorDashboard() {
                     </Link>
 
                     <Link to="/auditor/compliance">
-                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-green-500 transition-all cursor-pointer h-full">
+                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-success-500 transition-all cursor-pointer h-full">
                             <CardBody className="p-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-xl flex items-center justify-center">
-                                        <Icon icon="mdi:clipboard-check" className="text-2xl text-green-600" />
+                                    <div className="w-12 h-12 bg-success-100 dark:bg-success-900 rounded-xl flex items-center justify-center">
+                                        <Icon icon="mdi:clipboard-check" className="text-2xl text-success-600" />
                                     </div>
                                     <div>
                                         <h3 className="font-semibold text-gray-900 dark:text-white">Compliance</h3>
@@ -213,11 +213,11 @@ export default function AuditorDashboard() {
                     </Link>
 
                     <Link to="/auditor/system-settings">
-                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-purple-500 transition-all cursor-pointer h-full">
+                        <Card className="border border-gray-200 dark:border-gray-800 hover:border-primary-500 transition-all cursor-pointer h-full">
                             <CardBody className="p-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center">
-                                        <Icon icon="mdi:cog" className="text-2xl text-purple-600" />
+                                    <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                        <Icon icon="mdi:cog" className="text-2xl text-primary-600" />
                                     </div>
                                     <div>
                                         <h3 className="font-semibold text-gray-900 dark:text-white">System Settings</h3>
@@ -232,7 +232,7 @@ export default function AuditorDashboard() {
                         <CardBody className="p-6">
                             <div className="flex items-center gap-4">
                                 <div className="w-12 h-12 bg-gray-200 dark:bg-gray-700 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:shield-lock" className="text-2xl text-gray-500" />
+                                    <Icon icon="mdi:shield-lock" className="text-2xl text-gray-600" />
                                 </div>
                                 <div>
                                     <h3 className="font-semibold text-gray-900 dark:text-white">Read-Only Mode</h3>

@@ -17,7 +17,7 @@ export const ListSection = ({ title, items, renderItem, children, emptyMessage =
                                 </div>
                             ))
                         ) : (
-                            <p className="text-gray-500 text-sm">{emptyMessage}</p>
+                            <p className="text-gray-600 text-sm">{emptyMessage}</p>
                         )}
                     </div>
                 )}

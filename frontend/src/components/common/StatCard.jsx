@@ -9,11 +9,10 @@ export default function StatCard({
     icon,
     trend,
     trendValue,
-    iconColor = "text-blue-600",
-    iconBg = "bg-blue-100 dark:bg-blue-900"
+    iconColor = "text-primary-600",
+    iconBg = "bg-primary-100 dark:bg-primary-900"
 }) {
     const isPositive = trend === 'up';
-    console.log("stat card value", value)
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -27,11 +26,11 @@ export default function StatCard({
                             <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
                                 {title}
                             </p>
-                            <p className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                            <p className="text-3xl font-bold tabular-nums text-gray-900 dark:text-white">
                                 {value}
                             </p>
                             {trendValue && (
-                                <div className={`flex items-center gap-1 text-sm ${isPositive ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
+                                <div className={`flex items-center gap-1 text-sm ${isPositive ? 'text-success-600 dark:text-success-400' : 'text-danger-600 dark:text-danger-400'
                                     }`}>
                                     <Icon
                                         icon={isPositive ? "mdi:trending-up" : "mdi:trending-down"}

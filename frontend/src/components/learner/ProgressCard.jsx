@@ -107,7 +107,7 @@ export default function ProgressCard({ progress }) {
 
                 {/* Average Score */}
                 {averageScore > 0 && (
-                    <div className="bg-gradient-to-r from-primary-50 to-purple-50 dark:from-primary-900/20 dark:to-purple-900/20 rounded-lg p-4">
+                    <div className="bg-primary-50 dark:bg-primary-600/20 rounded-lg p-4">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-3">
                                 <div className="bg-white dark:bg-gray-800 rounded-full p-2">

@@ -65,8 +65,8 @@ export default function ComplianceReports() {
             label: 'Compliance Rate',
             render: (row) => (
                 <div className="flex items-center gap-2">
-                    <span className={`font-bold ${row.complianceRate >= 80 ? 'text-green-600' :
-                        row.complianceRate >= 50 ? 'text-orange-600' : 'text-red-600'
+                    <span className={`font-bold ${row.complianceRate >= 80 ? 'text-success-600' :
+                        row.complianceRate >= 50 ? 'text-warning-700' : 'text-danger-600'
                         }`}>
                         {row.complianceRate}%
                     </span>

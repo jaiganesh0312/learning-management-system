@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { useAuth, ProtectedRoute } from '@/context/AuthContext';
 import { Providers } from '@/Providers';
@@ -7,92 +8,74 @@ import { ErrorBoundary } from '@/components/common';
 
 // Auth pages
 import Login from '@/pages/auth/Login';
-import Register from '@/pages/auth/Register';
-import VerifyOTP from '@/pages/auth/VerifyOTP';
-import RoleSelection from '@/pages/auth/RoleSelection';
 
-// Dashboards
-import LearnerDashboard from '@/pages/dashboards/LearnerDashboard';
-import SuperAdminDashboard from '@/pages/dashboards/SuperAdminDashboard';
-import ContentCreatorDashboard from '@/pages/dashboards/ContentCreatorDashboard';
-import ComplianceOfficerDashboard from '@/pages/dashboards/ComplianceDashboard';
-import DepartmentManagerDashboard from '@/pages/dashboards/DepartmentManagerDashboard';
-import AuditorDashboard from '@/pages/dashboards/AuditorDashboard';
-
-// Learner Pages
-import MyCourses from '@/pages/learner/MyCourses';
-import MyCertificates from '@/pages/learner/MyCertificates';
-import CertificateView from '@/pages/learner/CertificateView';
-import CoursePlayer from '@/pages/learner/CoursePlayer';
-
-// Course Pages
-import CourseList from '@/pages/courses/CourseList';
-import CourseDetail from '@/pages/courses/CourseDetail';
-
-// Learner Assessment Pages
-import TakeQuiz from '@/pages/learner/TakeQuiz';
-import SubmitAssignment from '@/pages/learner/SubmitAssignment';
-
-// Admin Pages
-import UserManagement from '@/pages/admin/UserManagement';
-import DepartmentManagement from '@/pages/admin/DepartmentManagement';
-import RoleManagementPage from '@/pages/RoleManagementPage';
-import AdminAuditLogs from '@/pages/admin/AdminAuditLogs';
-import SystemSettings from '@/pages/admin/SystemSettings';
-
-// Content Creator Pages
-import CreatorCourseList from '@/pages/creator/CreatorCourseList';
-import CreateCourse from '@/pages/creator/CreateCourse';
-import EditCourse from '@/pages/creator/EditCourse';
-import CourseDetailView from '@/pages/creator/CourseDetailView';
-import ManageCourseMaterials from '@/pages/creator/ManageCourseMaterials';
-import ManageCourseQuizzes from '@/pages/creator/ManageCourseQuizzes';
-import ManageCourseAssignments from '@/pages/creator/ManageCourseAssignments';
-import CreateCourseMaterial from '@/pages/creator/CreateCourseMaterial';
-import CreateCourseQuiz from '@/pages/creator/CreateCourseQuiz';
-import EditCourseQuiz from '@/pages/creator/EditCourseQuiz';
-import CreateQuizQuestion from '@/pages/creator/CreateQuizQuestion';
-import ViewQuizQuestions from '@/pages/creator/ViewQuizQuestions';
-import CreateCourseAssignment from '@/pages/creator/CreateCourseAssignment';
-import EditCourseAssignment from '@/pages/creator/EditCourseAssignment';
-import CreatorAnalytics from '@/pages/creator/CreatorAnalytics';
-import LearningPathManager from '@/pages/creator/LearningPathManager';
-import CreateLearningPath from '@/pages/creator/CreateLearningPath';
-import EditLearningPath from '@/pages/creator/EditLearningPath';
-import GradingDashboard from '@/pages/creator/GradingDashboard';
-
-// Compliance Officer Pages
-import ComplianceDashboard from '@/pages/compliance/ComplianceDashboard';
-import ComplianceReports from '@/pages/compliance/ComplianceReports';
-import LearningPathManager_Compliance from '@/pages/compliance/LearningPathManager';
-import ComplianceTrackingView from '@/pages/compliance/ComplianceTrackingView';
-import ReminderManager from '@/pages/compliance/ReminderManager';
-import AuditLogViewer from '@/pages/compliance/AuditLogViewer';
-import UserAccessManager from '@/pages/compliance/UserAccessManager';
-
-// Department Manager Pages
-import TeamManagement from '@/pages/manager/TeamManagement';
-import LearningPaths from '@/pages/manager/LearningPaths';
-import ManagerReports from '@/pages/manager/ManagerReports';
-
-// Auditor Pages
-import AuditorLogs from '@/pages/auditor/AuditorLogs';
-import AuditorComplianceView from '@/pages/auditor/AuditorComplianceView';
-import SystemSettingsView from '@/pages/auditor/SystemSettingsView';
-
-// Common Pages
-import ProfilePage from '@/pages/common/ProfilePage';
-import SettingsPage from '@/pages/common/SettingsPage';
-import EnquiryPage from '@/pages/common/EnquiryPage';
-import ChangePassword from '@/pages/common/ChangePassword';
-import NotFound from '@/pages/common/NotFound';
+// Each page is its own chunk, loaded when first visited
+const Register = lazy(() => import('@/pages/auth/Register'));
+const VerifyOTP = lazy(() => import('@/pages/auth/VerifyOTP'));
+const RoleSelection = lazy(() => import('@/pages/auth/RoleSelection'));
+const LearnerDashboard = lazy(() => import('@/pages/dashboards/LearnerDashboard'));
+const SuperAdminDashboard = lazy(() => import('@/pages/dashboards/SuperAdminDashboard'));
+const ContentCreatorDashboard = lazy(() => import('@/pages/dashboards/ContentCreatorDashboard'));
+const ComplianceOfficerDashboard = lazy(() => import('@/pages/dashboards/ComplianceDashboard'));
+const DepartmentManagerDashboard = lazy(() => import('@/pages/dashboards/DepartmentManagerDashboard'));
+const AuditorDashboard = lazy(() => import('@/pages/dashboards/AuditorDashboard'));
+const MyCourses = lazy(() => import('@/pages/learner/MyCourses'));
+const MyCertificates = lazy(() => import('@/pages/learner/MyCertificates'));
+const CertificateView = lazy(() => import('@/pages/learner/CertificateView'));
+const CoursePlayer = lazy(() => import('@/pages/learner/CoursePlayer'));
+const CourseList = lazy(() => import('@/pages/courses/CourseList'));
+const CourseDetail = lazy(() => import('@/pages/courses/CourseDetail'));
+const TakeQuiz = lazy(() => import('@/pages/learner/TakeQuiz'));
+const SubmitAssignment = lazy(() => import('@/pages/learner/SubmitAssignment'));
+const UserManagement = lazy(() => import('@/pages/admin/UserManagement'));
+const DepartmentManagement = lazy(() => import('@/pages/admin/DepartmentManagement'));
+const RoleManagementPage = lazy(() => import('@/pages/RoleManagementPage'));
+const AdminAuditLogs = lazy(() => import('@/pages/admin/AdminAuditLogs'));
+const SystemSettings = lazy(() => import('@/pages/admin/SystemSettings'));
+const CreatorCourseList = lazy(() => import('@/pages/creator/CreatorCourseList'));
+const CreateCourse = lazy(() => import('@/pages/creator/CreateCourse'));
+const EditCourse = lazy(() => import('@/pages/creator/EditCourse'));
+const CourseDetailView = lazy(() => import('@/pages/creator/CourseDetailView'));
+const ManageCourseMaterials = lazy(() => import('@/pages/creator/ManageCourseMaterials'));
+const ManageCourseQuizzes = lazy(() => import('@/pages/creator/ManageCourseQuizzes'));
+const ManageCourseAssignments = lazy(() => import('@/pages/creator/ManageCourseAssignments'));
+const CreateCourseMaterial = lazy(() => import('@/pages/creator/CreateCourseMaterial'));
+const CreateCourseQuiz = lazy(() => import('@/pages/creator/CreateCourseQuiz'));
+const EditCourseQuiz = lazy(() => import('@/pages/creator/EditCourseQuiz'));
+const CreateQuizQuestion = lazy(() => import('@/pages/creator/CreateQuizQuestion'));
+const ViewQuizQuestions = lazy(() => import('@/pages/creator/ViewQuizQuestions'));
+const CreateCourseAssignment = lazy(() => import('@/pages/creator/CreateCourseAssignment'));
+const EditCourseAssignment = lazy(() => import('@/pages/creator/EditCourseAssignment'));
+const CreatorAnalytics = lazy(() => import('@/pages/creator/CreatorAnalytics'));
+const LearningPathManager = lazy(() => import('@/pages/creator/LearningPathManager'));
+const CreateLearningPath = lazy(() => import('@/pages/creator/CreateLearningPath'));
+const EditLearningPath = lazy(() => import('@/pages/creator/EditLearningPath'));
+const GradingDashboard = lazy(() => import('@/pages/creator/GradingDashboard'));
+const ComplianceDashboard = lazy(() => import('@/pages/compliance/ComplianceDashboard'));
+const ComplianceReports = lazy(() => import('@/pages/compliance/ComplianceReports'));
+const LearningPathManager_Compliance = lazy(() => import('@/pages/compliance/LearningPathManager'));
+const ComplianceTrackingView = lazy(() => import('@/pages/compliance/ComplianceTrackingView'));
+const ReminderManager = lazy(() => import('@/pages/compliance/ReminderManager'));
+const AuditLogViewer = lazy(() => import('@/pages/compliance/AuditLogViewer'));
+const UserAccessManager = lazy(() => import('@/pages/compliance/UserAccessManager'));
+const TeamManagement = lazy(() => import('@/pages/manager/TeamManagement'));
+const LearningPaths = lazy(() => import('@/pages/manager/LearningPaths'));
+const ManagerReports = lazy(() => import('@/pages/manager/ManagerReports'));
+const AuditorLogs = lazy(() => import('@/pages/auditor/AuditorLogs'));
+const AuditorComplianceView = lazy(() => import('@/pages/auditor/AuditorComplianceView'));
+const SystemSettingsView = lazy(() => import('@/pages/auditor/SystemSettingsView'));
+const ProfilePage = lazy(() => import('@/pages/common/ProfilePage'));
+const SettingsPage = lazy(() => import('@/pages/common/SettingsPage'));
+const EnquiryPage = lazy(() => import('@/pages/common/EnquiryPage'));
+const ChangePassword = lazy(() => import('@/pages/common/ChangePassword'));
+const NotFound = lazy(() => import('@/pages/common/NotFound'));
 
 function App() {
   return (
     <Providers>
       <ErrorBoundary>
         <Routes>
-          <Route element={<MainLayout> <Outlet /></MainLayout>} >
+          <Route element={<MainLayout><Suspense fallback={<LoadingSpinner />}><Outlet /></Suspense></MainLayout>} >
             {/* Public Routes */}
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
@@ -260,5 +243,4 @@ function DashboardRouter() {
 }
 
 export default App;
-
 

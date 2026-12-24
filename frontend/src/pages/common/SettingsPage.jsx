@@ -1,3 +1,4 @@
+import { useTheme } from '@/context/ThemeContext';
 import React, { useState } from 'react';
 import { Card, CardBody, Switch, Select, SelectItem } from "@heroui/react";
 import { Icon } from "@iconify/react";
@@ -5,8 +6,8 @@ import { motion } from 'framer-motion';
 import { PageHeader } from '@/components/common';
 
 export default function SettingsPage() {
+    const { isDark, setDark } = useTheme();
     const [settings, setSettings] = useState({
-        darkMode: false,
         emailNotifications: true,
         pushNotifications: false,
         language: 'en'
@@ -37,8 +38,9 @@ export default function SettingsPage() {
                                     <p className="text-sm text-gray-600 dark:text-gray-400">Use dark theme</p>
                                 </div>
                                 <Switch
-                                    isSelected={settings.darkMode}
-                                    onValueChange={(value) => setSettings({ ...settings, darkMode: value })}
+                                    isSelected={isDark}
+                                    aria-label="Dark mode"
+                                    onValueChange={setDark}
                                 />
                             </div>
                         </CardBody>

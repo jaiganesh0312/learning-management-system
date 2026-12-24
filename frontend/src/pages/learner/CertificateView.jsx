@@ -1,3 +1,4 @@
+import formatDuration from '@/utils/formatDuration';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Card, CardBody, Button, Chip, addToast } from "@heroui/react";
@@ -113,13 +114,13 @@ export default function CertificateView() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                 >
-                    <Card className="border-2 border-yellow-500 dark:border-yellow-600 mb-6">
+                    <Card className="border-2 border-warning-500 dark:border-warning-600 mb-6">
                         <CardBody className="p-12">
                             {/* Certificate Design */}
                             <div className="text-center space-y-6">
                                 {/* Header */}
-                                <div className="border-b-4 border-yellow-500 pb-6">
-                                    <Icon icon="mdi:certificate" className="text-8xl text-yellow-600 mb-4 mx-auto" />
+                                <div className="border-b-4 border-warning-500 pb-6">
+                                    <Icon icon="mdi:certificate" className="text-8xl text-warning-700 mb-4 mx-auto" />
                                     <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
                                         Certificate of Completion
                                     </h1>
@@ -190,8 +191,8 @@ export default function CertificateView() {
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="flex items-start gap-3">
-                                <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center flex-shrink-0">
-                                    <Icon icon="mdi:book-open-page-variant" className="text-xl text-blue-600" />
+                                <div className="w-10 h-10 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <Icon icon="mdi:book-open-page-variant" className="text-xl text-primary-600" />
                                 </div>
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400">Course</p>
@@ -202,8 +203,8 @@ export default function CertificateView() {
                             </div>
 
                             <div className="flex items-start gap-3">
-                                <div className="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center flex-shrink-0">
-                                    <Icon icon="mdi:calendar-check" className="text-xl text-green-600" />
+                                <div className="w-10 h-10 bg-success-100 dark:bg-success-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <Icon icon="mdi:calendar-check" className="text-xl text-success-600" />
                                 </div>
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400">Completed On</p>
@@ -215,8 +216,8 @@ export default function CertificateView() {
 
                             {certificate.course?.category && (
                                 <div className="flex items-start gap-3">
-                                    <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center flex-shrink-0">
-                                        <Icon icon="mdi:tag" className="text-xl text-purple-600" />
+                                    <div className="w-10 h-10 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <Icon icon="mdi:tag" className="text-xl text-primary-600" />
                                     </div>
                                     <div>
                                         <p className="text-sm text-gray-600 dark:text-gray-400">Category</p>
@@ -229,13 +230,13 @@ export default function CertificateView() {
 
                             {certificate.course?.duration && (
                                 <div className="flex items-start gap-3">
-                                    <div className="w-10 h-10 bg-orange-100 dark:bg-orange-900 rounded-lg flex items-center justify-center flex-shrink-0">
-                                        <Icon icon="mdi:clock-outline" className="text-xl text-orange-600" />
+                                    <div className="w-10 h-10 bg-warning-100 dark:bg-warning-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <Icon icon="mdi:clock-outline" className="text-xl text-warning-700" />
                                     </div>
                                     <div>
                                         <p className="text-sm text-gray-600 dark:text-gray-400">Duration</p>
                                         <p className="font-semibold text-gray-900 dark:text-white">
-                                            {certificate.course.duration} hours
+                                            {formatDuration(certificate.course.duration)}
                                         </p>
                                     </div>
                                 </div>

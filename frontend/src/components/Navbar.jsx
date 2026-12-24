@@ -13,6 +13,7 @@ import {
   Avatar,
 } from "@heroui/react";
 import { useState } from 'react';
+import { useTheme } from '@/context/ThemeContext';
 import { Icon } from "@iconify/react";
 import NavigationDrawer from '@/components/NavigationDrawer';
 
@@ -20,6 +21,7 @@ export default function Navbar() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const { user, activeRole, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
+  const { isDark, setDark } = useTheme();
 
   const handleLogout = () => {
     logout();
@@ -51,12 +53,12 @@ export default function Navbar() {
           {/* Logo */}
           <NavbarBrand>
             <Link to={isAuthenticated ? '/dashboard' : '/'} className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center">
                 <Icon icon="mdi:school" className="text-2xl text-white" />
               </div>
               <div className="flex flex-col">
                 <span className="text-lg font-bold text-gray-900 dark:text-white">LMS</span>
-                <span className="text-xs text-gray-500 dark:text-gray-400 hidden md:block">
+                <span className="text-xs text-gray-600 dark:text-gray-400 hidden md:block">
                   Learning Management System
                 </span>
               </div>
@@ -65,6 +67,12 @@ export default function Navbar() {
         </NavbarContent>
 
         <NavbarContent justify="end" className="gap-4">
+          <NavbarItem>
+            <Button isIconOnly variant="light" onPress={() => setDark(!isDark)}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
+              <Icon icon={isDark ? "mdi:weather-sunny" : "mdi:weather-night"} className="text-xl" />
+            </Button>
+          </NavbarItem>
           {isAuthenticated ? (
             <>
               {/* User Profile Dropdown */}
@@ -75,7 +83,7 @@ export default function Navbar() {
                       <p className="text-sm font-semibold text-gray-900 dark:text-white">
                         {user?.firstName} {user?.lastName}
                       </p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">
+                      <p className="text-xs text-gray-600 dark:text-gray-400 capitalize">
                         {activeRole?.displayName || 'User'}
                       </p>
                     </div>
@@ -145,7 +153,7 @@ export default function Navbar() {
                   variant="solid"
                   size="md"
                   startContent={<Icon icon="mdi:login" />}
-                  className="bg-gradient-to-r from-blue-600 to-purple-600"
+                  className="bg-primary-600"
                 >
                   Login
                 </Button>

@@ -54,12 +54,12 @@ export default function RoleManagementPage() {
 
     const getRoleColor = (roleName) => {
         const colors = {
-            learner: { bg: 'bg-green-100 dark:bg-green-900', text: 'text-green-600 dark:text-green-400', border: 'border-green-300 dark:border-green-700' },
-            super_admin: { bg: 'bg-purple-100 dark:bg-purple-900', text: 'text-purple-600 dark:text-purple-400', border: 'border-purple-300 dark:border-purple-700' },
-            content_creator: { bg: 'bg-blue-100 dark:bg-blue-900', text: 'text-blue-600 dark:text-blue-400', border: 'border-blue-300 dark:border-blue-700' },
-            compliance_officer: { bg: 'bg-orange-100 dark:bg-orange-900', text: 'text-orange-600 dark:text-orange-400', border: 'border-orange-300 dark:border-orange-700' },
-            department_manager: { bg: 'bg-indigo-100 dark:bg-indigo-900', text: 'text-indigo-600 dark:text-indigo-400', border: 'border-indigo-300 dark:border-indigo-700' },
-            auditor: { bg: 'bg-yellow-100 dark:bg-yellow-900', text: 'text-yellow-600 dark:text-yellow-400', border: 'border-yellow-300 dark:border-yellow-700' },
+            learner: { bg: 'bg-success-100 dark:bg-success-900', text: 'text-success-600 dark:text-success-400', border: 'border-success-300 dark:border-success-700' },
+            super_admin: { bg: 'bg-primary-100 dark:bg-primary-900', text: 'text-primary-600 dark:text-primary-400', border: 'border-primary-300 dark:border-primary-700' },
+            content_creator: { bg: 'bg-primary-100 dark:bg-primary-900', text: 'text-primary-600 dark:text-primary-400', border: 'border-primary-300 dark:border-primary-700' },
+            compliance_officer: { bg: 'bg-warning-100 dark:bg-warning-900', text: 'text-warning-700 dark:text-warning-400', border: 'border-warning-300 dark:border-warning-700' },
+            department_manager: { bg: 'bg-primary-100 dark:bg-primary-900', text: 'text-primary-600 dark:text-primary-400', border: 'border-primary-300 dark:border-primary-700' },
+            auditor: { bg: 'bg-warning-100 dark:bg-warning-900', text: 'text-warning-700 dark:text-warning-400', border: 'border-warning-300 dark:border-warning-700' },
         };
         return colors[roleName] || { bg: 'bg-gray-100 dark:bg-gray-800', text: 'text-gray-600 dark:text-gray-400', border: 'border-gray-300 dark:border-gray-700' };
     };
@@ -124,11 +124,11 @@ export default function RoleManagementPage() {
                     <motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg flex items-start gap-3"
+                        className="mb-6 p-4 bg-danger-50 dark:bg-danger-900/20 border border-danger-200 dark:border-danger-800 rounded-lg flex items-start gap-3"
                     >
-                        <Icon icon="mdi:alert-circle" className="text-xl text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+                        <Icon icon="mdi:alert-circle" className="text-xl text-danger-600 dark:text-danger-400 flex-shrink-0 mt-0.5" />
                         <div className="flex-1">
-                            <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+                            <p className="text-sm text-danger-600 dark:text-danger-400">{error}</p>
                         </div>
                         <Button
                             isIconOnly
@@ -136,7 +136,7 @@ export default function RoleManagementPage() {
                             size="sm"
                             onPress={() => setError(null)}
                         >
-                            <Icon icon="mdi:close" className="text-red-600 dark:text-red-400" />
+                            <Icon icon="mdi:close" className="text-danger-600 dark:text-danger-400" />
                         </Button>
                     </motion.div>
                 )}
@@ -151,7 +151,7 @@ export default function RoleManagementPage() {
                         Current Active Role
                     </h2>
                     {activeRole && (
-                        <Card className="border-2 border-blue-500 dark:border-blue-500">
+                        <Card className="border-2 border-primary-500 dark:border-primary-500">
                             <CardBody className="p-6">
                                 <div className="flex items-center gap-4">
                                     <div className={`w-16 h-16 rounded-2xl ${getRoleColor(activeRole.name).bg} flex items-center justify-center`}>
@@ -193,7 +193,7 @@ export default function RoleManagementPage() {
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: index * 0.1 }}
                                 >
-                                    <Card className={`border-2 ${isActive ? 'border-blue-500' : 'border-gray-200 dark:border-gray-800'}`}>
+                                    <Card className={`border-2 ${isActive ? 'border-primary-500' : 'border-gray-200 dark:border-gray-800'}`}>
                                         <CardHeader className="flex flex-col gap-3 p-6">
                                             <div className="flex items-start justify-between w-full">
                                                 <div className="flex items-center gap-4 flex-1">
@@ -268,7 +268,7 @@ export default function RoleManagementPage() {
                                                                 >
                                                                     <Icon
                                                                         icon="mdi:check-circle"
-                                                                        className="text-green-600 dark:text-green-400"
+                                                                        className="text-success-600 dark:text-success-400"
                                                                     />
                                                                     <span className="text-sm text-gray-700 dark:text-gray-300 capitalize">
                                                                         {permission.replace(/_/g, ' ')}
@@ -277,7 +277,7 @@ export default function RoleManagementPage() {
                                                             ))}
                                                         </div>
                                                     ) : (
-                                                        <p className="text-sm text-gray-500 dark:text-gray-400 italic">
+                                                        <p className="text-sm text-gray-600 dark:text-gray-400 italic">
                                                             No specific permissions defined for this role
                                                         </p>
                                                     )}
@@ -297,15 +297,15 @@ export default function RoleManagementPage() {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.5 }}
                 >
-                    <Card className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800">
+                    <Card className="bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800">
                         <CardBody className="p-6">
                             <div className="flex items-start gap-3">
-                                <Icon icon="mdi:information" className="text-2xl text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+                                <Icon icon="mdi:information" className="text-2xl text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
                                 <div>
-                                    <h4 className="font-semibold text-blue-900 dark:text-blue-100 mb-1">
+                                    <h4 className="font-semibold text-primary-900 dark:text-primary-100 mb-1">
                                         About Role Switching
                                     </h4>
-                                    <p className="text-sm text-blue-700 dark:text-blue-300">
+                                    <p className="text-sm text-primary-700 dark:text-primary-300">
                                         Switching roles will change your dashboard and available features. Your progress and data remain safe across all roles.
                                     </p>
                                 </div>

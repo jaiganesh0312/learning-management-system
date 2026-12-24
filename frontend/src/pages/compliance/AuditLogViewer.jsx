@@ -97,7 +97,7 @@ export default function AuditLogViewer() {
                     <p className="font-medium text-sm">
                         {log.user ? `${log.user.firstName} ${log.user.lastName}` : 'Unknown'}
                     </p>
-                    <p className="text-xs text-gray-500">{log.user?.email || 'N/A'}</p>
+                    <p className="text-xs text-gray-600">{log.user?.email || 'N/A'}</p>
                 </div>
             ),
         },
@@ -116,7 +116,7 @@ export default function AuditLogViewer() {
             render: (log) => (
                 <div>
                     <p className="font-medium text-sm">{log.resource}</p>
-                    {log.resourceId && <p className="text-xs text-gray-500">ID: {log.resourceId}</p>}
+                    {log.resourceId && <p className="text-xs text-gray-600">ID: {log.resourceId}</p>}
                 </div>
             ),
         },

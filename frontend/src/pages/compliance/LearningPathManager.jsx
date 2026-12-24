@@ -216,7 +216,7 @@ export default function LearningPathManager() {
             render: (path) => (
                 <div>
                     <p className="font-medium">{path.name}</p>
-                    <p className="text-sm text-gray-500">{path.description}</p>
+                    <p className="text-sm text-gray-600">{path.description}</p>
                 </div>
             ),
         },

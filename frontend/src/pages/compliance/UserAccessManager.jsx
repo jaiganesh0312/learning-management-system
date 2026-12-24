@@ -71,7 +71,7 @@ export default function UserAccessManager() {
                     <p className="font-medium">
                         {user.firstName} {user.lastName}
                     </p>
-                    <p className="text-sm text-gray-500">{user.email}</p>
+                    <p className="text-sm text-gray-600">{user.email}</p>
                 </div>
             ),
         },
@@ -79,7 +79,7 @@ export default function UserAccessManager() {
             key: 'department',
             label: 'DEPARTMENT',
             render: (user) => (
-                <span>{user.department?.name || <span className="text-gray-400">No Department</span>}</span>
+                <span>{user.department?.name || <span className="text-gray-500">No Department</span>}</span>
             ),
         },
         {

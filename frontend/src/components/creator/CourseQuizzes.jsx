@@ -66,7 +66,7 @@ export default function CourseQuizzes({ courseId, quizzes = [], onUpdate }) {
                         icon: "mdi:plus",
                         onClick: () => navigate(`/creator/courses/${courseId}/quizzes/create`),
                         color: "secondary",
-                        className: "bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-shadow"
+                        className: "bg-primary-600 text-white shadow-lg transition-shadow"
                     }
                 ]}
             />
@@ -86,17 +86,17 @@ export default function CourseQuizzes({ courseId, quizzes = [], onUpdate }) {
                     quizzes.map((quiz, index) => (
                         <motion.div key={quiz.id} variants={itemVariants}>
                             <Card className="border border-gray-200/60 dark:border-gray-800 shadow-md hover:shadow-lg transition-all duration-300 group overflow-hidden">
-                                <div className="h-1 bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                <div className="h-1 bg-primary-600 opacity-0 group-hover:opacity-100 transition-opacity" />
                                 <CardBody className="p-5">
                                     <div className="flex justify-between items-start">
                                         <div className="space-y-2 flex-1">
                                             <h4 className="text-lg font-semibold text-gray-900 dark:text-white">{quiz.title}</h4>
-                                            <p className="text-sm text-gray-500 line-clamp-2">{quiz.description}</p>
+                                            <p className="text-sm text-gray-600 line-clamp-2">{quiz.description}</p>
                                             <div className="flex items-center gap-3 mt-3">
                                                 <Chip
                                                     size="sm"
                                                     variant="flat"
-                                                    className="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300"
+                                                    className="bg-success-100 text-success-700 dark:bg-success-900/30 dark:text-success-300"
                                                     startContent={<Icon icon="mdi:check-circle-outline" className="text-xs" />}
                                                 >
                                                     Pass: {quiz.passingScore}%
@@ -105,7 +105,7 @@ export default function CourseQuizzes({ courseId, quizzes = [], onUpdate }) {
                                                     <Chip
                                                         size="sm"
                                                         variant="flat"
-                                                        className="bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300"
+                                                        className="bg-warning-100 text-warning-700 dark:bg-warning-900/30 dark:text-warning-300"
                                                         startContent={<Icon icon="mdi:timer-outline" className="text-xs" />}
                                                     >
                                                         {quiz.timeLimit} min
@@ -114,7 +114,7 @@ export default function CourseQuizzes({ courseId, quizzes = [], onUpdate }) {
                                                 <Chip
                                                     size="sm"
                                                     variant="flat"
-                                                    className="bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300"
+                                                    className="bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300"
                                                     startContent={<Icon icon="mdi:help-circle-outline" className="text-xs" />}
                                                 >
                                                     {quiz.questionCount || 0} Questions
@@ -127,7 +127,7 @@ export default function CourseQuizzes({ courseId, quizzes = [], onUpdate }) {
                                                     isIconOnly
                                                     size="sm"
                                                     variant="light"
-                                                    className="text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+                                                    className="text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20"
                                                     onPress={() => navigate(`/creator/courses/${courseId}/quizzes/${quiz.id}/questions`)}
                                                     aria-label="Manage Questions"
                                                 >
@@ -139,7 +139,7 @@ export default function CourseQuizzes({ courseId, quizzes = [], onUpdate }) {
                                                     isIconOnly
                                                     size="sm"
                                                     variant="light"
-                                                    className="text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-900/20"
+                                                    className="text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20"
                                                     onPress={() => navigate(`/creator/courses/${courseId}/quizzes/${quiz.id}/edit`)}
                                                     aria-label="Edit Quiz"
                                                 >
@@ -151,7 +151,7 @@ export default function CourseQuizzes({ courseId, quizzes = [], onUpdate }) {
                                                     isIconOnly
                                                     size="sm"
                                                     variant="light"
-                                                    className="text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20"
+                                                    className="text-danger-600 hover:bg-danger-50 dark:hover:bg-danger-900/20"
                                                     onPress={() => handleDeleteQuiz(quiz.id)}
                                                     aria-label="Delete Quiz"
                                                 >

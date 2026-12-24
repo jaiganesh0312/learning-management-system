@@ -93,7 +93,7 @@ export default function GradingDashboard() {
                     {sub.user?.avatarUrl && <img src={sub.user.avatarUrl} alt="" className="w-8 h-8 rounded-full" />}
                     <div>
                         <p className="font-semibold">{sub.user?.firstName} {sub.user?.lastName}</p>
-                        <p className="text-tiny text-gray-500">{sub.user?.email}</p>
+                        <p className="text-tiny text-gray-600">{sub.user?.email}</p>
                     </div>
                 </div>
             )
@@ -176,7 +176,7 @@ export default function GradingDashboard() {
                             pagination={false}
                             searchable={false}
                             emptyContent={
-                                <div className="text-center py-12 text-gray-500">
+                                <div className="text-center py-12 text-gray-600">
                                     <Icon icon="mdi:clipboard-check-outline" className="text-6xl mx-auto mb-4 opacity-50" />
                                     <p className="text-xl font-semibold">No Submissions Found</p>
                                     <p>Try adjusting your filters or search.</p>

@@ -106,18 +106,18 @@ export default function RoleSelection() {
 
     const getRoleColor = (roleName) => {
         const colors = {
-            learner: 'from-green-500 to-emerald-600',
-            super_admin: 'from-purple-500 to-pink-600',
-            content_creator: 'from-blue-500 to-cyan-600',
-            compliance_officer: 'from-orange-500 to-red-600',
-            department_manager: 'from-indigo-500 to-blue-600',
-            auditor: 'from-yellow-500 to-amber-600',
+            learner: 'bg-primary-600',
+            super_admin: 'bg-primary-600',
+            content_creator: 'bg-primary-600',
+            compliance_officer: 'bg-primary-600',
+            department_manager: 'bg-primary-600',
+            auditor: 'bg-primary-600',
         };
-        return colors[roleName] || 'from-gray-500 to-gray-600';
+        return colors[roleName] || 'bg-gray-500';
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 p-4">
+        <div className="min-h-screen flex items-center justify-center bg-background p-4">
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -129,7 +129,7 @@ export default function RoleSelection() {
                         {/* Header */}
                         <div className="text-center mb-8">
                             <div className="flex justify-center mb-4">
-                                <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center">
+                                <div className="w-16 h-16 bg-primary-600 rounded-2xl flex items-center justify-center">
                                     <Icon icon="mdi:account-switch" className="text-4xl text-white" />
                                 </div>
                             </div>
@@ -142,8 +142,8 @@ export default function RoleSelection() {
                         </div>
 
                         {error && (
-                            <div className="col-span-full mb-4 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-                                <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+                            <div className="col-span-full mb-4 p-4 bg-danger-50 dark:bg-danger-900/20 border border-danger-200 dark:border-danger-800 rounded-lg">
+                                <p className="text-sm text-danger-600 dark:text-danger-400">{error}</p>
                             </div>
                         )}
 
@@ -157,20 +157,20 @@ export default function RoleSelection() {
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
                                     className={`relative p-6 rounded-xl border-2 transition-all ${selectedRole === role.id
-                                        ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20'
+                                        ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20'
                                         : 'border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700'
                                         } ${isLoading ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                                 >
                                     {role.id === activeRole?.id && (
                                         <div className="absolute top-3 right-3">
-                                            <div className="px-2 py-1 bg-green-100 dark:bg-green-900/30 border border-green-300 dark:border-green-700 rounded text-xs font-semibold text-green-700 dark:text-green-400">
+                                            <div className="px-2 py-1 bg-success-100 dark:bg-success-900/30 border border-success-300 dark:border-success-700 rounded text-xs font-semibold text-success-700 dark:text-success-400">
                                                 Current
                                             </div>
                                         </div>
                                     )}
 
                                     <div className="flex flex-col items-center text-center">
-                                        <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${getRoleColor(role.name)} flex items-center justify-center mb-4`}>
+                                        <div className={`w-16 h-16 rounded-2xl ${getRoleColor(role.name)} flex items-center justify-center mb-4`}>
                                             <Icon icon={getRoleIcon(role.name)} className="text-3xl text-white" />
                                         </div>
                                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 capitalize">
@@ -183,7 +183,7 @@ export default function RoleSelection() {
 
                                     {selectedRole === role.id && isLoading && (
                                         <div className="absolute inset-0 flex items-center justify-center bg-white/80 dark:bg-gray-900/80 rounded-xl">
-                                            <Icon icon="mdi:loading" className="text-3xl text-blue-600 animate-spin" />
+                                            <Icon icon="mdi:loading" className="text-3xl text-primary-600 animate-spin" />
                                         </div>
                                     )}
                                 </motion.button>

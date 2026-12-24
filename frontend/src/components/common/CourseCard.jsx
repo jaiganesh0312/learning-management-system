@@ -1,3 +1,5 @@
+import CourseImage from '@/components/common/CourseImage';
+import formatDuration from '@/utils/formatDuration';
 import React from 'react';
 import { Card, CardBody, CardFooter, Image, Button, Chip, Progress } from "@heroui/react";
 import { Icon } from "@iconify/react";
@@ -15,17 +17,12 @@ export default function CourseCard({ course, showProgress = false, enrollmentPro
         <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.2 }}
         >
             <Card className="border border-gray-200 dark:border-gray-800 h-full">
                 <CardBody className="p-0">
                     <div className="relative">
-                        <img
-                            src={`${import.meta.env.VITE_API_URL}${course.thumbnail}`}
-                            alt={course.title}
-                            className="w-full h-48"
-                        />
+                        <CourseImage course={course} className="w-full aspect-video" />
                         <div className="absolute top-3 right-3">
                             <Chip
                                 color={levelColors[course.level] || 'default'}
@@ -49,14 +46,14 @@ export default function CourseCard({ course, showProgress = false, enrollmentPro
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2">
                             {course.title}
                         </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+                        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 empty:hidden">
                             {course.description}
                         </p>
 
                         <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400 mb-4">
                             <div className="flex items-center gap-1">
                                 <Icon icon="mdi:clock-outline" className="text-lg" />
-                                <span>{course.duration || 'N/A'}</span>
+                                <span>{formatDuration(course.duration)}</span>
                             </div>
                             {course.category && (
                                 <div className="flex items-center gap-1">
@@ -70,13 +67,13 @@ export default function CourseCard({ course, showProgress = false, enrollmentPro
                             <div className="mb-4">
                                 <div className="flex items-center justify-between mb-2">
                                     <span className="text-sm text-gray-600 dark:text-gray-400">Progress</span>
-                                    <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
+                                    <span className="text-sm font-semibold text-primary-600 dark:text-primary-400">
                                         {Math.round(enrollmentProgress)}%
                                     </span>
                                 </div>
                                 <Progress
                                     value={enrollmentProgress}
-                                    color="primary"
+                                    color="warning"
                                     size="sm"
                                     className="max-w-full"
                                 />

@@ -239,7 +239,7 @@ export default function CreateCourseAssignment() {
                                                     variant="bordered"
                                                     labelPlacement="outside"
                                                     description="Leave empty for no limit"
-                                                    endContent={<span className="text-gray-400 text-sm">MB</span>}
+                                                    endContent={<span className="text-gray-500 text-sm">MB</span>}
                                                     isInvalid={!!errors.maxFileSize}
                                                     errorMessage={errors.maxFileSize?.message}
                                                     classNames={{
@@ -260,7 +260,7 @@ export default function CreateCourseAssignment() {
                                                     variant="bordered"
                                                     labelPlacement="outside"
                                                     description="Comma-separated file extensions"
-                                                    startContent={<Icon icon="mdi:file-check" className="text-gray-400" />}
+                                                    startContent={<Icon icon="mdi:file-check" className="text-gray-500" />}
                                                     isInvalid={!!errors.allowedFileTypes}
                                                     errorMessage={errors.allowedFileTypes?.message}
                                                     classNames={{

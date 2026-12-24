@@ -58,11 +58,11 @@ function SortableQuestionCard({ question, index, onDelete }) {
                             }}
                             aria-label="Drag to reorder"
                         >
-                            <Icon icon="mdi:drag-vertical" className="text-gray-400 text-xl" />
+                            <Icon icon="mdi:drag-vertical" className="text-gray-500 text-xl" />
                         </button>
                         <div className="flex-1">
                             <p className="font-medium text-gray-900 dark:text-white">
-                                <span className="text-gray-400 mr-2">{index + 1}.</span>
+                                <span className="text-gray-500 mr-2">{index + 1}.</span>
                                 {question.questionText}
                             </p>
                             <div className="flex items-center gap-2 mt-2">

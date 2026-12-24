@@ -133,8 +133,8 @@ export default function UserManagement() {
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Total Users</p>
                                     <p className="text-3xl font-bold text-gray-900 dark:text-white">{users.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:account-group" className="text-2xl text-blue-600" />
+                                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:account-group" className="text-2xl text-primary-600" />
                                 </div>
                             </div>
                         </CardBody>
@@ -145,10 +145,10 @@ export default function UserManagement() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Verified Users</p>
-                                    <p className="text-3xl font-bold text-green-600">{users.filter(u => u.isEmailVerified).length}</p>
+                                    <p className="text-3xl font-bold text-success-600">{users.filter(u => u.isEmailVerified).length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:account-check" className="text-2xl text-green-600" />
+                                <div className="w-12 h-12 bg-success-100 dark:bg-success-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:account-check" className="text-2xl text-success-600" />
                                 </div>
                             </div>
                         </CardBody>
@@ -161,10 +161,10 @@ export default function UserManagement() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Roles</p>
-                                    <p className="text-3xl font-bold text-purple-600">{roles.length}</p>
+                                    <p className="text-3xl font-bold text-primary-600">{roles.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:shield-account" className="text-2xl text-purple-600" />
+                                <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:shield-account" className="text-2xl text-primary-600" />
                                 </div>
                             </div>
                         </CardBody>
@@ -175,10 +175,10 @@ export default function UserManagement() {
                             <div className="flex items-center justify-between">
                                 <div>
                                     <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">Departments</p>
-                                    <p className="text-3xl font-bold text-orange-600">{departments.length}</p>
+                                    <p className="text-3xl font-bold text-warning-700">{departments.length}</p>
                                 </div>
-                                <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-xl flex items-center justify-center">
-                                    <Icon icon="mdi:office-building" className="text-2xl text-orange-600" />
+                                <div className="w-12 h-12 bg-warning-100 dark:bg-warning-900 rounded-xl flex items-center justify-center">
+                                    <Icon icon="mdi:office-building" className="text-2xl text-warning-700" />
                                 </div>
                             </div>
                         </CardBody>

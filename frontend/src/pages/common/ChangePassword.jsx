@@ -85,7 +85,7 @@ export default function ChangePassword() {
                                         labelPlacement="outside"
                                         isInvalid={!!errors.currentPassword}
                                         errorMessage={errors.currentPassword?.message}
-                                        startContent={<Icon icon="mdi:lock-outline" className="text-xl text-gray-400" />}
+                                        startContent={<Icon icon="mdi:lock-outline" className="text-xl text-gray-500" />}
                                         endContent={
                                             <button
                                                 className="focus:outline-none"
@@ -94,7 +94,7 @@ export default function ChangePassword() {
                                             >
                                                 <Icon
                                                     icon={showCurrentPassword ? "mdi:eye-off" : "mdi:eye"}
-                                                    className="text-2xl text-gray-400 cursor-pointer"
+                                                    className="text-2xl text-gray-500 cursor-pointer"
                                                 />
                                             </button>
                                         }
@@ -120,7 +120,7 @@ export default function ChangePassword() {
                                             labelPlacement="outside"
                                             isInvalid={!!errors.newPassword}
                                             errorMessage={errors.newPassword?.message}
-                                            startContent={<Icon icon="mdi:lock-outline" className="text-xl text-gray-400" />}
+                                            startContent={<Icon icon="mdi:lock-outline" className="text-xl text-gray-500" />}
                                             endContent={
                                                 <button
                                                     className="focus:outline-none"
@@ -129,7 +129,7 @@ export default function ChangePassword() {
                                                 >
                                                     <Icon
                                                         icon={showNewPassword ? "mdi:eye-off" : "mdi:eye"}
-                                                        className="text-2xl text-gray-400 cursor-pointer"
+                                                        className="text-2xl text-gray-500 cursor-pointer"
                                                     />
                                                 </button>
                                             }
@@ -164,7 +164,7 @@ export default function ChangePassword() {
                                             labelPlacement="outside"
                                             isInvalid={!!errors.confirmPassword}
                                             errorMessage={errors.confirmPassword?.message}
-                                            startContent={<Icon icon="mdi:lock-check-outline" className="text-xl text-gray-400" />}
+                                            startContent={<Icon icon="mdi:lock-check-outline" className="text-xl text-gray-500" />}
                                             endContent={
                                                 <button
                                                     className="focus:outline-none"
@@ -173,7 +173,7 @@ export default function ChangePassword() {
                                                 >
                                                     <Icon
                                                         icon={showConfirmPassword ? "mdi:eye-off" : "mdi:eye"}
-                                                        className="text-2xl text-gray-400 cursor-pointer"
+                                                        className="text-2xl text-gray-500 cursor-pointer"
                                                     />
                                                 </button>
                                             }
@@ -187,10 +187,10 @@ export default function ChangePassword() {
 
 
                             {/* Password Requirements Info */}
-                            <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                            <div className="bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg p-4">
                                 <div className="flex gap-3">
-                                    <Icon icon="mdi:information-outline" className="text-xl text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                                    <div className="text-sm text-blue-600 dark:text-blue-400">
+                                    <Icon icon="mdi:information-outline" className="text-xl text-primary-600 dark:text-primary-400 flex-shrink-0" />
+                                    <div className="text-sm text-primary-600 dark:text-primary-400">
                                         <p className="font-medium mb-1">Password Requirements:</p>
                                         <ul className="list-disc list-inside space-y-1 text-xs">
                                             <li>At least 6 characters long</li>
@@ -226,11 +226,11 @@ export default function ChangePassword() {
                 </Card>
 
                 {/* Security Tip */}
-                <Card className="mt-6 border border-yellow-200 dark:border-yellow-800 bg-yellow-50 dark:bg-yellow-900/20">
+                <Card className="mt-6 border border-warning-200 dark:border-warning-800 bg-warning-50 dark:bg-warning-900/20">
                     <CardBody className="p-4">
                         <div className="flex gap-3">
-                            <Icon icon="mdi:shield-alert" className="text-xl text-yellow-600 dark:text-yellow-400 flex-shrink-0" />
-                            <div className="text-sm text-yellow-600 dark:text-yellow-400">
+                            <Icon icon="mdi:shield-alert" className="text-xl text-warning-700 dark:text-warning-400 flex-shrink-0" />
+                            <div className="text-sm text-warning-700 dark:text-warning-400">
                                 <p className="font-medium mb-1">Security Tip</p>
                                 <p className="text-xs">
                                     Use a strong, unique password that you don't use for other accounts.

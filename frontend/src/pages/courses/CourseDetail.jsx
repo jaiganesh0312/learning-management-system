@@ -1,3 +1,5 @@
+import CourseImage from '@/components/common/CourseImage';
+import formatDuration from '@/utils/formatDuration';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Card, CardBody, Button, Chip, Divider, Avatar } from "@heroui/react";
@@ -127,11 +129,7 @@ export default function CourseDetail() {
                             <div className="flex flex-col md:flex-row gap-6">
                                 {/* Course Thumbnail */}
                                 <div className="md:w-1/3">
-                                    <img
-                                        src={`${import.meta.env.VITE_API_URL}${course.thumbnail}` || '/placeholder-course.jpg'}
-                                        alt={course.title}
-                                        className="w-full rounded-xl object-fill aspect-video"
-                                    />
+                                    <CourseImage course={course} className="w-full rounded-xl aspect-video" />
                                 </div>
 
                                 {/* Course Info */}
@@ -167,7 +165,7 @@ export default function CourseDetail() {
                                     <div className="flex items-center gap-6 text-sm text-gray-600 dark:text-gray-400 mb-6">
                                         <div className="flex items-center gap-2">
                                             <Icon icon="mdi:clock-outline" className="text-lg" />
-                                            <span>{course.duration || 'Self-paced'}</span>
+                                            <span>{formatDuration(course.duration)}</span>
                                         </div>
                                         {course.materialsCount > 0 && (
                                             <div className="flex items-center gap-2">
@@ -185,7 +183,7 @@ export default function CourseDetail() {
                                             onPress={handleEnroll}
                                             isLoading={enrolling}
                                             startContent={!enrolling && <Icon icon="mdi:book-plus" />}
-                                            className="bg-gradient-to-r from-blue-600 to-purple-600"
+                                            className="bg-primary-600"
                                         >
                                             {enrolling ? 'Enrolling...' : 'Enroll Now'}
                                         </Button>
@@ -217,8 +215,8 @@ export default function CourseDetail() {
                                             key={material.id}
                                             className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
                                         >
-                                            <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
-                                                <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
+                                            <div className="w-8 h-8 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center">
+                                                <span className="text-sm font-semibold text-primary-600 dark:text-primary-400">
                                                     {index + 1}
                                                 </span>
                                             </div>
@@ -236,7 +234,7 @@ export default function CourseDetail() {
                                                         material.type === 'document' ? 'mdi:file-document' :
                                                             'mdi:file'
                                                 }
-                                                className="text-xl text-gray-400"
+                                                className="text-xl text-gray-500"
                                             />
                                         </div>
                                     ))}

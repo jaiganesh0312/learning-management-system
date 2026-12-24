@@ -190,7 +190,7 @@ export default function SystemSettings() {
                                                 placeholder="Learning Management System"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:application" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:application" className="text-gray-500" />}
                                                 isInvalid={!!errors.systemName}
                                                 errorMessage={errors.systemName?.message}
                                             />
@@ -207,7 +207,7 @@ export default function SystemSettings() {
                                                 placeholder="UTC"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:clock-outline" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:clock-outline" className="text-gray-500" />}
                                                 isInvalid={!!errors.timezone}
                                                 errorMessage={errors.timezone?.message}
                                             />
@@ -224,7 +224,7 @@ export default function SystemSettings() {
                                                 placeholder="en"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:translate" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:translate" className="text-gray-500" />}
                                                 isInvalid={!!errors.language}
                                                 errorMessage={errors.language?.message}
                                             />
@@ -253,7 +253,7 @@ export default function SystemSettings() {
                                                 placeholder="smtp.gmail.com"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:server" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:server" className="text-gray-500" />}
                                             />
                                         )}
                                     />
@@ -269,7 +269,7 @@ export default function SystemSettings() {
                                                     placeholder="587"
                                                     variant="bordered"
                                                     labelPlacement="outside"
-                                                    startContent={<Icon icon="mdi:lan" className="text-gray-400" />}
+                                                    startContent={<Icon icon="mdi:lan" className="text-gray-500" />}
                                                 />
                                             )}
                                         />
@@ -299,7 +299,7 @@ export default function SystemSettings() {
                                                 placeholder="user@example.com"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:account" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:account" className="text-gray-500" />}
                                             />
                                         )}
                                     />
@@ -316,7 +316,7 @@ export default function SystemSettings() {
                                                     type="email"
                                                     variant="bordered"
                                                     labelPlacement="outside"
-                                                    startContent={<Icon icon="mdi:email" className="text-gray-400" />}
+                                                    startContent={<Icon icon="mdi:email" className="text-gray-500" />}
                                                     isInvalid={!!errors.fromEmail}
                                                     errorMessage={errors.fromEmail?.message}
                                                 />
@@ -333,7 +333,7 @@ export default function SystemSettings() {
                                                     placeholder="LMS"
                                                     variant="bordered"
                                                     labelPlacement="outside"
-                                                    startContent={<Icon icon="mdi:account-circle" className="text-gray-400" />}
+                                                    startContent={<Icon icon="mdi:account-circle" className="text-gray-500" />}
                                                 />
                                             )}
                                         />
@@ -491,7 +491,7 @@ export default function SystemSettings() {
                                                 placeholder="standard"
                                                 variant="bordered"
                                                 labelPlacement="outside"
-                                                startContent={<Icon icon="mdi:certificate" className="text-gray-400" />}
+                                                startContent={<Icon icon="mdi:certificate" className="text-gray-500" />}
                                             />
                                         )}
                                     />
@@ -511,7 +511,7 @@ export default function SystemSettings() {
                                                 min={0}
                                                 max={100}
                                                 description="Students must achieve this percentage to complete a course"
-                                                endContent={<span className="text-gray-400">%</span>}
+                                                endContent={<span className="text-gray-500">%</span>}
                                                 isInvalid={!!errors.minCompletionPercentage}
                                                 errorMessage={errors.minCompletionPercentage?.message}
                                             />
@@ -526,7 +526,7 @@ export default function SystemSettings() {
                                                 <div className="flex items-center justify-between">
                                                     <div>
                                                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Enable Course Discussions</span>
-                                                        <p className="text-xs text-gray-500 dark:text-gray-400">Allow students to participate in course discussions</p>
+                                                        <p className="text-xs text-gray-600 dark:text-gray-400">Allow students to participate in course discussions</p>
                                                     </div>
                                                     <Switch isSelected={field.value} onValueChange={field.onChange} />
                                                 </div>
@@ -540,7 +540,7 @@ export default function SystemSettings() {
                                                 <div className="flex items-center justify-between">
                                                     <div>
                                                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Enable Course Ratings</span>
-                                                        <p className="text-xs text-gray-500 dark:text-gray-400">Allow students to rate courses</p>
+                                                        <p className="text-xs text-gray-600 dark:text-gray-400">Allow students to rate courses</p>
                                                     </div>
                                                     <Switch isSelected={field.value} onValueChange={field.onChange} />
                                                 </div>

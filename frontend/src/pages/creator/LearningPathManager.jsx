@@ -80,12 +80,12 @@ export default function LearningPathManager() {
             label: 'NAME',
             render: (path) => (
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-sm">
+                    <div className="w-10 h-10 rounded-xl bg-primary-600 flex items-center justify-center shadow-sm">
                         <Icon icon="mdi:road-variant" className="text-white text-lg" />
                     </div>
                     <div>
                         <p className="font-semibold text-gray-900 dark:text-white">{path.name}</p>
-                        <p className="text-tiny text-gray-500 truncate max-w-xs">{path.description}</p>
+                        <p className="text-tiny text-gray-600 truncate max-w-xs">{path.description}</p>
                     </div>
                 </div>
             )
@@ -94,7 +94,7 @@ export default function LearningPathManager() {
             key: 'category',
             label: 'CATEGORY',
             render: (path) => (
-                <Chip size="sm" variant="flat" className="bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300">
+                <Chip size="sm" variant="flat" className="bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300">
                     {path.category || 'Uncategorized'}
                 </Chip>
             )
@@ -118,7 +118,7 @@ export default function LearningPathManager() {
             label: 'CREATED BY',
             render: (path) => (
                 <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-slate-400 to-slate-600 flex items-center justify-center text-white text-xs font-medium">
+                    <div className="w-7 h-7 rounded-full bg-gray-400 flex items-center justify-center text-white text-xs font-medium">
                         {path.creator?.name?.charAt(0) || 'U'}
                     </div>
                     <span className="text-sm text-gray-700 dark:text-gray-300">{path.creator?.name || 'Unknown'}</span>
@@ -135,7 +135,7 @@ export default function LearningPathManager() {
                             isIconOnly
                             size="sm"
                             variant="light"
-                            className="text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/20"
+                            className="text-primary-600 hover:bg-primary-50 dark:hover:bg-primary-900/20"
                             onPress={() => navigate(`/creator/learning-paths/${path.id}/edit`)}
                         >
                             <Icon icon="mdi:pencil" className="text-lg" />
@@ -146,7 +146,7 @@ export default function LearningPathManager() {
                             isIconOnly
                             size="sm"
                             variant="light"
-                            className="text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/20"
+                            className="text-danger-600 hover:bg-danger-50 dark:hover:bg-danger-900/20"
                             onPress={() => handleDelete(path.id)}
                         >
                             <Icon icon="mdi:trash-can" className="text-lg" />
@@ -158,7 +158,7 @@ export default function LearningPathManager() {
     ];
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-indigo-50/30 dark:from-gray-900 dark:via-gray-900 dark:to-indigo-950/20 py-8">
+        <div className="min-h-screen bg-background py-8">
             <motion.div
                 initial="hidden"
                 animate="visible"
@@ -176,7 +176,7 @@ export default function LearningPathManager() {
                                 label: "Create Path",
                                 icon: "mdi:plus",
                                 onClick: () => navigate('/creator/learning-paths/create'),
-                                className: "bg-gradient-to-r from-violet-600 to-indigo-600 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-shadow"
+                                className: "bg-primary-600 shadow-lg transition-shadow"
                             }
                         ]}
                     />
@@ -190,10 +190,10 @@ export default function LearningPathManager() {
                                     placeholder="Search paths..."
                                     value={search}
                                     onChange={(e) => setSearch(e.target.value)}
-                                    startContent={<Icon icon="mdi:magnify" className="text-gray-400" />}
+                                    startContent={<Icon icon="mdi:magnify" className="text-gray-500" />}
                                     className="max-w-xs"
                                     classNames={{
-                                        inputWrapper: "bg-gray-50 dark:bg-gray-800/50 border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:hover:border-indigo-600 focus-within:!border-indigo-500"
+                                        inputWrapper: "bg-gray-50 dark:bg-gray-800/50 border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 focus-within:!border-primary-500"
                                     }}
                                 />
                             </div>
@@ -210,17 +210,17 @@ export default function LearningPathManager() {
                                         animate={{ opacity: 1, scale: 1 }}
                                         className="text-center py-16"
                                     >
-                                        <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-violet-100 to-indigo-100 dark:from-violet-900/30 dark:to-indigo-900/30 flex items-center justify-center">
-                                            <Icon icon="mdi:road-variant" className="text-4xl text-violet-600 dark:text-violet-400" />
+                                        <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-primary-100 dark:bg-primary-600/30 flex items-center justify-center">
+                                            <Icon icon="mdi:road-variant" className="text-4xl text-primary-600 dark:text-primary-400" />
                                         </div>
                                         <p className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No Learning Paths Found</p>
-                                        <p className="text-gray-500 dark:text-gray-400 mb-6">Create your first learning path to get started.</p>
+                                        <p className="text-gray-600 dark:text-gray-400 mb-6">Create your first learning path to get started.</p>
                                         <Button
                                             color="primary"
                                             variant="flat"
                                             startContent={<Icon icon="mdi:plus" />}
                                             onPress={() => navigate('/creator/learning-paths/create')}
-                                            className="bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300"
+                                            className="bg-primary-100 text-primary-700 dark:bg-primary-900/40 dark:text-primary-300"
                                         >
                                             Create Learning Path
                                         </Button>
@@ -241,7 +241,7 @@ export default function LearningPathManager() {
                                         onChange={setPage}
                                         color="secondary"
                                         classNames={{
-                                            cursor: "bg-gradient-to-r from-violet-600 to-indigo-600 shadow-md"
+                                            cursor: "bg-primary-600 shadow-md"
                                         }}
                                     />
                                 </motion.div>
