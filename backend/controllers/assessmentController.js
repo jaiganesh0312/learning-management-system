@@ -1,6 +1,26 @@
 const { Quiz, Question, QuizAttempt, Assignment, Submission, Course, User, Enrollment } = require('../models');
 const { createAuditLog } = require('../utils/auditLogger');
 const { Op } = require('sequelize');
+const { canManage, canViewCourse } = require('../utils/access');
+const pick = require('../utils/pick');
+
+const QUIZ_FIELDS = ['title', 'description', 'passingScore', 'timeLimit', 'maxAttempts', 'isRequired',
+  'randomizeQuestions', 'showCorrectAnswers', 'availableFrom', 'availableUntil'];
+
+/** 403 unless the requester owns the course (or is an admin). */
+const ownsCourse = async (req, res, courseId) => {
+  const course = courseId && await Course.findByPk(courseId);
+  if (canManage(req.user, course)) return true;
+  res.status(403).json({ success: false, message: 'Not authorized' });
+  return false;
+};
+
+/** 404 for content of a course the requester is not allowed to see. */
+const seesCourse = async (req, res, courseId) => {
+  if (await canViewCourse(req.user, await Course.findByPk(courseId))) return true;
+  res.status(404).json({ success: false, message: 'Not found' });
+  return false;
+};
 
 /**
  * Answer keys are visible only to the course owner and system admins.
@@ -21,6 +41,8 @@ const canSeeAnswers = async (user, courseId) => {
 const createQuiz = async (req, res) => {
   try {
     const { courseId, title, description, passingScore, timeLimit, maxAttempts, isRequired, randomizeQuestions, showCorrectAnswers, availableFrom, availableUntil } = req.body;
+
+    if (!(await ownsCourse(req, res, courseId))) return;
 
     const quiz = await Quiz.create({
       courseId,
@@ -65,6 +87,10 @@ const addQuestion = async (req, res) => {
   try {
     const { quizId } = req.params;
     const { questionText, questionType, options, correctAnswer, points, explanation } = req.body;
+
+    const parent = await Quiz.findByPk(quizId);
+    if (!parent) return res.status(404).json({ success: false, message: 'Quiz not found' });
+    if (!(await ownsCourse(req, res, parent.courseId))) return;
 
     const order = await Question.count({ where: { quizId } });
   
@@ -113,6 +139,8 @@ const getQuiz = async (req, res) => {
     if (!quiz) {
       return res.status(404).json({ success: false, message: 'Quiz not found' });
     }
+
+    if (!(await seesCourse(req, res, quiz.courseId))) return;
 
     if (await canSeeAnswers(req.user, quiz.courseId)) {
       const fullQuiz = await Quiz.findByPk(id, {
@@ -216,6 +244,8 @@ const createAssignment = async (req, res) => {
   try {
     const { courseId, title, description, instructions, dueDate, maxScore, submissionType, allowedFileTypes, maxFileSize, isRequired } = req.body;
 
+    if (!(await ownsCourse(req, res, courseId))) return;
+
     const assignment = await Assignment.create({
       courseId,
       title,
@@ -269,6 +299,8 @@ const getAssignment = async (req, res) => {
     if (!assignment) {
       return res.status(404).json({ success: false, message: 'Assignment not found' });
     }
+
+    if (!(await seesCourse(req, res, assignment.courseId))) return;
 
     res.status(200).json({
       success: true,
@@ -335,10 +367,13 @@ const gradeSubmission = async (req, res) => {
     const { submissionId } = req.params;
     const { score, feedback } = req.body;
 
-    const submission = await Submission.findByPk(submissionId);
+    const submission = await Submission.findByPk(submissionId, {
+      include: [{ model: Assignment, as: 'assignment' }],
+    });
     if (!submission) {
       return res.status(404).json({ success: false, message: 'Submission not found' });
     }
+    if (!(await ownsCourse(req, res, submission.assignment?.courseId))) return;
 
     await submission.update({
       score,
@@ -384,7 +419,7 @@ const deleteQuiz = async (req, res) => {
 
     // Check permissions
     const course = await Course.findByPk(quiz.courseId);
-    if (course.createdBy !== req.user.id && !req.user.permissions.includes('delete_quiz')) {
+    if (!canManage(req.user, course)) {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 
@@ -425,7 +460,7 @@ const deleteAssignment = async (req, res) => {
 
     // Check permissions
     const course = await Course.findByPk(assignment.courseId);
-    if (course.createdBy !== req.user.id && !req.user.permissions.includes('delete_assignment')) {
+    if (!canManage(req.user, course)) {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 
@@ -610,6 +645,7 @@ const getMySubmissions = async (req, res) => {
 const getCourseAssessments = async (req, res) => {
   try {
     const { courseId } = req.params;
+    if (!(await seesCourse(req, res, courseId))) return;
 
     const quizzes = await Quiz.findAll({
       where: { courseId },
@@ -656,7 +692,7 @@ const getCourseAssessments = async (req, res) => {
 const updateQuiz = async (req, res) => {
   try {
     const { id } = req.params;
-    const updateData = req.body;
+    const updateData = pick(req.body, QUIZ_FIELDS);
 
     const quiz = await Quiz.findByPk(id);
     if (!quiz) {
@@ -665,7 +701,7 @@ const updateQuiz = async (req, res) => {
 
     // Check permissions
     const course = await Course.findByPk(quiz.courseId);
-    if (course.createdBy !== req.user.id && !req.user.permissions.includes('edit_quiz')) {
+    if (!canManage(req.user, course)) {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 
@@ -708,7 +744,7 @@ const deleteQuestion = async (req, res) => {
     // Check permissions via quiz
     const quiz = await Quiz.findByPk(question.quizId);
     const course = await Course.findByPk(quiz.courseId);
-    if (course.createdBy !== req.user.id && !req.user.permissions.includes('edit_quiz')) {
+    if (!canManage(req.user, course)) {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 
@@ -799,7 +835,7 @@ const updateQuestionOrder = async (req, res) => {
 
     // Check permissions
     const course = await Course.findByPk(quiz.courseId);
-    if (course.createdBy !== req.user.id && !req.user.permissions.includes('edit_quiz')) {
+    if (!canManage(req.user, course)) {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 

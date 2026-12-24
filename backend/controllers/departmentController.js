@@ -1,5 +1,6 @@
 const { Department, User, LearningPath } = require('../models');
 const { Op } = require('sequelize');
+const pick = require('../utils/pick');
 const { createAuditLog } = require('../utils/auditLogger');
 
 /**
@@ -8,7 +9,6 @@ const { createAuditLog } = require('../utils/auditLogger');
 const createDepartment = async (req, res) => {
   try {
     const { name, description, parentDepartmentId, managerId } = req.body;
-    console.log(req.body);
 
     // Validate manager if provided
     if (managerId) {
@@ -134,7 +134,7 @@ const getDepartment = async (req, res) => {
 const updateDepartment = async (req, res) => {
   try {
     const { id } = req.params;
-    const updateData = req.body;
+    const updateData = pick(req.body, ['name', 'description', 'parentDepartmentId', 'managerId', 'isActive']);
 
     const department = await Department.findByPk(id);
     if (!department) {

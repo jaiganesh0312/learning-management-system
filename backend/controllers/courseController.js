@@ -1,6 +1,11 @@
 const { Course, CourseMaterial, User, AuditLog, Enrollment } = require('../models');
 const { createAuditLog } = require('../utils/auditLogger');
 const { Op } = require('sequelize');
+const { isAdmin, canManage, canAccessContent, canViewCourse } = require('../utils/access');
+const { presentMaterial } = require('../utils/media');
+const pick = require('../utils/pick');
+
+const EDITABLE_FIELDS = ['title', 'description', 'category', 'level', 'duration', 'tags', 'prerequisites', 'passingScore'];
 
 /**
  * Create a new course
@@ -65,19 +70,17 @@ const getAllCourses = async (req, res) => {
     if (category) whereClause.category = category;
     if (level) whereClause.level = level;
 
-    // Filter by status (unless admin/creator viewing their own)
-    if (status) {
-      whereClause.status = status;
-    } else if (!req.user.permissions.includes('manage_system_settings')) {
-      // Default for learners: only published courses
-      whereClause.status = 'published';
-    }
-
-    // Filter for "My Courses" (created by me)
     if (myCourses === 'true') {
+      // Own courses, drafts included
       whereClause.createdBy = req.user.id;
-      // Allow seeing drafts if it's my course
-      delete whereClause.status;
+      if (status) whereClause.status = status;
+    } else {
+      whereClause.status = status || 'published';
+      if (isAdmin(req.user)) {
+        if (!status) delete whereClause.status;
+      } else if (whereClause.status !== 'published') {
+        whereClause.createdBy = req.user.id;
+      }
     }
 
     const { count, rows } = await Course.findAndCountAll({
@@ -214,8 +217,20 @@ const getCourse = async (req, res) => {
       });
     }
 
+    if (!(await canViewCourse(req.user, course))) {
+      return res.status(404).json({ success: false, message: 'Course not found' });
+    }
+
     // Add question count to quizzes
     const courseData = course.toJSON();
+
+    // Other learners' names and progress are for the course owner only
+    if (!canManage(req.user, course)) {
+      courseData.enrollments = courseData.enrollments.filter(e => e.userId === req.user.id);
+    }
+
+    const hasAccess = await canAccessContent(req.user, course);
+    courseData.materials = courseData.materials.map(m => presentMaterial(m, req.user.id, hasAccess));
     if (courseData.quizzes) {
       courseData.quizzes = courseData.quizzes.map(quiz => ({
         ...quiz,
@@ -246,7 +261,7 @@ const getCourse = async (req, res) => {
 const updateCourse = async (req, res) => {
   try {
     const { id } = req.params;
-    const updateData = req.body;
+    const updateData = pick(req.body, EDITABLE_FIELDS);
 
     const course = await Course.findByPk(id);
 
@@ -258,7 +273,7 @@ const updateCourse = async (req, res) => {
     }
 
     // Check ownership or admin permission
-    if (course.createdBy !== req.user.id && !req.user.permissions.includes('manage_system_settings')) {
+    if (!canManage(req.user, course)) {
       return res.status(403).json({
         success: false,
         message: 'Not authorized to update this course',
@@ -306,7 +321,7 @@ const deleteCourse = async (req, res) => {
     }
 
     // Check ownership or admin permission
-    if (course.createdBy !== req.user.id && !req.user.permissions.includes('delete_course')) {
+    if (!canManage(req.user, course)) {
       return res.status(403).json({
         success: false,
         message: 'Not authorized to delete this course',
@@ -350,12 +365,13 @@ const uploadCourseMaterial = async (req, res) => {
     const mimeType = req.file ? req.file.mimetype : null;
 
     const course = await Course.findByPk(courseId);
-    if (!course) {
-      return res.status(404).json({ success: false, message: 'Course not found' });
+    if (!course || !canManage(req.user, course)) {
+      if (req.file) require('fs').unlink(req.file.path, () => {});
+      return res.status(course ? 403 : 404).json({ success: false, message: course ? 'Not authorized' : 'Course not found' });
     }
 
-    if (course.createdBy !== req.user.id && !req.user.permissions.includes('manage_system_settings')) {
-      return res.status(403).json({ success: false, message: 'Not authorized' });
+    if (!req.file && fileUrl && !/^https?:\/\//i.test(fileUrl)) {
+      return res.status(400).json({ success: false, message: 'Link must start with http:// or https://' });
     }
 
     const order = await CourseMaterial.count({ where: { courseId } });
@@ -387,7 +403,7 @@ const uploadCourseMaterial = async (req, res) => {
     if (type === 'video' && req.file) {
       const inputPath = req.file.path;
       const outputDir = path.join(__dirname, '../uploads/courses', courseId, 'materials', material.id, 'hls');
-      const baseUrl = `${process.env.API_URL || 'http://localhost:5000'}/stream`;
+      const baseUrl = `${process.env.API_URL || 'http://localhost:5000'}/media`;
 
       // Process in background
       processVideo(inputPath, outputDir, material.id, baseUrl)
@@ -426,7 +442,7 @@ const togglePublishStatus = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Course not found' });
     }
 
-    if (course.createdBy !== req.user.id && !req.user.permissions.includes('publish_course')) {
+    if (!canManage(req.user, course)) {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 

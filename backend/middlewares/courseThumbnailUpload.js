@@ -17,7 +17,9 @@ const storage = multer.diskStorage({
   filename: function (req, file, cb) {
     // Create unique filename with timestamp and original extension
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-    cb(null, 'thumbnail-' + uniqueSuffix + path.extname(file.originalname));
+    // Extension from the checked MIME type, never from the client's file name
+    const ext = { 'image/png': '.png', 'image/webp': '.webp' }[file.mimetype] || '.jpg';
+    cb(null, 'thumbnail-' + uniqueSuffix + ext);
   }
 });
 
@@ -32,7 +34,7 @@ const fileFilter = (req, file, cb) => {
   if (allowedMimeTypes.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(new Error('Only JPEG, PNG, and WebP image files are allowed for thumbnails!'), false);
+    cb(Object.assign(new Error('Only JPEG, PNG, and WebP image files are allowed for thumbnails!'), { status: 400 }), false);
   }
 };
 

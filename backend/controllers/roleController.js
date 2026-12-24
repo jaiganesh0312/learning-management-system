@@ -33,6 +33,9 @@ const getAllRoles = async (req, res) => {
 const getUserRoles = async (req, res) => {
   try {
     const { userId } = req.params;
+    if (userId !== req.user.id && !req.user.permissions.includes('manage_users')) {
+      return res.status(403).json({ success: false, message: 'Not authorized' });
+    }
 
     const userRoles = await UserRole.findAll({
       where: { userId },

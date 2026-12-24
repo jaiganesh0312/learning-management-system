@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { JWT_SECRET } = require('../config/auth');
 const User = require('../models/user.model');
 const { getUserPermissions, getUserRoles } = require('../utils/rbac');
 
@@ -10,7 +11,7 @@ const authMiddleware = async (req, res, next) => {
       return res.status(401).json({ success: false, message: 'Authentication required' });
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your_jwt_secret');
+    const decoded = jwt.verify(token, JWT_SECRET);
     const user = await User.findByPk(decoded.id);
 
     if (!user) {

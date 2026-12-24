@@ -25,6 +25,8 @@ export default function VideoPlayer({
     const [isFullscreen, setIsFullscreen] = useState(false);
     const [showControls, setShowControls] = useState(true);
     const progressUpdateInterval = useRef(null);
+    const start = useRef({ position: initialPosition, speed: initialSpeed });
+    const saveRef = useRef(() => {});
 
     // Load initial position and speed
     const hlsRef = useRef(null);
@@ -35,8 +37,8 @@ export default function VideoPlayer({
         if (!video) return;
 
         // Set initial state
-        video.currentTime = initialPosition;
-        video.playbackRate = initialSpeed;
+        video.currentTime = start.current.position;
+        video.playbackRate = start.current.speed;
 
         // Initialize HLS if streamUrl is provided and supported
         if (streamUrl && Hls.isSupported()) {
@@ -44,14 +46,8 @@ export default function VideoPlayer({
                 hlsRef.current.destroy();
             }
 
-            const hls = new Hls({
-                xhrSetup: (xhr, url) => {
-                    const token = localStorage.getItem('token');
-                    if (token) {
-                        xhr.setRequestHeader('Authorization', `Bearer ${token}`);
-                    }
-                }
-            });
+            // The stream URL is signed, so no auth header is needed
+            const hls = new Hls({ startPosition: start.current.position || -1 });
             hls.loadSource(streamUrl);
             hls.attachMedia(video);
             hlsRef.current = hls;
@@ -93,40 +89,24 @@ export default function VideoPlayer({
                 hlsRef.current.destroy();
             }
         };
-    }, [streamUrl, videoUrl, initialPosition, initialSpeed]);
+    }, [streamUrl, videoUrl]);
 
-    // Auto-save progress every 10 seconds
+    // Save when playback starts and every 10 seconds. The server measures watch
+    // time from these calls, so the timer must not restart on each time update.
     useEffect(() => {
-        if (isPlaying) {
-            progressUpdateInterval.current = setInterval(() => {
-                saveProgress();
-            }, 10000);
-        } else {
-            if (progressUpdateInterval.current) {
-                clearInterval(progressUpdateInterval.current);
-            }
-        }
+        if (!isPlaying) return undefined;
+        saveRef.current();
+        progressUpdateInterval.current = setInterval(() => saveRef.current(), 10000);
+        return () => clearInterval(progressUpdateInterval.current);
+    }, [isPlaying]);
 
-        return () => {
-            if (progressUpdateInterval.current) {
-                clearInterval(progressUpdateInterval.current);
-            }
-        };
-    }, [isPlaying, currentTime, playbackSpeed]);
-
-    // Save progress before unmount
-    useEffect(() => {
-        return () => {
-            if (currentTime > 0) {
-                saveProgress();
-            }
-        };
-    }, []);
+    // Save the latest position when leaving the video
+    useEffect(() => () => saveRef.current(), []);
 
     const saveProgress = () => {
-        if (!onProgressUpdate) return;
+        if (!onProgressUpdate || !duration) return;
 
-        const completionPercentage = duration > 0 ? (currentTime / duration) * 100 : 0;
+        const completionPercentage = (currentTime / duration) * 100;
         const isCompleted = completionPercentage >= 90;
 
         onProgressUpdate({
@@ -138,11 +118,8 @@ export default function VideoPlayer({
             lastPlaybackPosition: Math.floor(currentTime),
             playbackSpeed,
         });
-
-        if (isCompleted && onComplete) {
-            onComplete();
-        }
     };
+    saveRef.current = saveProgress;
 
     const togglePlay = () => {
         if (videoRef.current) {
@@ -246,6 +223,7 @@ export default function VideoPlayer({
                         onEnded={() => {
                             setIsPlaying(false);
                             saveProgress();
+                            onComplete?.();
                         }}
                         onClick={togglePlay}
                         onContextMenu={(e) => e.preventDefault()}

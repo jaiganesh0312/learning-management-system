@@ -18,6 +18,7 @@ const bcrypt = require('bcryptjs');
 const app = require('../app');
 const M = require('../models');
 const seedRoles = require('../seeders/seedRoles');
+const { signMediaToken } = require('../utils/media');
 
 let server, base, admin, creator, otherCreator, manager, learner, teammate, outsider;
 let draft, published, quiz, material, videoDir;
@@ -87,10 +88,10 @@ after(async () => {
 });
 
 test('S1: segment route serves segments and rejects path traversal', async () => {
-  assert.equal((await call('GET', `/stream/${material.id}/master0.ts`, learner)).status, 200);
+  const link = `/media/${signMediaToken(material.id, learner.id)}`;
+  assert.equal((await call('GET', `${link}/master0.ts`)).status, 200);
   for (const name of ['../../../../../../package.json', '../master.m3u8', '/etc/passwd']) {
-    const res = await call('GET', `/stream/${material.id}/${encodeURIComponent(name)}`, learner);
-    assert.equal(res.status, 404, name);
+    assert.equal((await call('GET', `${link}/${encodeURIComponent(name)}`)).status, 404, name);
   }
 });
 
@@ -153,4 +154,119 @@ test('S6: answer keys are visible only to the course owner and admins', async ()
     const res = await call('GET', `/assessments/quizzes/${quiz.id}/questions`, user);
     assert.equal(res.json.data[0].correctAnswer, 'a');
   }
+});
+
+// ---------- S7 to S12 ----------
+
+test('S7: drafts are hidden and classmates are not exposed', async () => {
+  assert.equal((await call('GET', `/courses/${draft.id}`, outsider)).status, 404);
+  assert.equal((await call('GET', `/courses/${draft.id}`, creator)).status, 200);
+  const list = await call('GET', '/courses?status=draft', learner);
+  assert.equal(list.json.data.courses.length, 0);
+  const mine = await call('GET', `/courses/${published.id}`, learner);
+  assert.deepEqual(mine.json.data.enrollments.map((e) => e.userId), [learner.id]);
+  const owner = await call('GET', `/courses/${published.id}`, creator);
+  assert.ok(owner.json.data.enrollments.length > 1);
+});
+
+test('S8: only the owner or an admin can change course content', async () => {
+  const id = published.id;
+  const attempts = [
+    ['PUT', `/courses/${id}`, { title: 'x' }],
+    ['DELETE', `/courses/${id}`],
+    ['PATCH', `/courses/${id}/status`, { status: 'draft' }],
+    ['POST', '/assessments/quizzes', { courseId: id, title: 'x' }],
+    ['POST', `/assessments/quizzes/${quiz.id}/questions`, { questionText: 'x' }],
+    ['PUT', `/assessments/quizzes/${quiz.id}`, { title: 'x' }],
+    ['DELETE', `/assessments/quizzes/${quiz.id}`],
+    ['POST', '/assessments/assignments', { courseId: id, title: 'x' }],
+  ];
+  for (const [method, url, body] of attempts) {
+    assert.equal((await call(method, url, otherCreator, body)).status, 403, `${method} ${url}`);
+  }
+});
+
+test('S9: files need a signed link, issued only to people with access', async () => {
+  const dir = path.join(__dirname, '../uploads/course-materials');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'test-s9.pdf'), 'pdf');
+  const pdf = await M.CourseMaterial.create({
+    courseId: published.id, title: 'PDF', type: 'pdf', fileUrl: '/uploads/course-materials/test-s9.pdf',
+  });
+  try {
+    assert.equal((await call('GET', pdf.fileUrl)).status, 404);
+    const find = async (user) => (await call('GET', `/courses/${published.id}`, user))
+      .json.data.materials.find((m) => m.id === pdf.id);
+    const stranger = await makeUser('stranger', 'learner');
+    assert.equal((await find(stranger)).fileUrl, null);
+    const { fileUrl } = await find(learner);
+    assert.match(fileUrl, /^\/media\/.+\/file$/);
+    assert.equal((await call('GET', fileUrl)).text, 'pdf');
+    assert.equal((await call('GET', '/media/not-a-token/file')).status, 401);
+    // A media link is not a login token
+    const token = fileUrl.split('/')[2];
+    assert.equal((await call('GET', '/courses', { token })).status, 401);
+  } finally {
+    fs.rmSync(path.join(dir, 'test-s9.pdf'), { force: true });
+    await pdf.destroy({ force: true });
+  }
+});
+
+test('S10: a video cannot be completed without the time passing', async () => {
+  await material.update({ duration: 100 });
+  const enrollment = await M.Enrollment.findOne({ where: { userId: learner.id, courseId: published.id } });
+  const report = (body) => call('POST', `/enrollments/${enrollment.id}/progress`, learner, body);
+  const faked = await report({
+    courseMaterialId: material.id, status: 'completed', completionPercentage: 100, timeSpent: 9999,
+  });
+  assert.equal(faked.json.data.status, 'in_progress');
+  assert.equal(faked.json.data.timeSpent, 0);
+  // Simulate 45 s of earlier watching
+  await M.CourseProgress.update(
+    { timeSpent: 45 }, { where: { enrollmentId: enrollment.id, courseMaterialId: material.id } },
+  );
+  const real = await report({ courseMaterialId: material.id, status: 'completed' });
+  assert.equal(real.json.data.status, 'completed');
+  const foreign = await M.CourseMaterial.create({ courseId: draft.id, title: 'Other', type: 'link' });
+  assert.equal((await report({ courseMaterialId: foreign.id, status: 'completed' })).status, 404);
+});
+
+test('S11: no master OTP, uniform login errors, and attempts are limited', async () => {
+  const before = process.env.NODE_ENV;
+  process.env.NODE_ENV = 'development';
+  await M.User.create({
+    email: 'otp@example.com', otpHash: 'x', otpExpires: new Date(Date.now() + 60000),
+  });
+  const guess = () => call('POST', '/auth/verify-otp', null, { email: 'otp@example.com', otp: '123456' });
+  for (let i = 0; i < 5; i += 1) assert.equal((await guess()).status, 400);
+  assert.equal((await guess()).status, 429);
+  process.env.NODE_ENV = before;
+
+  const login = (email) => call('POST', '/auth/login', null, { email, password: 'wrong' });
+  assert.equal((await login('nobody@example.com')).text, (await login('admin@example.com')).text);
+  for (let i = 0; i < 10; i += 1) await login('target@example.com');
+  assert.equal((await login('target@example.com')).status, 429);
+});
+
+test('S12: protected fields, role lookups and uploads are restricted', async () => {
+  await call('PUT', `/courses/${published.id}`, creator, {
+    title: 'Renamed', createdBy: outsider.id, status: 'archived',
+  });
+  await published.reload();
+  assert.deepEqual([published.title, published.createdBy, published.status], ['Renamed', creator.id, 'published']);
+  assert.equal((await call('GET', `/roles/user/${admin.id}`, learner)).status, 403);
+  assert.equal((await call('GET', `/roles/user/${learner.id}`, learner)).status, 200);
+
+  const form = new FormData();
+  form.append('title', 'x');
+  form.append('type', 'document');
+  form.append('file', new Blob(['<script>']), 'evil.html');
+  const res = await fetch(`${base}/courses/${published.id}/materials`, {
+    method: 'POST', headers: { Authorization: `Bearer ${creator.token}` }, body: form,
+  });
+  assert.equal(res.status, 400);
+  const bad = await call('POST', `/courses/${published.id}/materials`, creator, {
+    title: 'x', type: 'link', fileUrl: '/uploads/course-materials/../../.env',
+  });
+  assert.equal(bad.status, 400);
 });

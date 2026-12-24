@@ -1,6 +1,13 @@
 const { LearningPath, Course, LearningPathCourse, User, Department } = require('../models');
 const { createAuditLog } = require('../utils/auditLogger');
 const { Op } = require('sequelize');
+const { isAdmin, canManage } = require('../utils/access');
+const pick = require('../utils/pick');
+
+const EDITABLE_FIELDS = ['name', 'description', 'type', 'category', 'thumbnail', 'departmentId', 'tags', 'duration', 'isPublished', 'isActive'];
+
+// Compliance officers track every path, published or not
+const seesAllPaths = (user) => isAdmin(user) || user.permissions.includes('manage_compliance');
 
 /**
  * Create a new learning path
@@ -65,10 +72,11 @@ const getAllLearningPaths = async (req, res) => {
     if (type) whereClause.type = type;
     if (departmentId) whereClause.departmentId = departmentId;
     
-    if (isPublished) {
-      whereClause.isPublished = isPublished === 'true';
-    } else if (!req.user.permissions.includes('manage_system_settings')) {
-      whereClause.isPublished = true;
+    if (isPublished) whereClause.isPublished = isPublished === 'true';
+
+    // Unpublished paths are visible to their creator, admins and compliance
+    if (!seesAllPaths(req.user)) {
+      whereClause[Op.and] = [{ [Op.or]: [{ isPublished: true }, { createdBy: req.user.id }] }];
     }
 
     const { count, rows } = await LearningPath.findAndCountAll({
@@ -149,10 +157,15 @@ const getLearningPath = async (req, res) => {
       });
     }
 
-    res.status(200).json({
-      success: true,
-      data: learningPath,
-    });
+    const manages = seesAllPaths(req.user) || canManage(req.user, learningPath);
+    if (!learningPath.isPublished && !manages) {
+      return res.status(404).json({ success: false, message: 'Learning path not found' });
+    }
+
+    const data = learningPath.toJSON();
+    if (!manages) data.courses = data.courses.filter(c => c.status === 'published');
+
+    res.status(200).json({ success: true, data });
   } catch (error) {
     console.error('Error fetching learning path:', error);
     res.status(500).json({
@@ -177,7 +190,7 @@ const addCourseToPath = async (req, res) => {
     }
 
     // Check permissions (creator or admin)
-    if (learningPath.createdBy !== req.user.id && !req.user.permissions.includes('edit_learning_path')) {
+    if (!canManage(req.user, learningPath)) {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 
@@ -241,7 +254,7 @@ const removeCourseFromPath = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Learning path not found' });
     }
 
-    if (learningPath.createdBy !== req.user.id && !req.user.permissions.includes('edit_learning_path')) {
+    if (!canManage(req.user, learningPath)) {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 
@@ -280,14 +293,14 @@ const removeCourseFromPath = async (req, res) => {
 const updateLearningPath = async (req, res) => {
   try {
     const { id } = req.params;
-    const updateData = req.body;
+    const updateData = pick(req.body, EDITABLE_FIELDS);
 
     const learningPath = await LearningPath.findByPk(id);
     if (!learningPath) {
       return res.status(404).json({ success: false, message: 'Learning path not found' });
     }
 
-    if (learningPath.createdBy !== req.user.id && !req.user.permissions.includes('edit_learning_path')) {
+    if (!canManage(req.user, learningPath)) {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 
@@ -327,7 +340,7 @@ const deleteLearningPath = async (req, res) => {
       return res.status(404).json({ success: false, message: 'Learning path not found' });
     }
 
-    if (learningPath.createdBy !== req.user.id && !req.user.permissions.includes('delete_learning_path')) {
+    if (!canManage(req.user, learningPath)) {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 

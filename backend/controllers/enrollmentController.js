@@ -1,6 +1,8 @@
 const { Enrollment, Course, LearningPath, CourseProgress, CourseMaterial, User, Department, Certificate } = require('../models');
 const { createAuditLog } = require('../utils/auditLogger');
 const { canActOnUsers } = require('../utils/teamScope');
+const { presentMaterial } = require('../utils/media');
+const { creditSince, watchedEnough } = require('../utils/watchTime');
 const { Op } = require('sequelize');
 
 /**
@@ -147,13 +149,12 @@ const getMyEnrollments = async (req, res) => {
 const updateProgress = async (req, res) => {
   try {
     const { enrollmentId } = req.params;
-    const { 
-      courseMaterialId, 
-      status, 
-      timeSpent, 
-      lastPlaybackPosition, 
+    const {
+      courseMaterialId,
+      status,
+      lastPlaybackPosition,
       playbackSpeed,
-      completionPercentage 
+      completionPercentage
     } = req.body;
 
     const enrollment = await Enrollment.findByPk(enrollmentId);
@@ -165,47 +166,53 @@ const updateProgress = async (req, res) => {
       return res.status(403).json({ success: false, message: 'Not authorized' });
     }
 
-    // Update or create progress record
-    const [progressRecord, created] = await CourseProgress.findOrCreate({
+    if (status && !['in_progress', 'completed'].includes(status)) {
+      return res.status(400).json({ success: false, message: 'Invalid status' });
+    }
+
+    const material = courseMaterialId && enrollment.courseId
+      ? await CourseMaterial.findOne({ where: { id: courseMaterialId, courseId: enrollment.courseId } })
+      : null;
+    if (!material) {
+      return res.status(404).json({ success: false, message: 'Material is not part of this course' });
+    }
+
+    const [progressRecord] = await CourseProgress.findOrCreate({
       where: { enrollmentId, courseMaterialId },
-      defaults: {
-        status: status || 'in_progress',
-        timeSpent: timeSpent || 0,
-        completionPercentage: completionPercentage || 0,
-        lastAccessedAt: new Date(),
-        completedAt: status === 'completed' ? new Date() : null,
-        notes: JSON.stringify({
-          lastPlaybackPosition: lastPlaybackPosition || 0,
-          playbackSpeed: playbackSpeed || 1.0,
-        }),
-      },
+      defaults: { status: 'in_progress' },
     });
 
-    if (!created) {
-      // Parse existing notes
-      let existingNotes = {};
-      try {
-        existingNotes = progressRecord.notes ? JSON.parse(progressRecord.notes) : {};
-      } catch (e) {
-        existingNotes = {};
-      }
-
-      // Update notes with video metadata
-      const updatedNotes = {
-        ...existingNotes,
-        lastPlaybackPosition: lastPlaybackPosition !== undefined ? lastPlaybackPosition : existingNotes.lastPlaybackPosition,
-        playbackSpeed: playbackSpeed !== undefined ? playbackSpeed : existingNotes.playbackSpeed,
-      };
-
-      await progressRecord.update({
-        status: status || progressRecord.status,
-        timeSpent: timeSpent !== undefined ? (progressRecord.timeSpent || 0) + timeSpent : progressRecord.timeSpent,
-        completionPercentage: completionPercentage !== undefined ? completionPercentage : progressRecord.completionPercentage,
-        lastAccessedAt: new Date(),
-        completedAt: status === 'completed' ? new Date() : progressRecord.completedAt,
-        notes: JSON.stringify(updatedNotes),
-      });
+    let notes = {};
+    try {
+      notes = progressRecord.notes ? JSON.parse(progressRecord.notes) : {};
+    } catch (e) {
+      notes = {};
     }
+
+    const now = new Date();
+    // Time spent comes from the server clock; any client value is ignored
+    const timeSpent = (progressRecord.timeSpent || 0) + creditSince(progressRecord.lastAccessedAt, now);
+    const alreadyDone = progressRecord.status === 'completed';
+    const completes = alreadyDone || (status === 'completed' && watchedEnough(material, timeSpent));
+
+    const reported = Number(completionPercentage);
+    let percentage = Number.isFinite(reported)
+      ? Math.min(Math.max(reported, 0), 100)
+      : Number(progressRecord.completionPercentage) || 0;
+    if (completes) percentage = 100;
+    else if (status === 'completed') percentage = Math.min(percentage, 99);
+
+    await progressRecord.update({
+      status: completes ? 'completed' : 'in_progress',
+      timeSpent,
+      completionPercentage: percentage,
+      lastAccessedAt: now,
+      completedAt: completes ? progressRecord.completedAt || now : null,
+      notes: JSON.stringify({
+        lastPlaybackPosition: lastPlaybackPosition ?? notes.lastPlaybackPosition ?? 0,
+        playbackSpeed: playbackSpeed ?? notes.playbackSpeed ?? 1,
+      }),
+    });
 
     // Recalculate overall enrollment progress
     await calculateEnrollmentProgress(enrollmentId);
@@ -437,15 +444,18 @@ const getEnrollmentDetails = async (req, res) => {
     // Attach progress to each material
     if (enrollment.course && enrollment.course.materials) {
       enrollment.course.materials = enrollment.course.materials.map((material) => ({
-        ...material.toJSON(),
+        ...presentMaterial(material, req.user.id, true),
         progress: progressMap[material.id] || null,
       }));
     }
 
+    const data = enrollment.toJSON();
+    if (data.course) data.course.materials = enrollment.course.materials;
+
     res.status(200).json({
       success: true,
       data: {
-        ...enrollment.toJSON(),
+        ...data,
         progress: progressMap,
       },
     });

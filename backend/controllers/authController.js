@@ -3,17 +3,13 @@ const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const { User, Enquiry, Role, UserRole } = require('../models/index');
 const { sendOTP } = require('../utils/emailService');
+const { JWT_SECRET } = require('../config/auth');
 
 
 
-const verifyOtp = (otp, otpHash) => {
-  if (process.env.NODE_ENV === 'development' && otp == "123456") {
-    return true;
-  }
-  const hash = crypto.createHash('sha256').update(otp).digest('hex');
+const hashOtp = (otp) => crypto.createHash('sha256').update(otp).digest('hex');
 
-  return hash === otpHash;
-};
+const verifyOtp = (otp, otpHash) => Boolean(otpHash) && hashOtp(otp) === otpHash;
 
 exports.register = async (req, res) => {
   try {
@@ -54,7 +50,7 @@ exports.register = async (req, res) => {
     }
 
     // Generate OTP for phone verification (keeping existing logic)
-    const otp = Math.floor(100000 + Math.random() * 900000).toString();
+    const otp = crypto.randomInt(100000, 1000000).toString();
 
     const hash = crypto.createHash('sha256').update(otp).digest('hex');
     user.otpHash = hash;
@@ -67,13 +63,16 @@ exports.register = async (req, res) => {
     res.status(201).json({ success: true, message: 'User registered successfully. Please verify your phone/email.', userId: user.id });
   } catch (error) {
     console.error('Registration Error:', error);
-    res.status(500).json({ success: false, message: 'Error registering user', error: error.message });
+    res.status(500).json({ success: false, message: 'Error registering user' });
   }
 };
 
 exports.verifyOtp = async (req, res) => {
   try {
     const { email, otp } = req.body; 
+    if (typeof otp !== 'string') {
+      return res.status(400).json({ success: false, message: 'Invalid or expired OTP' });
+    }
 
     let user;
     if (email) {
@@ -100,7 +99,6 @@ exports.verifyOtp = async (req, res) => {
     }
 
     // Verify OTP
-    const hash = crypto.createHash('sha256').update(otp).digest('hex');
     if (!verifyOtp(otp, user.otpHash) || user.otpExpires < Date.now()) {
       return res.status(400).json({ success: false, message: 'Invalid or expired OTP' });
     }
@@ -115,7 +113,7 @@ exports.verifyOtp = async (req, res) => {
     // Generate JWT
     const token = jwt.sign(
       { id: user.id, activeRoleId: user.activeRoleId },
-      process.env.JWT_SECRET || 'your_jwt_secret',
+      JWT_SECRET,
       { expiresIn: '1d' }
     );
 
@@ -130,14 +128,16 @@ exports.verifyOtp = async (req, res) => {
       }
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Error verifying OTP', error: error.message });
+    res.status(500).json({ success: false, message: 'Error verifying OTP' });
   }
 };
 
 exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
-   
+    const invalid = () => res.status(400).json({ success: false, message: 'Invalid email or password' });
+    if (typeof email !== 'string' || typeof password !== 'string') return invalid();
+
     // Find user with roles
     const user = await User.findOne({
       where: { email },
@@ -153,17 +153,12 @@ exports.login = async (req, res) => {
       }]
     });
 
-    if (!user) {
-      return res.status(404).json({ success: false, message: 'User not found' });
-    }
+    // Same answer for unknown email and wrong password
+    if (!user?.password || !(await bcrypt.compare(password, user.password))) return invalid();
 
+    // Only reveal verification state to someone who knows the password
     if (!user.isEmailVerified) {
       return res.status(400).json({ success: false, message: 'Email not verified' });
-    }
-
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) {
-      return res.status(400).json({ success: false, message: 'Invalid credentials' });
     }
 
     // Set active role if not set (first role)
@@ -188,7 +183,7 @@ exports.login = async (req, res) => {
     // Generate JWT
     const token = jwt.sign(
       { id: user.id, activeRoleId: user.activeRoleId },
-      process.env.JWT_SECRET || 'your_jwt_secret',
+      JWT_SECRET,
       { expiresIn: '1d' }
     );
 
@@ -203,7 +198,7 @@ exports.login = async (req, res) => {
       }
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Error logging in', error: error.message });
+    res.status(500).json({ success: false, message: 'Error logging in' });
   }
 };
 

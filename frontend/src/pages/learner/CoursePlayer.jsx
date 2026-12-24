@@ -78,6 +78,9 @@ export default function CoursePlayer() {
                     [progressData.materialId]: {
                         ...prev[progressData.materialId],
                         ...progressData,
+                        // The server decides whether the material is complete
+                        status: response.data.data.status,
+                        completionPercentage: response.data.data.completionPercentage,
                     },
                 }));
             }

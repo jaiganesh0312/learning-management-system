@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 
 // Ensure upload directory exists
-const uploadDir = 'uploads';
+const uploadDir = path.join(__dirname, '../uploads');
 const courseMaterialsDir = path.join(uploadDir, 'course-materials');
 
 if (!fs.existsSync(courseMaterialsDir)) {
@@ -23,10 +23,19 @@ const storage = multer.diskStorage({
   }
 });
 
-// No file filter (accept all types) and no limits as requested
-const upload = multer({ 
+// No HTML, SVG or scripts: uploaded files are opened in the learner's browser
+const ALLOWED = new Set([
+  '.mp4', '.m4v', '.mov', '.webm', '.mkv', '.avi', '.pdf', '.doc', '.docx', '.ppt', '.pptx',
+  '.xls', '.xlsx', '.txt', '.zip', '.png', '.jpg', '.jpeg',
+]);
+
+const upload = multer({
   storage: storage,
-  limits: { fileSize: Infinity } // Explicitly no limit, though default is Infinity
+  fileFilter: (req, file, cb) => {
+    if (ALLOWED.has(path.extname(file.originalname).toLowerCase())) return cb(null, true);
+    cb(Object.assign(new Error('This file type is not allowed'), { status: 400 }));
+  },
+  limits: { fileSize: Number(process.env.MAX_UPLOAD_MB || 1024) * 1024 * 1024 },
 });
 
 module.exports = upload;
